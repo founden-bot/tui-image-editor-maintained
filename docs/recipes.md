@@ -103,6 +103,16 @@ If the header is set and it fails only sometimes, your browser kept an answer fr
 await editor.loadImageFromURL("/photo.jpg?for=editor", "photo");
 ```
 
+## The build stops at tui-color-picker.css with "Unexpected token Semicolon"
+
+Next.js 16 and Vite 8 read style sheets strictly, and `tui-color-picker.css` still has three lines for Internet Explorer 7, `*display: inline`. With version 3, import a copy of that file without them:
+
+```sh
+sed '/^ *\*display/d' node_modules/tui-color-picker/dist/tui-color-picker.css > src/tui-color-picker.css
+```
+
+The maintained version needs no second style sheet, and builds with both from 4.2.1 on.
+
 ## Make the editor fit its container
 
 The editor takes the size of the element you give it when it starts. When that element changes later, pass the new size on:
