@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.0.0 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.1.0 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -30184,6 +30184,7 @@ var bundled = (() => {
       });
       this.selectBoxShow = false;
       this.checkedMap = {};
+      this._locale = locale;
       this._makeControlElement();
     }
     /**
@@ -30481,7 +30482,7 @@ var bundled = (() => {
       const rangeLabel = document.createElement("label");
       const slider = document.createElement("div");
       slider.id = "tie-filter-tint-opacity";
-      rangeLabel.innerHTML = "Opacity";
+      rangeLabel.textContent = this._locale.localize("Opacity");
       rangeWrap.appendChild(rangeLabel);
       rangeWrap.appendChild(slider);
       pickerControl.appendChild(rangeWrap);
@@ -30557,7 +30558,8 @@ var bundled = (() => {
       (0, import_forEach8.default)(BLEND_OPTIONS, (option) => {
         const selectOption = document.createElement("option");
         selectOption.setAttribute("value", option);
-        selectOption.innerHTML = option.replace(/^[a-z]/, ($0) => $0.toUpperCase());
+        const name = option.replace(/^[a-z]/, ($0) => $0.toUpperCase());
+        selectOption.textContent = this._locale.localize(`Blend-${name}`, name);
         selectlist.appendChild(selectOption);
       });
     }
@@ -30918,18 +30920,180 @@ var bundled = (() => {
   };
   var history_default2 = History;
 
+  // src/js/shared/language.ts
+  function pickLanguage(wanted, speaks) {
+    const tag = (wanted || "").replace("_", "-").toLowerCase();
+    if (/^zh/.test(tag)) return /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
+    if (tag === "pt-br") return "pt-BR";
+    const base = tag.split("-")[0];
+    if (base === "no" || base === "nn") return "nb";
+    if (base === "iw") return "he";
+    return speaks(base) ? base : "en";
+  }
+
+  // src/js/ui/locale/languages.js
+  var KEYS = [
+    "Resize",
+    "Crop",
+    "Flip",
+    "Rotate",
+    "Draw",
+    "Shape",
+    "Icon",
+    "Text",
+    "Mask",
+    "Filter",
+    "Redact",
+    "ZoomIn",
+    "ZoomOut",
+    "Hand",
+    "History",
+    "Undo",
+    "Redo",
+    "Reset",
+    "Delete",
+    "DeleteAll",
+    "Load",
+    "Download",
+    "Apply",
+    "Cancel",
+    "Custom",
+    "Square",
+    "Width",
+    "Height",
+    "Lock Aspect Ratio",
+    "Flip X",
+    "Flip Y",
+    "Range",
+    "Free",
+    "Straight",
+    "Color",
+    "Rectangle",
+    "Circle",
+    "Triangle",
+    "Fill",
+    "Stroke",
+    "Arrow",
+    "Star",
+    "Polygon",
+    "Location",
+    "Heart",
+    "Bubble",
+    "Custom icon",
+    "Bold",
+    "Italic",
+    "Underline",
+    "Left",
+    "Center",
+    "Right",
+    "Text size",
+    "Double Click",
+    "Load Mask Image",
+    "Grayscale",
+    "Invert",
+    "Sepia",
+    "Blur",
+    "Sharpen",
+    "Emboss",
+    "Remove White",
+    "Distance",
+    "Brightness",
+    "Noise",
+    "Pixelate",
+    "Color Filter",
+    "Threshold",
+    "Tint",
+    "Multiply",
+    "Blend",
+    "Black",
+    "Change",
+    "Remove",
+    "Add",
+    "All",
+    "Group",
+    "Blend-Add",
+    "Blend-Diff",
+    "Blend-Subtract",
+    "Blend-Screen",
+    "Blend-Lighten",
+    "Blend-Darken",
+    "Opacity"
+  ];
+  var ROWS = {
+    en: "Resize|Crop|Flip|Rotate|Draw|Shape|Icon|Text|Mask|Filter|Redact|Zoom in|Zoom out|Hand|History|Undo|Redo|Reset|Delete|Delete all|Load|Download|Apply|Cancel|Custom|Square|Width|Height|Lock Aspect Ratio|Flip X|Flip Y|Range|Free|Straight|Color|Rectangle|Circle|Triangle|Fill|Stroke|Arrow|Star|Polygon|Location|Heart|Bubble|Custom icon|Bold|Italic|Underline|Left|Center|Right|Text size|Double Click|Load Mask Image|Grayscale|Invert|Sepia|Blur|Sharpen|Emboss|Remove White|Distance|Brightness|Noise|Pixelate|Color Filter|Threshold|Tint|Multiply|Blend|Black|Change|Remove|Add|All|Group|Add|Diff|Subtract|Screen|Lighten|Darken|Opacity",
+    ar: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u062D\u062C\u0645|\u0627\u0642\u062A\u0635\u0627\u0635|\u0639\u0643\u0633|\u062A\u062F\u0648\u064A\u0631|\u0631\u0633\u0645|\u0634\u0643\u0644|\u0623\u064A\u0642\u0648\u0646\u0629|\u0646\u0635|\u0642\u0646\u0627\u0639|\u0645\u0631\u0634\u0651\u062D|\u0625\u062E\u0641\u0627\u0621|\u062A\u0643\u0628\u064A\u0631|\u062A\u0635\u063A\u064A\u0631|\u062A\u062D\u0631\u064A\u0643|\u0627\u0644\u0633\u062C\u0644|\u062A\u0631\u0627\u062C\u0639|\u0625\u0639\u0627\u062F\u0629|\u0625\u0639\u0627\u062F\u0629 \u0636\u0628\u0637|\u062D\u0630\u0641|\u062D\u0630\u0641 \u0627\u0644\u0643\u0644|\u0641\u062A\u062D|\u062A\u0646\u0632\u064A\u0644|\u062A\u0637\u0628\u064A\u0642|\u0625\u0644\u063A\u0627\u0621|\u0645\u062E\u0635\u0651\u0635|\u0645\u0631\u0628\u0639|\u0627\u0644\u0639\u0631\u0636|\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639|\u0642\u0641\u0644 \u0646\u0633\u0628\u0629 \u0627\u0644\u0623\u0628\u0639\u0627\u062F|\u0623\u0641\u0642\u064A|\u0639\u0645\u0648\u062F\u064A|\u0627\u0644\u0642\u064A\u0645\u0629|\u062D\u0631|\u0645\u0633\u062A\u0642\u064A\u0645|\u0627\u0644\u0644\u0648\u0646|\u0645\u0633\u062A\u0637\u064A\u0644|\u062F\u0627\u0626\u0631\u0629|\u0645\u062B\u0644\u062B|\u062A\u0639\u0628\u0626\u0629|\u062D\u062F\u0651|\u0633\u0647\u0645|\u0646\u062C\u0645\u0629|\u0645\u0636\u0644\u0651\u0639|\u0645\u0648\u0642\u0639|\u0642\u0644\u0628|\u0641\u0642\u0627\u0639\u0629|\u0623\u064A\u0642\u0648\u0646\u0629 \u062E\u0627\u0635\u0629|\u063A\u0627\u0645\u0642|\u0645\u0627\u0626\u0644|\u062A\u0633\u0637\u064A\u0631|\u064A\u0633\u0627\u0631|\u0648\u0633\u0637|\u064A\u0645\u064A\u0646|\u062D\u062C\u0645 \u0627\u0644\u0646\u0635|\u0627\u0646\u0642\u0631 \u0645\u0631\u062A\u064A\u0646|\u0641\u062A\u062D \u0635\u0648\u0631\u0629 \u0627\u0644\u0642\u0646\u0627\u0639|\u062A\u062F\u0631\u0651\u062C \u0631\u0645\u0627\u062F\u064A|\u0639\u0643\u0633 \u0627\u0644\u0623\u0644\u0648\u0627\u0646|\u0628\u0646\u064A \u062F\u0627\u0643\u0646|\u062A\u0645\u0648\u064A\u0647|\u0632\u064A\u0627\u062F\u0629 \u0627\u0644\u062D\u062F\u0629|\u0646\u0642\u0634 \u0628\u0627\u0631\u0632|\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0623\u0628\u064A\u0636|\u0627\u0644\u0645\u062F\u0649|\u0627\u0644\u0633\u0637\u0648\u0639|\u062A\u0634\u0648\u064A\u0634|\u0628\u0643\u0633\u0644\u0629|\u0645\u0631\u0634\u0651\u062D \u0644\u0648\u0646\u064A|\u0627\u0644\u0639\u062A\u0628\u0629|\u0635\u0628\u063A\u0629|\u0636\u0631\u0628|\u0645\u0632\u062C|\u0623\u0633\u0648\u062F|\u062A\u063A\u064A\u064A\u0631|\u0625\u0632\u0627\u0644\u0629|\u0625\u0636\u0627\u0641\u0629|\u0627\u0644\u0643\u0644|\u0645\u062C\u0645\u0648\u0639\u0629|\u062C\u0645\u0639|\u0641\u0631\u0642|\u0637\u0631\u062D|\u0634\u0627\u0634\u0629|\u062A\u0641\u062A\u064A\u062D|\u062A\u063A\u0645\u064A\u0642|\u0627\u0644\u0639\u062A\u0627\u0645\u0629",
+    cs: "Velikost|O\u0159\xEDznout|P\u0159eklopit|Oto\u010Dit|Kreslit|Tvar|Ikona|Text|Maska|Filtr|Zakr\xFDt|P\u0159ibl\xED\u017Eit|Odd\xE1lit|Posunout|Historie|Zp\u011Bt|Znovu|Obnovit|Smazat|Smazat v\u0161e|Otev\u0159\xEDt|St\xE1hnout|Pou\u017E\xEDt|Zru\u0161it|Vlastn\xED|\u010Ctverec|\u0160\xED\u0159ka|V\xFD\u0161ka|Zachovat pom\u011Br stran|Vodorovn\u011B|Svisle|Hodnota|Voln\u011B|Rovn\u011B|Barva|Obd\xE9ln\xEDk|Kruh|Troj\xFAheln\xEDk|V\xFDpl\u0148|Obrys|\u0160ipka|Hv\u011Bzda|Mnoho\xFAheln\xEDk|M\xEDsto|Srdce|Bublina|Vlastn\xED ikona|Tu\u010Dn\u011B|Kurz\xEDva|Podtr\u017Een\xED|Vlevo|Na st\u0159ed|Vpravo|Velikost textu|Dvojklik|Otev\u0159\xEDt obr\xE1zek masky|Odst\xEDny \u0161edi|Invertovat|S\xE9pie|Rozost\u0159it|Zaost\u0159it|Reli\xE9f|Odstranit b\xEDlou|Rozsah|Jas|\u0160um|Pixelizovat|Barevn\xFD filtr|Pr\xE1h|T\xF3nov\xE1n\xED|N\xE1sobit|Prolnut\xED|\u010Cern\xE1|Zm\u011Bna|Odebr\xE1n\xED|P\u0159id\xE1n\xED|V\u0161e|Skupina|P\u0159i\u010D\xEDst|Rozd\xEDl|Ode\u010D\xEDst|Z\xE1voj|Zesv\u011Btlit|Ztmavit|Kryt\xED",
+    da: "St\xF8rrelse|Besk\xE6r|Spejlvend|Roter|Tegn|Figur|Ikon|Tekst|Maske|Filter|Tild\xE6k|Zoom ind|Zoom ud|Flyt|Historik|Fortryd|Gentag|Nulstil|Slet|Slet alt|\xC5bn|Download|Anvend|Annuller|Tilpasset|Kvadrat|Bredde|H\xF8jde|L\xE5s st\xF8rrelsesforhold|Vandret|Lodret|V\xE6rdi|Frih\xE5nd|Lige|Farve|Rektangel|Cirkel|Trekant|Fyld|Streg|Pil|Stjerne|Polygon|Sted|Hjerte|Boble|Eget ikon|Fed|Kursiv|Understreget|Venstre|Midten|H\xF8jre|Tekstst\xF8rrelse|Dobbeltklik|\xC5bn maskebillede|Gr\xE5toner|Inverter|Sepia|Sl\xF8r|Skarphed|Relief|Fjern hvid|Afstand|Lysstyrke|St\xF8j|Pixel\xE9r|Farvefilter|T\xE6rskel|Toning|Multiplicer|Bland|Sort|\xC6ndret|Fjernet|Tilf\xF8jet|Alt|Gruppe|L\xE6g til|Forskel|Tr\xE6k fra|Sk\xE6rm|G\xF8r lysere|G\xF8r m\xF8rkere|D\xE6kning",
+    de: "Gr\xF6\xDFe|Zuschneiden|Spiegeln|Drehen|Zeichnen|Form|Symbol|Text|Maske|Filter|Schw\xE4rzen|Vergr\xF6\xDFern|Verkleinern|Verschieben|Verlauf|R\xFCckg\xE4ngig|Wiederholen|Zur\xFCcksetzen|L\xF6schen|Alles l\xF6schen|\xD6ffnen|Herunterladen|Anwenden|Abbrechen|Frei|Quadrat|Breite|H\xF6he|Seitenverh\xE4ltnis beibehalten|Horizontal|Vertikal|Wert|Freihand|Gerade|Farbe|Rechteck|Kreis|Dreieck|F\xFCllung|Kontur|Pfeil|Stern|Vieleck|Ort|Herz|Sprechblase|Eigenes Symbol|Fett|Kursiv|Unterstrichen|Links|Mitte|Rechts|Textgr\xF6\xDFe|Doppelklick|Maskenbild \xF6ffnen|Graustufen|Invertieren|Sepia|Weichzeichnen|Sch\xE4rfen|Relief|Wei\xDF entfernen|Abstand|Helligkeit|Rauschen|Verpixeln|Farbfilter|Schwelle|T\xF6nung|Multiplizieren|Mischen|Schwarz|Ge\xE4ndert|Entfernt|Hinzugef\xFCgt|Alle|Gruppe|Addieren|Differenz|Subtrahieren|Negativ multiplizieren|Aufhellen|Abdunkeln|Deckkraft",
+    es: "Tama\xF1o|Recortar|Voltear|Girar|Dibujar|Forma|Icono|Texto|M\xE1scara|Filtro|Ocultar|Acercar|Alejar|Mover|Historial|Deshacer|Rehacer|Restablecer|Eliminar|Eliminar todo|Abrir|Descargar|Aplicar|Cancelar|Libre|Cuadrado|Ancho|Alto|Mantener proporci\xF3n|Horizontal|Vertical|Valor|A mano|Recta|Color|Rect\xE1ngulo|C\xEDrculo|Tri\xE1ngulo|Relleno|Borde|Flecha|Estrella|Pol\xEDgono|Ubicaci\xF3n|Coraz\xF3n|Bocadillo|Icono propio|Negrita|Cursiva|Subrayado|Izquierda|Centro|Derecha|Tama\xF1o del texto|Doble clic|Abrir imagen de m\xE1scara|Escala de grises|Invertir|Sepia|Difuminar|Enfocar|Relieve|Quitar blanco|Distancia|Brillo|Ruido|Pixelar|Filtro de color|Umbral|Tinte|Multiplicar|Mezclar|Negro|Cambio|Quitado|A\xF1adido|Todo|Grupo|Sumar|Diferencia|Restar|Trama|Aclarar|Oscurecer|Opacidad",
+    fi: "Koko|Rajaa|Peilaa|Kierr\xE4|Piirr\xE4|Muoto|Kuvake|Teksti|Maski|Suodatin|Peit\xE4|L\xE4henn\xE4|Loitonna|Siirr\xE4|Historia|Kumoa|Tee uudelleen|Palauta|Poista|Poista kaikki|Avaa|Lataa|K\xE4yt\xE4|Peruuta|Vapaa|Neli\xF6|Leveys|Korkeus|S\xE4ilyt\xE4 kuvasuhde|Vaaka|Pysty|Arvo|Vapaa k\xE4si|Suora|V\xE4ri|Suorakulmio|Ympyr\xE4|Kolmio|T\xE4ytt\xF6|Reuna|Nuoli|T\xE4hti|Monikulmio|Sijainti|Syd\xE4n|Puhekupla|Oma kuvake|Lihavointi|Kursivointi|Alleviivaus|Vasen|Keskit\xE4|Oikea|Tekstin koko|Kaksoisnapsauta|Avaa maskikuva|Harmaas\xE4vy|K\xE4\xE4nn\xE4 v\xE4rit|Seepia|Sumenna|Ter\xE4v\xF6it\xE4|Kohokuva|Poista valkoinen|Et\xE4isyys|Kirkkaus|Kohina|Piksel\xF6i|V\xE4risuodatin|Kynnys|S\xE4vy|Kerro|Sekoita|Musta|Muutettu|Poistettu|Lis\xE4tty|Kaikki|Ryhm\xE4|Lis\xE4\xE4|Erotus|V\xE4henn\xE4|Rasteri|Vaalenna|Tummenna|Peitt\xE4vyys",
+    fr: "Taille|Recadrer|Retourner|Pivoter|Dessiner|Forme|Ic\xF4ne|Texte|Masque|Filtre|Caviarder|Zoom avant|Zoom arri\xE8re|D\xE9placer|Historique|Annuler l\u2019action|R\xE9tablir|R\xE9initialiser|Supprimer|Tout supprimer|Ouvrir|T\xE9l\xE9charger|Appliquer|Annuler|Libre|Carr\xE9|Largeur|Hauteur|Conserver les proportions|Horizontal|Vertical|Valeur|Main lev\xE9e|Droite|Couleur|Rectangle|Cercle|Triangle|Remplissage|Contour|Fl\xE8che|\xC9toile|Polygone|Lieu|C\u0153ur|Bulle|Ic\xF4ne perso|Gras|Italique|Soulign\xE9|Gauche|Centre|Droite|Taille du texte|Double-clic|Ouvrir l\u2019image du masque|Niveaux de gris|Inverser|S\xE9pia|Flouter|Nettet\xE9|Relief|Retirer le blanc|Distance|Luminosit\xE9|Bruit|Pixeliser|Filtre de couleur|Seuil|Teinte|Multiplier|Fusionner|Noir|Modifi\xE9|Retir\xE9|Ajout\xE9|Tout|Groupe|Addition|Diff\xE9rence|Soustraction|\xC9cran|\xC9claircir|Obscurcir|Opacit\xE9",
+    he: "\u05E9\u05D9\u05E0\u05D5\u05D9 \u05D2\u05D5\u05D3\u05DC|\u05D7\u05D9\u05EA\u05D5\u05DA|\u05D4\u05D9\u05E4\u05D5\u05DA|\u05E1\u05D9\u05D1\u05D5\u05D1|\u05E6\u05D9\u05D5\u05E8|\u05E6\u05D5\u05E8\u05D4|\u05E1\u05DE\u05DC|\u05D8\u05E7\u05E1\u05D8|\u05DE\u05E1\u05DB\u05D4|\u05DE\u05E1\u05E0\u05DF|\u05D4\u05E9\u05D7\u05E8\u05D4|\u05D4\u05D2\u05D3\u05DC\u05D4|\u05D4\u05E7\u05D8\u05E0\u05D4|\u05D4\u05D6\u05D6\u05D4|\u05D4\u05D9\u05E1\u05D8\u05D5\u05E8\u05D9\u05D4|\u05D1\u05D9\u05D8\u05D5\u05DC \u05E4\u05E2\u05D5\u05DC\u05D4|\u05D1\u05D9\u05E6\u05D5\u05E2 \u05D7\u05D5\u05D6\u05E8|\u05D0\u05D9\u05E4\u05D5\u05E1|\u05DE\u05D7\u05D9\u05E7\u05D4|\u05DE\u05D7\u05D9\u05E7\u05EA \u05D4\u05DB\u05D5\u05DC|\u05E4\u05EA\u05D9\u05D7\u05D4|\u05D4\u05D5\u05E8\u05D3\u05D4|\u05D4\u05D7\u05DC\u05D4|\u05D1\u05D9\u05D8\u05D5\u05DC|\u05D7\u05D5\u05E4\u05E9\u05D9|\u05E8\u05D9\u05D1\u05D5\u05E2|\u05E8\u05D5\u05D7\u05D1|\u05D2\u05D5\u05D1\u05D4|\u05E9\u05DE\u05D9\u05E8\u05D4 \u05E2\u05DC \u05D9\u05D7\u05E1 \u05D4\u05DE\u05DE\u05D3\u05D9\u05DD|\u05D0\u05D5\u05E4\u05E7\u05D9|\u05D0\u05E0\u05DB\u05D9|\u05E2\u05E8\u05DA|\u05D7\u05D5\u05E4\u05E9\u05D9|\u05D9\u05E9\u05E8|\u05E6\u05D1\u05E2|\u05DE\u05DC\u05D1\u05DF|\u05E2\u05D9\u05D2\u05D5\u05DC|\u05DE\u05E9\u05D5\u05DC\u05E9|\u05DE\u05D9\u05DC\u05D5\u05D9|\u05E7\u05D5 \u05DE\u05EA\u05D0\u05E8|\u05D7\u05E5|\u05DB\u05D5\u05DB\u05D1|\u05DE\u05E6\u05D5\u05DC\u05E2|\u05DE\u05D9\u05E7\u05D5\u05DD|\u05DC\u05D1|\u05D1\u05D5\u05E2\u05D4|\u05E1\u05DE\u05DC \u05DE\u05E9\u05DC\u05DA|\u05DE\u05D5\u05D3\u05D2\u05E9|\u05E0\u05D8\u05D5\u05D9|\u05E7\u05D5 \u05EA\u05D7\u05EA\u05D5\u05DF|\u05E9\u05DE\u05D0\u05DC|\u05DE\u05E8\u05DB\u05D6|\u05D9\u05DE\u05D9\u05DF|\u05D2\u05D5\u05D3\u05DC \u05D8\u05E7\u05E1\u05D8|\u05DC\u05D7\u05D9\u05E6\u05D4 \u05DB\u05E4\u05D5\u05DC\u05D4|\u05E4\u05EA\u05D9\u05D7\u05EA \u05EA\u05DE\u05D5\u05E0\u05EA \u05DE\u05E1\u05DB\u05D4|\u05D2\u05D5\u05D5\u05E0\u05D9 \u05D0\u05E4\u05D5\u05E8|\u05D4\u05D9\u05E4\u05D5\u05DA \u05E6\u05D1\u05E2\u05D9\u05DD|\u05E1\u05E4\u05D9\u05D4|\u05D8\u05E9\u05D8\u05D5\u05E9|\u05D7\u05D9\u05D3\u05D5\u05D3|\u05EA\u05D1\u05DC\u05D9\u05D8|\u05D4\u05E1\u05E8\u05EA \u05DC\u05D1\u05DF|\u05DE\u05E8\u05D7\u05E7|\u05D1\u05D4\u05D9\u05E8\u05D5\u05EA|\u05E8\u05E2\u05E9|\u05E4\u05D9\u05E7\u05E1\u05D5\u05DC|\u05DE\u05E1\u05E0\u05DF \u05E6\u05D1\u05E2|\u05E1\u05E3|\u05D2\u05D5\u05D5\u05DF|\u05D4\u05DB\u05E4\u05DC\u05D4|\u05DE\u05D9\u05D6\u05D5\u05D2|\u05E9\u05D7\u05D5\u05E8|\u05E9\u05D9\u05E0\u05D5\u05D9|\u05D4\u05E1\u05E8\u05D4|\u05D4\u05D5\u05E1\u05E4\u05D4|\u05D4\u05DB\u05D5\u05DC|\u05E7\u05D1\u05D5\u05E6\u05D4|\u05D7\u05D9\u05D1\u05D5\u05E8|\u05D4\u05E4\u05E8\u05E9|\u05D7\u05D9\u05E1\u05D5\u05E8|\u05DE\u05E1\u05DA|\u05D4\u05D1\u05D4\u05E8\u05D4|\u05D4\u05DB\u05D4\u05D9\u05D4|\u05D0\u05D8\u05D9\u05DE\u05D5\u05EA",
+    hu: "M\xE9ret|K\xF6r\xFClv\xE1g\xE1s|T\xFCkr\xF6z\xE9s|Forgat\xE1s|Rajzol\xE1s|Alakzat|Ikon|Sz\xF6veg|Maszk|Sz\u0171r\u0151|Eltakar\xE1s|Nagy\xEDt\xE1s|Kicsiny\xEDt\xE9s|Mozgat\xE1s|El\u0151zm\xE9nyek|Visszavon\xE1s|Ism\xE9tl\xE9s|Vissza\xE1ll\xEDt\xE1s|T\xF6rl\xE9s|\xD6sszes t\xF6rl\xE9se|Megnyit\xE1s|Let\xF6lt\xE9s|Alkalmaz|M\xE9gsem|Egy\xE9ni|N\xE9gyzet|Sz\xE9less\xE9g|Magass\xE1g|M\xE9retar\xE1ny megtart\xE1sa|V\xEDzszintes|F\xFCgg\u0151leges|\xC9rt\xE9k|Szabadk\xE9zi|Egyenes|Sz\xEDn|T\xE9glalap|K\xF6r|H\xE1romsz\xF6g|Kit\xF6lt\xE9s|K\xF6rvonal|Ny\xEDl|Csillag|Soksz\xF6g|Hely|Sz\xEDv|Bubor\xE9k|Saj\xE1t ikon|F\xE9lk\xF6v\xE9r|D\u0151lt|Al\xE1h\xFAzott|Balra|K\xF6z\xE9pre|Jobbra|Sz\xF6vegm\xE9ret|Dupla kattint\xE1s|Maszkk\xE9p megnyit\xE1sa|Sz\xFCrke\xE1rnyalat|Invert\xE1l\xE1s|Sz\xE9pia|Elmos\xE1s|\xC9les\xEDt\xE9s|Dombornyom\xE1s|Feh\xE9r elt\xE1vol\xEDt\xE1sa|T\xE1vols\xE1g|F\xE9nyer\u0151|Zaj|Pixelez\xE9s|Sz\xEDnsz\u0171r\u0151|K\xFCsz\xF6b|Sz\xEDnez\xE9s|Szorz\xE1s|Kever\xE9s|Fekete|M\xF3dos\xEDtva|Elt\xE1vol\xEDtva|Hozz\xE1adva|\xD6sszes|Csoport|\xD6sszead\xE1s|K\xFCl\xF6nbs\xE9g|Kivon\xE1s|Sz\u0171r\xE9s|Vil\xE1gos\xEDt\xE1s|S\xF6t\xE9t\xEDt\xE9s|\xC1tl\xE1tszatlans\xE1g",
+    it: "Dimensioni|Ritaglia|Rifletti|Ruota|Disegna|Forma|Icona|Testo|Maschera|Filtro|Oscura|Ingrandisci|Riduci|Sposta|Cronologia|Annulla azione|Ripristina|Reimposta|Elimina|Elimina tutto|Apri|Scarica|Applica|Annulla|Libero|Quadrato|Larghezza|Altezza|Mantieni le proporzioni|Orizzontale|Verticale|Valore|A mano libera|Retta|Colore|Rettangolo|Cerchio|Triangolo|Riempimento|Contorno|Freccia|Stella|Poligono|Luogo|Cuore|Fumetto|Icona propria|Grassetto|Corsivo|Sottolineato|Sinistra|Centro|Destra|Dimensione testo|Doppio clic|Apri immagine maschera|Scala di grigi|Inverti|Seppia|Sfoca|Nitidezza|Rilievo|Rimuovi il bianco|Distanza|Luminosit\xE0|Rumore|Pixel|Filtro colore|Soglia|Tinta|Moltiplica|Fondi|Nero|Modificato|Rimosso|Aggiunto|Tutto|Gruppo|Somma|Differenza|Sottrai|Schermo|Schiarisci|Scurisci|Opacit\xE0",
+    ja: "\u30B5\u30A4\u30BA\u5909\u66F4|\u5207\u308A\u629C\u304D|\u53CD\u8EE2|\u56DE\u8EE2|\u63CF\u304F|\u56F3\u5F62|\u30A2\u30A4\u30B3\u30F3|\u30C6\u30AD\u30B9\u30C8|\u30DE\u30B9\u30AF|\u30D5\u30A3\u30EB\u30BF\u30FC|\u9ED2\u5857\u308A|\u62E1\u5927|\u7E2E\u5C0F|\u79FB\u52D5|\u5C65\u6B74|\u53D6\u308A\u6D88\u3059|\u3084\u308A\u76F4\u3059|\u30EA\u30BB\u30C3\u30C8|\u524A\u9664|\u3059\u3079\u3066\u524A\u9664|\u958B\u304F|\u30C0\u30A6\u30F3\u30ED\u30FC\u30C9|\u9069\u7528|\u30AD\u30E3\u30F3\u30BB\u30EB|\u81EA\u7531|\u6B63\u65B9\u5F62|\u5E45|\u9AD8\u3055|\u7E26\u6A2A\u6BD4\u3092\u56FA\u5B9A|\u5DE6\u53F3\u53CD\u8EE2|\u4E0A\u4E0B\u53CD\u8EE2|\u5024|\u30D5\u30EA\u30FC\u30CF\u30F3\u30C9|\u76F4\u7DDA|\u8272|\u56DB\u89D2|\u5186|\u4E09\u89D2|\u5857\u308A|\u67A0\u7DDA|\u77E2\u5370|\u661F|\u591A\u89D2\u5F62|\u5834\u6240|\u30CF\u30FC\u30C8|\u5439\u304D\u51FA\u3057|\u81EA\u5206\u306E\u30A2\u30A4\u30B3\u30F3|\u592A\u5B57|\u659C\u4F53|\u4E0B\u7DDA|\u5DE6\u63C3\u3048|\u4E2D\u592E\u63C3\u3048|\u53F3\u63C3\u3048|\u6587\u5B57\u30B5\u30A4\u30BA|\u30C0\u30D6\u30EB\u30AF\u30EA\u30C3\u30AF|\u30DE\u30B9\u30AF\u753B\u50CF\u3092\u958B\u304F|\u30B0\u30EC\u30FC\u30B9\u30B1\u30FC\u30EB|\u8272\u3092\u53CD\u8EE2|\u30BB\u30D4\u30A2|\u307C\u304B\u3057|\u30B7\u30E3\u30FC\u30D7|\u30A8\u30F3\u30DC\u30B9|\u767D\u3092\u6D88\u3059|\u8DDD\u96E2|\u660E\u308B\u3055|\u30CE\u30A4\u30BA|\u30E2\u30B6\u30A4\u30AF|\u30AB\u30E9\u30FC\u30D5\u30A3\u30EB\u30BF\u30FC|\u3057\u304D\u3044\u5024|\u8272\u5408\u3044|\u4E57\u7B97|\u30D6\u30EC\u30F3\u30C9|\u9ED2|\u5909\u66F4|\u89E3\u9664|\u8FFD\u52A0|\u3059\u3079\u3066|\u30B0\u30EB\u30FC\u30D7|\u52A0\u7B97|\u5DEE|\u6E1B\u7B97|\u30B9\u30AF\u30EA\u30FC\u30F3|\u660E\u308B\u304F|\u6697\u304F|\u4E0D\u900F\u660E\u5EA6",
+    ko: "\uD06C\uAE30 \uC870\uC815|\uC790\uB974\uAE30|\uB4A4\uC9D1\uAE30|\uD68C\uC804|\uADF8\uB9AC\uAE30|\uB3C4\uD615|\uC544\uC774\uCF58|\uD14D\uC2A4\uD2B8|\uB9C8\uC2A4\uD06C|\uD544\uD130|\uAC00\uB9AC\uAE30|\uD655\uB300|\uCD95\uC18C|\uC774\uB3D9|\uAE30\uB85D|\uC2E4\uD589 \uCDE8\uC18C|\uB2E4\uC2DC \uC2E4\uD589|\uCD08\uAE30\uD654|\uC0AD\uC81C|\uBAA8\uB450 \uC0AD\uC81C|\uC5F4\uAE30|\uB2E4\uC6B4\uB85C\uB4DC|\uC801\uC6A9|\uCDE8\uC18C|\uC790\uC720 \uBE44\uC728|\uC815\uC0AC\uAC01\uD615|\uB108\uBE44|\uB192\uC774|\uBE44\uC728 \uACE0\uC815|\uC88C\uC6B0 \uB4A4\uC9D1\uAE30|\uC0C1\uD558 \uB4A4\uC9D1\uAE30|\uAC12|\uC790\uC720 \uACE1\uC120|\uC9C1\uC120|\uC0C9\uC0C1|\uC0AC\uAC01\uD615|\uC6D0|\uC0BC\uAC01\uD615|\uCC44\uC6B0\uAE30|\uD14C\uB450\uB9AC|\uD654\uC0B4\uD45C|\uBCC4|\uB2E4\uAC01\uD615|\uC704\uCE58|\uD558\uD2B8|\uB9D0\uD48D\uC120|\uB0B4 \uC544\uC774\uCF58|\uAD75\uAC8C|\uAE30\uC6B8\uC784\uAF34|\uBC11\uC904|\uC67C\uCABD|\uAC00\uC6B4\uB370|\uC624\uB978\uCABD|\uAE00\uC790 \uD06C\uAE30|\uB450 \uBC88 \uD074\uB9AD|\uB9C8\uC2A4\uD06C \uC774\uBBF8\uC9C0 \uC5F4\uAE30|\uD751\uBC31|\uC0C9 \uBC18\uC804|\uC138\uD53C\uC544|\uD750\uB9BC|\uC120\uBA85\uD558\uAC8C|\uC5E0\uBCF4\uC2A4|\uD770\uC0C9 \uC81C\uAC70|\uAC70\uB9AC|\uBC1D\uAE30|\uB178\uC774\uC988|\uBAA8\uC790\uC774\uD06C|\uC0C9\uC0C1 \uD544\uD130|\uC784\uACC4\uAC12|\uC0C9\uC870|\uACF1\uD558\uAE30|\uD63C\uD569|\uAC80\uC815|\uBCC0\uACBD|\uC81C\uAC70|\uCD94\uAC00|\uBAA8\uB450|\uADF8\uB8F9|\uB354\uD558\uAE30|\uCC28\uC774|\uBE7C\uAE30|\uC2A4\uD06C\uB9B0|\uBC1D\uAC8C|\uC5B4\uB461\uAC8C|\uBD88\uD22C\uBA85\uB3C4",
+    nb: "St\xF8rrelse|Beskj\xE6r|Speilvend|Roter|Tegn|Form|Ikon|Tekst|Maske|Filter|Sladd|Zoom inn|Zoom ut|Flytt|Historikk|Angre|Gj\xF8r om|Tilbakestill|Slett|Slett alt|\xC5pne|Last ned|Bruk|Avbryt|Tilpasset|Kvadrat|Bredde|H\xF8yde|L\xE5s sideforhold|Vannrett|Loddrett|Verdi|Frih\xE5nd|Rett|Farge|Rektangel|Sirkel|Trekant|Fyll|Strek|Pil|Stjerne|Mangekant|Sted|Hjerte|Boble|Eget ikon|Fet|Kursiv|Understreket|Venstre|Midtstilt|H\xF8yre|Tekstst\xF8rrelse|Dobbeltklikk|\xC5pne maskebilde|Gr\xE5toner|Inverter|Sepia|Sl\xF8r|Skarphet|Relieff|Fjern hvitt|Avstand|Lysstyrke|St\xF8y|Pikseler|Fargefilter|Terskel|Fargetone|Multipliser|Bland|Svart|Endret|Fjernet|Lagt til|Alt|Gruppe|Legg til|Forskjell|Trekk fra|Skjerm|Lysne|M\xF8rkne|Dekkevne",
+    nl: "Formaat|Bijsnijden|Spiegelen|Draaien|Tekenen|Vorm|Pictogram|Tekst|Masker|Filter|Afdekken|Inzoomen|Uitzoomen|Verplaatsen|Geschiedenis|Herstel|Opnieuw|Begin opnieuw|Verwijder|Verwijder alles|Openen|Downloaden|Toepassen|Annuleer|Vrij|Vierkant|Breedte|Hoogte|Verhouding behouden|Horizontaal|Verticaal|Waarde|Vrije hand|Recht|Kleur|Rechthoek|Cirkel|Driehoek|Vulling|Rand|Pijl|Ster|Veelhoek|Locatie|Hart|Tekstballon|Eigen pictogram|Vet|Cursief|Onderstreept|Links|Midden|Rechts|Tekstgrootte|Dubbelklik|Maskerafbeelding openen|Grijstinten|Omkeren|Sepia|Vervagen|Verscherpen|Reli\xEBf|Wit weghalen|Afstand|Helderheid|Ruis|Pixels|Kleurfilter|Drempel|Tint|Vermenigvuldigen|Mengen|Zwart|Gewijzigd|Weggehaald|Toegevoegd|Alles|Groep|Optellen|Verschil|Aftrekken|Bleken|Lichter|Donkerder|Dekking",
+    pl: "Rozmiar|Przytnij|Odbij|Obr\xF3\u0107|Rysuj|Kszta\u0142t|Ikona|Tekst|Maska|Filtr|Zakryj|Powi\u0119ksz|Pomniejsz|Przesu\u0144|Historia|Cofnij|Przywr\xF3\u0107|Resetuj|Usu\u0144|Usu\u0144 wszystko|Otw\xF3rz|Pobierz|Zastosuj|Anuluj|W\u0142asne|Kwadrat|Szeroko\u015B\u0107|Wysoko\u015B\u0107|Zachowaj proporcje|W poziomie|W pionie|Warto\u015B\u0107|Odr\u0119cznie|Prosto|Kolor|Prostok\u0105t|Ko\u0142o|Tr\xF3jk\u0105t|Wype\u0142nienie|Obrys|Strza\u0142ka|Gwiazda|Wielok\u0105t|Miejsce|Serce|Dymek|W\u0142asna ikona|Pogrubienie|Kursywa|Podkre\u015Blenie|Do lewej|Do \u015Brodka|Do prawej|Rozmiar tekstu|Kliknij dwukrotnie|Otw\xF3rz obraz maski|Skala szaro\u015Bci|Odwr\xF3\u0107 kolory|Sepia|Rozmycie|Wyostrz|P\u0142askorze\u017Aba|Usu\u0144 biel|Odleg\u0142o\u015B\u0107|Jasno\u015B\u0107|Szum|Piksele|Filtr koloru|Pr\xF3g|Odcie\u0144|Mno\u017Cenie|Mieszanie|Czarny|Zmieniono|Usuni\u0119to|Dodano|Wszystko|Grupa|Dodawanie|R\xF3\u017Cnica|Odejmowanie|Ekran|Rozja\u015Bnij|Przyciemnij|Krycie",
+    "pt-BR": "Tamanho|Cortar|Inverter|Girar|Desenhar|Forma|\xCDcone|Texto|M\xE1scara|Filtro|Censurar|Ampliar|Reduzir|Mover|Hist\xF3rico|Desfazer|Refazer|Redefinir|Apagar|Apagar tudo|Abrir|Baixar|Aplicar|Cancelar|Livre|Quadrado|Largura|Altura|Manter propor\xE7\xE3o|Horizontal|Vertical|Valor|\xC0 m\xE3o livre|Reta|Cor|Ret\xE2ngulo|C\xEDrculo|Tri\xE2ngulo|Preenchimento|Contorno|Seta|Estrela|Pol\xEDgono|Local|Cora\xE7\xE3o|Bal\xE3o|\xCDcone pr\xF3prio|Negrito|It\xE1lico|Sublinhado|Esquerda|Centro|Direita|Tamanho do texto|Clique duplo|Abrir imagem da m\xE1scara|Escala de cinza|Inverter cores|S\xE9pia|Desfoque|Nitidez|Relevo|Remover branco|Dist\xE2ncia|Brilho|Ru\xEDdo|Pixelar|Filtro de cor|Limiar|Tonalidade|Multiplicar|Mesclar|Preto|Alterado|Removido|Adicionado|Tudo|Grupo|Somar|Diferen\xE7a|Subtrair|Tela|Clarear|Escurecer|Opacidade",
+    pt: "Tamanho|Recortar|Inverter|Rodar|Desenhar|Forma|\xCDcone|Texto|M\xE1scara|Filtro|Rasurar|Ampliar|Reduzir|Mover|Hist\xF3rico|Desfazer|Refazer|Repor|Apagar|Apagar tudo|Abrir|Descarregar|Aplicar|Cancelar|Livre|Quadrado|Largura|Altura|Manter propor\xE7\xE3o|Horizontal|Vertical|Valor|\xC0 m\xE3o livre|Reta|Cor|Ret\xE2ngulo|C\xEDrculo|Tri\xE2ngulo|Preenchimento|Contorno|Seta|Estrela|Pol\xEDgono|Local|Cora\xE7\xE3o|Bal\xE3o|\xCDcone pr\xF3prio|Negrito|It\xE1lico|Sublinhado|Esquerda|Centro|Direita|Tamanho do texto|Duplo clique|Abrir imagem da m\xE1scara|Escala de cinzentos|Inverter cores|S\xE9pia|Desfoque|Nitidez|Relevo|Remover branco|Dist\xE2ncia|Brilho|Ru\xEDdo|Pixelizar|Filtro de cor|Limiar|Tonalidade|Multiplicar|Misturar|Preto|Alterado|Removido|Adicionado|Tudo|Grupo|Somar|Diferen\xE7a|Subtrair|Ecr\xE3|Clarear|Escurecer|Opacidade",
+    ru: "\u0420\u0430\u0437\u043C\u0435\u0440|\u041E\u0431\u0440\u0435\u0437\u0430\u0442\u044C|\u041E\u0442\u0440\u0430\u0437\u0438\u0442\u044C|\u041F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u044C|\u0420\u0438\u0441\u043E\u0432\u0430\u0442\u044C|\u0424\u0438\u0433\u0443\u0440\u0430|\u0417\u043D\u0430\u0447\u043E\u043A|\u0422\u0435\u043A\u0441\u0442|\u041C\u0430\u0441\u043A\u0430|\u0424\u0438\u043B\u044C\u0442\u0440|\u0421\u043A\u0440\u044B\u0442\u044C|\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442\u044C|\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C|\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C|\u0418\u0441\u0442\u043E\u0440\u0438\u044F|\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435|\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C|\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C|\u0423\u0434\u0430\u043B\u0438\u0442\u044C|\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0432\u0441\u0451|\u041E\u0442\u043A\u0440\u044B\u0442\u044C|\u0421\u043A\u0430\u0447\u0430\u0442\u044C|\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C|\u041E\u0442\u043C\u0435\u043D\u0430|\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u043E|\u041A\u0432\u0430\u0434\u0440\u0430\u0442|\u0428\u0438\u0440\u0438\u043D\u0430|\u0412\u044B\u0441\u043E\u0442\u0430|\u0421\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u044C \u043F\u0440\u043E\u043F\u043E\u0440\u0446\u0438\u0438|\u041F\u043E \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u0438|\u041F\u043E \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u0438|\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435|\u041E\u0442 \u0440\u0443\u043A\u0438|\u041F\u0440\u044F\u043C\u0430\u044F|\u0426\u0432\u0435\u0442|\u041F\u0440\u044F\u043C\u043E\u0443\u0433\u043E\u043B\u044C\u043D\u0438\u043A|\u041A\u0440\u0443\u0433|\u0422\u0440\u0435\u0443\u0433\u043E\u043B\u044C\u043D\u0438\u043A|\u0417\u0430\u043B\u0438\u0432\u043A\u0430|\u041A\u043E\u043D\u0442\u0443\u0440|\u0421\u0442\u0440\u0435\u043B\u043A\u0430|\u0417\u0432\u0435\u0437\u0434\u0430|\u041C\u043D\u043E\u0433\u043E\u0443\u0433\u043E\u043B\u044C\u043D\u0438\u043A|\u041C\u0435\u0441\u0442\u043E|\u0421\u0435\u0440\u0434\u0446\u0435|\u041E\u0431\u043B\u0430\u0447\u043A\u043E|\u0421\u0432\u043E\u0439 \u0437\u043D\u0430\u0447\u043E\u043A|\u0416\u0438\u0440\u043D\u044B\u0439|\u041A\u0443\u0440\u0441\u0438\u0432|\u041F\u043E\u0434\u0447\u0451\u0440\u043A\u043D\u0443\u0442\u044B\u0439|\u041F\u043E \u043B\u0435\u0432\u043E\u043C\u0443 \u043A\u0440\u0430\u044E|\u041F\u043E \u0446\u0435\u043D\u0442\u0440\u0443|\u041F\u043E \u043F\u0440\u0430\u0432\u043E\u043C\u0443 \u043A\u0440\u0430\u044E|\u0420\u0430\u0437\u043C\u0435\u0440 \u0442\u0435\u043A\u0441\u0442\u0430|\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u0449\u0435\u043B\u0447\u043E\u043A|\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u043C\u0430\u0441\u043A\u0438|\u041E\u0442\u0442\u0435\u043D\u043A\u0438 \u0441\u0435\u0440\u043E\u0433\u043E|\u0418\u043D\u0432\u0435\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C|\u0421\u0435\u043F\u0438\u044F|\u0420\u0430\u0437\u043C\u044B\u0442\u0438\u0435|\u0420\u0435\u0437\u043A\u043E\u0441\u0442\u044C|\u0420\u0435\u043B\u044C\u0435\u0444|\u0423\u0431\u0440\u0430\u0442\u044C \u0431\u0435\u043B\u044B\u0439|\u0420\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435|\u042F\u0440\u043A\u043E\u0441\u0442\u044C|\u0428\u0443\u043C|\u041F\u0438\u043A\u0441\u0435\u043B\u0438|\u0426\u0432\u0435\u0442\u043D\u043E\u0439 \u0444\u0438\u043B\u044C\u0442\u0440|\u041F\u043E\u0440\u043E\u0433|\u041E\u0442\u0442\u0435\u043D\u043E\u043A|\u0423\u043C\u043D\u043E\u0436\u0435\u043D\u0438\u0435|\u0421\u043C\u0435\u0448\u0430\u0442\u044C|\u0427\u0451\u0440\u043D\u044B\u0439|\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u043E|\u0423\u0431\u0440\u0430\u043D\u043E|\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E|\u0412\u0441\u0451|\u0413\u0440\u0443\u043F\u043F\u0430|\u0421\u043B\u043E\u0436\u0435\u043D\u0438\u0435|\u0420\u0430\u0437\u043D\u043E\u0441\u0442\u044C|\u0412\u044B\u0447\u0438\u0442\u0430\u043D\u0438\u0435|\u042D\u043A\u0440\u0430\u043D|\u0421\u0432\u0435\u0442\u043B\u0435\u0435|\u0422\u0435\u043C\u043D\u0435\u0435|\u041D\u0435\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u044C",
+    sv: "Storlek|Besk\xE4r|Spegelv\xE4nd|Rotera|Rita|Form|Ikon|Text|Mask|Filter|Maskera|Zooma in|Zooma ut|Flytta|Historik|\xC5ngra|G\xF6r om|\xC5terst\xE4ll|Radera|Radera allt|\xD6ppna|Ladda ner|Anv\xE4nd|Avbryt|Anpassad|Kvadrat|Bredd|H\xF6jd|Beh\xE5ll proportioner|V\xE5gr\xE4tt|Lodr\xE4tt|V\xE4rde|Frihand|Rak|F\xE4rg|Rektangel|Cirkel|Triangel|Fyllning|Kontur|Pil|Stj\xE4rna|M\xE5ngh\xF6rning|Plats|Hj\xE4rta|Bubbla|Egen ikon|Fet|Kursiv|Understruken|V\xE4nster|Centrera|H\xF6ger|Textstorlek|Dubbelklicka|\xD6ppna maskbild|Gr\xE5skala|Invertera|Sepia|Osk\xE4rpa|Sk\xE4rpa|Relief|Ta bort vitt|Avst\xE5nd|Ljusstyrka|Brus|Pixla|F\xE4rgfilter|Tr\xF6skel|Toning|Multiplicera|Blanda|Svart|\xC4ndrad|Borttagen|Tillagd|Allt|Grupp|Addera|Skillnad|Subtrahera|Raster|Ljusare|M\xF6rkare|Opacitet",
+    tr: "Boyut|K\u0131rp|\xC7evir|D\xF6nd\xFCr|\xC7iz|\u015Eekil|Simge|Metin|Maske|Filtre|Karart|Yak\u0131nla\u015Ft\u0131r|Uzakla\u015Ft\u0131r|Ta\u015F\u0131|Ge\xE7mi\u015F|Geri Al|Yinele|S\u0131f\u0131rla|Sil|T\xFCm\xFCn\xFC sil|A\xE7|\u0130ndir|Uygula|Vazge\xE7|\xD6zel|Kare|Geni\u015Flik|Y\xFCkseklik|En boy oran\u0131n\u0131 koru|Yatay|Dikey|De\u011Fer|Serbest|D\xFCz|Renk|Dikd\xF6rtgen|Daire|\xDC\xE7gen|Dolgu|\xC7izgi|Ok|Y\u0131ld\u0131z|\xC7okgen|Konum|Kalp|Balon|Kendi simgen|Kal\u0131n|\u0130talik|Alt\u0131 \xE7izili|Sol|Orta|Sa\u011F|Metin boyutu|\xC7ift t\u0131kla|Maske resmi a\xE7|Gri tonlama|Renkleri ters \xE7evir|Sepya|Bulan\u0131kla\u015Ft\u0131r|Keskinle\u015Ftir|Kabartma|Beyaz\u0131 kald\u0131r|Mesafe|Parlakl\u0131k|Kumlanma|Pikselle\u015Ftir|Renk filtresi|E\u015Fik|Ton|\xC7arp|Kar\u0131\u015Ft\u0131r|Siyah|De\u011Fi\u015Fti|Kald\u0131r\u0131ld\u0131|Eklendi|T\xFCm\xFC|Grup|Topla|Fark|\xC7\u0131kar|Ekran|A\xE7|Koyula\u015Ft\u0131r|Opakl\u0131k",
+    uk: "\u0420\u043E\u0437\u043C\u0456\u0440|\u041E\u0431\u0440\u0456\u0437\u0430\u0442\u0438|\u0412\u0456\u0434\u0434\u0437\u0435\u0440\u043A\u0430\u043B\u0438\u0442\u0438|\u041F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u0438|\u041C\u0430\u043B\u044E\u0432\u0430\u0442\u0438|\u0424\u0456\u0433\u0443\u0440\u0430|\u0417\u043D\u0430\u0447\u043E\u043A|\u0422\u0435\u043A\u0441\u0442|\u041C\u0430\u0441\u043A\u0430|\u0424\u0456\u043B\u044C\u0442\u0440|\u041F\u0440\u0438\u0445\u043E\u0432\u0430\u0442\u0438|\u0417\u0431\u0456\u043B\u044C\u0448\u0438\u0442\u0438|\u0417\u043C\u0435\u043D\u0448\u0438\u0442\u0438|\u041F\u0435\u0440\u0435\u0441\u0443\u043D\u0443\u0442\u0438|\u0406\u0441\u0442\u043E\u0440\u0456\u044F|\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438 \u0434\u0456\u044E|\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0438|\u0421\u043A\u0438\u043D\u0443\u0442\u0438|\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438|\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0432\u0441\u0435|\u0412\u0456\u0434\u043A\u0440\u0438\u0442\u0438|\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438|\u0417\u0430\u0441\u0442\u043E\u0441\u0443\u0432\u0430\u0442\u0438|\u0421\u043A\u0430\u0441\u0443\u0432\u0430\u0442\u0438|\u0412\u0456\u043B\u044C\u043D\u043E|\u041A\u0432\u0430\u0434\u0440\u0430\u0442|\u0428\u0438\u0440\u0438\u043D\u0430|\u0412\u0438\u0441\u043E\u0442\u0430|\u0417\u0431\u0435\u0440\u0456\u0433\u0430\u0442\u0438 \u043F\u0440\u043E\u043F\u043E\u0440\u0446\u0456\u0457|\u041F\u043E \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u0456|\u041F\u043E \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u0456|\u0417\u043D\u0430\u0447\u0435\u043D\u043D\u044F|\u0412\u0456\u0434 \u0440\u0443\u043A\u0438|\u041F\u0440\u044F\u043C\u0430|\u041A\u043E\u043B\u0456\u0440|\u041F\u0440\u044F\u043C\u043E\u043A\u0443\u0442\u043D\u0438\u043A|\u041A\u043E\u043B\u043E|\u0422\u0440\u0438\u043A\u0443\u0442\u043D\u0438\u043A|\u0417\u0430\u043B\u0438\u0432\u043A\u0430|\u041A\u043E\u043D\u0442\u0443\u0440|\u0421\u0442\u0440\u0456\u043B\u043A\u0430|\u0417\u0456\u0440\u043A\u0430|\u0411\u0430\u0433\u0430\u0442\u043E\u043A\u0443\u0442\u043D\u0438\u043A|\u041C\u0456\u0441\u0446\u0435|\u0421\u0435\u0440\u0446\u0435|\u0425\u043C\u0430\u0440\u0438\u043D\u043A\u0430|\u0421\u0432\u0456\u0439 \u0437\u043D\u0430\u0447\u043E\u043A|\u0416\u0438\u0440\u043D\u0438\u0439|\u041A\u0443\u0440\u0441\u0438\u0432|\u041F\u0456\u0434\u043A\u0440\u0435\u0441\u043B\u0435\u043D\u0438\u0439|\u041B\u0456\u0432\u043E\u0440\u0443\u0447|\u041F\u043E \u0446\u0435\u043D\u0442\u0440\u0443|\u041F\u0440\u0430\u0432\u043E\u0440\u0443\u0447|\u0420\u043E\u0437\u043C\u0456\u0440 \u0442\u0435\u043A\u0441\u0442\u0443|\u0414\u0432\u0456\u0447\u0456 \u043A\u043B\u0430\u0446\u043D\u0456\u0442\u044C|\u0412\u0456\u0434\u043A\u0440\u0438\u0442\u0438 \u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u043D\u044F \u043C\u0430\u0441\u043A\u0438|\u0412\u0456\u0434\u0442\u0456\u043D\u043A\u0438 \u0441\u0456\u0440\u043E\u0433\u043E|\u0406\u043D\u0432\u0435\u0440\u0442\u0443\u0432\u0430\u0442\u0438|\u0421\u0435\u043F\u0456\u044F|\u0420\u043E\u0437\u043C\u0438\u0442\u0442\u044F|\u0420\u0456\u0437\u043A\u0456\u0441\u0442\u044C|\u0420\u0435\u043B\u044C\u0454\u0444|\u041F\u0440\u0438\u0431\u0440\u0430\u0442\u0438 \u0431\u0456\u043B\u0438\u0439|\u0412\u0456\u0434\u0441\u0442\u0430\u043D\u044C|\u042F\u0441\u043A\u0440\u0430\u0432\u0456\u0441\u0442\u044C|\u0428\u0443\u043C|\u041F\u0456\u043A\u0441\u0435\u043B\u0456|\u041A\u043E\u043B\u044C\u043E\u0440\u043E\u0432\u0438\u0439 \u0444\u0456\u043B\u044C\u0442\u0440|\u041F\u043E\u0440\u0456\u0433|\u0412\u0456\u0434\u0442\u0456\u043D\u043E\u043A|\u041C\u043D\u043E\u0436\u0435\u043D\u043D\u044F|\u0417\u043C\u0456\u0448\u0430\u0442\u0438|\u0427\u043E\u0440\u043D\u0438\u0439|\u0417\u043C\u0456\u043D\u0435\u043D\u043E|\u041F\u0440\u0438\u0431\u0440\u0430\u043D\u043E|\u0414\u043E\u0434\u0430\u043D\u043E|\u0423\u0441\u0435|\u0413\u0440\u0443\u043F\u0430|\u0414\u043E\u0434\u0430\u0432\u0430\u043D\u043D\u044F|\u0420\u0456\u0437\u043D\u0438\u0446\u044F|\u0412\u0456\u0434\u043D\u0456\u043C\u0430\u043D\u043D\u044F|\u0415\u043A\u0440\u0430\u043D|\u0421\u0432\u0456\u0442\u043B\u0456\u0448\u0435|\u0422\u0435\u043C\u043D\u0456\u0448\u0435|\u041D\u0435\u043F\u0440\u043E\u0437\u043E\u0440\u0456\u0441\u0442\u044C",
+    "zh-Hans": "\u8C03\u6574\u5927\u5C0F|\u88C1\u526A|\u7FFB\u8F6C|\u65CB\u8F6C|\u7ED8\u5236|\u5F62\u72B6|\u56FE\u6807|\u6587\u672C|\u8499\u7248|\u6EE4\u955C|\u906E\u76D6|\u653E\u5927|\u7F29\u5C0F|\u79FB\u52A8|\u5386\u53F2\u8BB0\u5F55|\u64A4\u9500|\u91CD\u505A|\u91CD\u7F6E|\u5220\u9664|\u5168\u90E8\u5220\u9664|\u6253\u5F00|\u4E0B\u8F7D|\u5E94\u7528|\u53D6\u6D88|\u81EA\u7531|\u6B63\u65B9\u5F62|\u5BBD\u5EA6|\u9AD8\u5EA6|\u9501\u5B9A\u5BBD\u9AD8\u6BD4|\u6C34\u5E73\u7FFB\u8F6C|\u5782\u76F4\u7FFB\u8F6C|\u6570\u503C|\u81EA\u7531\u7ED8\u5236|\u76F4\u7EBF|\u989C\u8272|\u77E9\u5F62|\u5706\u5F62|\u4E09\u89D2\u5F62|\u586B\u5145|\u63CF\u8FB9|\u7BAD\u5934|\u661F\u5F62|\u591A\u8FB9\u5F62|\u4F4D\u7F6E|\u5FC3\u5F62|\u6C14\u6CE1|\u81EA\u5B9A\u4E49\u56FE\u6807|\u7C97\u4F53|\u659C\u4F53|\u4E0B\u5212\u7EBF|\u5DE6\u5BF9\u9F50|\u5C45\u4E2D|\u53F3\u5BF9\u9F50|\u6587\u5B57\u5927\u5C0F|\u53CC\u51FB|\u6253\u5F00\u8499\u7248\u56FE\u7247|\u7070\u5EA6|\u53CD\u8272|\u6000\u65E7|\u6A21\u7CCA|\u9510\u5316|\u6D6E\u96D5|\u53BB\u9664\u767D\u8272|\u8DDD\u79BB|\u4EAE\u5EA6|\u566A\u70B9|\u50CF\u7D20\u5316|\u989C\u8272\u6EE4\u955C|\u9608\u503C|\u7740\u8272|\u6B63\u7247\u53E0\u5E95|\u6DF7\u5408|\u9ED1\u8272|\u66F4\u6539|\u79FB\u9664|\u6DFB\u52A0|\u5168\u90E8|\u7EC4|\u76F8\u52A0|\u5DEE\u503C|\u76F8\u51CF|\u6EE4\u8272|\u53D8\u4EAE|\u53D8\u6697|\u4E0D\u900F\u660E\u5EA6",
+    "zh-Hant": "\u8ABF\u6574\u5927\u5C0F|\u88C1\u5207|\u7FFB\u8F49|\u65CB\u8F49|\u7E6A\u88FD|\u5F62\u72C0|\u5716\u793A|\u6587\u5B57|\u906E\u7F69|\u6FFE\u93E1|\u906E\u84CB|\u653E\u5927|\u7E2E\u5C0F|\u79FB\u52D5|\u6B77\u53F2\u8A18\u9304|\u9084\u539F|\u91CD\u505A|\u91CD\u8A2D|\u522A\u9664|\u5168\u90E8\u522A\u9664|\u958B\u555F|\u4E0B\u8F09|\u5957\u7528|\u53D6\u6D88|\u81EA\u7531|\u6B63\u65B9\u5F62|\u5BEC\u5EA6|\u9AD8\u5EA6|\u9396\u5B9A\u9577\u5BEC\u6BD4|\u6C34\u5E73\u7FFB\u8F49|\u5782\u76F4\u7FFB\u8F49|\u6578\u503C|\u81EA\u7531\u7E6A\u88FD|\u76F4\u7DDA|\u984F\u8272|\u77E9\u5F62|\u5713\u5F62|\u4E09\u89D2\u5F62|\u586B\u6EFF|\u5916\u6846|\u7BAD\u982D|\u661F\u5F62|\u591A\u908A\u5F62|\u4F4D\u7F6E|\u5FC3\u5F62|\u5C0D\u8A71\u6846|\u81EA\u8A02\u5716\u793A|\u7C97\u9AD4|\u659C\u9AD4|\u5E95\u7DDA|\u9760\u5DE6|\u7F6E\u4E2D|\u9760\u53F3|\u6587\u5B57\u5927\u5C0F|\u6309\u5169\u4E0B|\u958B\u555F\u906E\u7F69\u5716\u7247|\u7070\u968E|\u53CD\u8F49\u8272\u5F69|\u61F7\u820A|\u6A21\u7CCA|\u92B3\u5229\u5316|\u6D6E\u96D5|\u53BB\u9664\u767D\u8272|\u8DDD\u96E2|\u4EAE\u5EA6|\u96DC\u8A0A|\u50CF\u7D20\u5316|\u8272\u5F69\u6FFE\u93E1|\u81E8\u754C\u503C|\u8457\u8272|\u8272\u5F69\u589E\u503C|\u6DF7\u5408|\u9ED1\u8272|\u8B8A\u66F4|\u79FB\u9664|\u65B0\u589E|\u5168\u90E8|\u7FA4\u7D44|\u76F8\u52A0|\u5DEE\u7570\u5316|\u76F8\u6E1B|\u6FFE\u8272|\u8B8A\u4EAE|\u8B8A\u6697|\u4E0D\u900F\u660E\u5EA6"
+  };
+  var ALSO = {
+    "Zoom In": "ZoomIn",
+    "Zoom Out": "ZoomOut",
+    reset: "Reset",
+    RemoveWhite: "Remove White",
+    ColorFilter: "Color Filter",
+    "Blend-Multiply": "Multiply",
+    Diff: "Blend-Diff",
+    Subtract: "Blend-Subtract",
+    Screen: "Blend-Screen",
+    Lighten: "Blend-Lighten",
+    Darken: "Blend-Darken",
+    "Arrow-2": "Arrow",
+    "Arrow-3": "Arrow",
+    "Star-1": "Star",
+    "Star-2": "Star",
+    Sepia2: "Sepia"
+  };
+  var languages = Object.keys(ROWS);
+  function wordsFor(language) {
+    const row = ROWS[language].split("|");
+    const words = Object.fromEntries(KEYS.map((key, i) => [key, row[i]]));
+    Object.keys(ALSO).forEach((key) => {
+      const digit = (key.match(/\d$/) || [""])[0];
+      words[key] = `${words[ALSO[key]]}${digit && ` ${digit}`}`;
+    });
+    return words;
+  }
+
   // src/js/ui/locale/locale.js
   var Locale = class {
-    constructor(locale) {
-      this._locale = locale;
+    /**
+     * @param {Object.<string, string>} [own] - the page's own words, which come before ours
+     * @param {string} [language] - a language such as 'de', or 'auto' for the one of the page
+     */
+    constructor(own = {}, language = "en") {
+      const wanted = language === "auto" ? document.documentElement.lang : language;
+      this.language = pickLanguage(wanted, (tag) => languages.includes(tag));
+      this._locale = own;
+      this._words = wordsFor(this.language);
     }
     /**
      * localize message
      * @param {string} message - message who will be localized
+     * @param {string} [fallback] - what to show when nobody has a word for it
      * @returns {string}
      */
-    localize(message) {
-      return this._locale[message] || message;
+    localize(message, fallback = message) {
+      return this._locale[message] || this._words[message] || fallback;
     }
   };
   var locale_default = Locale;
@@ -30965,7 +31129,7 @@ var bundled = (() => {
       this.submenu = false;
       this.imageSize = {};
       this.uiSize = {};
-      this._locale = new locale_default(this.options.locale);
+      this._locale = new locale_default(this.options.locale, this.options.language);
       this.theme = new theme_default(this.options.theme);
       this.eventHandler = {};
       this._submenuChangeTransection = false;
@@ -31143,6 +31307,7 @@ var bundled = (() => {
             name: ""
           },
           locale: {},
+          language: "en",
           menuIconPath: "",
           menu: [
             "resize",
@@ -31289,6 +31454,7 @@ var bundled = (() => {
         submenuStyle: this.theme.getStyle("submenu")
       });
       this._selectedElement = selectedElement;
+      (0, import_forEach9.default)([...selectedElement.children], (part) => part.setAttribute("lang", this._locale.language));
       this._selectedElement.classList.add(this.options.menuBarPosition);
       this._mainElement = selector(".tui-image-editor-main");
       this._editorElementWrap = selector(".tui-image-editor-wrap");

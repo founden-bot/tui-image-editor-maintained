@@ -198,6 +198,10 @@ declare namespace tuiImageEditor {
     redact?: { style?: RedactStyle };
   }
 
+  type Language =
+    | 'ar' | 'cs' | 'da' | 'de' | 'en' | 'es' | 'fi' | 'fr' | 'he' | 'hu' | 'it' | 'ja' | 'ko' | 'nb' | 'nl' | 'pl'
+    | 'pt' | 'pt-BR' | 'ru' | 'sv' | 'tr' | 'uk' | 'zh-Hans' | 'zh-Hant';
+
   interface IIncludeUIOptions {
     loadImage?: {
       path: string;
@@ -207,7 +211,9 @@ declare namespace tuiImageEditor {
     /** Every tool when left out. */
     menu?: MenuName[] | string[];
     initMenu?: MenuName | string;
-    /** Your own words for the editor's, such as { Crop: 'Bijsnijden' }. */
+    /** The language of the editor's words. 'auto' takes the one in your page's <html lang>. English when left out. */
+    language?: Language | 'auto' | (string & {});
+    /** Your own words for the editor's, such as { Crop: 'Cut' }. They come before those of `language`. */
     locale?: { [words: string]: string };
     /** What a tool starts with. */
     defaults?: IToolDefaults;

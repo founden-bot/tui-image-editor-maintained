@@ -65,6 +65,7 @@ const ZOOM_BUTTON_TYPE = {
  *   @param {Boolean} [options.menuBarPosition=bottom] - Let
  *   @param {Boolean} [options.applyCropSelectionStyle=false] - Let
  *   @param {Boolean} [options.usageStatistics=false] - Use statistics or not
+ *   @param {string} [options.language=en] - language of the words, or 'auto' for the page's
  *   @param {Object} [options.uiSize] - ui size of editor
  *     @param {string} options.uiSize.width - width of ui
  *     @param {string} options.uiSize.height - height of ui
@@ -77,7 +78,7 @@ class Ui {
     this.submenu = false;
     this.imageSize = {};
     this.uiSize = {};
-    this._locale = new Locale(this.options.locale);
+    this._locale = new Locale(this.options.locale, this.options.language);
     this.theme = new Theme(this.options.theme);
     this.eventHandler = {};
     this._submenuChangeTransection = false;
@@ -281,6 +282,7 @@ class Ui {
           name: '',
         },
         locale: {},
+        language: 'en',
         menuIconPath: '',
         menu: [
           'resize',
@@ -448,6 +450,7 @@ class Ui {
       });
 
     this._selectedElement = selectedElement;
+    forEach([...selectedElement.children], (part) => part.setAttribute('lang', this._locale.language));
     this._selectedElement.classList.add(this.options.menuBarPosition);
 
     this._mainElement = selector('.tui-image-editor-main');

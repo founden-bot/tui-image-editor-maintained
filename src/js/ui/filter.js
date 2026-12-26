@@ -77,6 +77,7 @@ class Filter extends Submenu {
     this.selectBoxShow = false;
 
     this.checkedMap = {};
+    this._locale = locale;
     this._makeControlElement();
   }
 
@@ -410,7 +411,7 @@ class Filter extends Submenu {
     const slider = document.createElement('div');
 
     slider.id = 'tie-filter-tint-opacity';
-    rangeLabel.innerHTML = 'Opacity';
+    rangeLabel.textContent = this._locale.localize('Opacity');
     rangeWrap.appendChild(rangeLabel);
     rangeWrap.appendChild(slider);
     pickerControl.appendChild(rangeWrap);
@@ -501,7 +502,8 @@ class Filter extends Submenu {
     forEach(BLEND_OPTIONS, (option) => {
       const selectOption = document.createElement('option');
       selectOption.setAttribute('value', option);
-      selectOption.innerHTML = option.replace(/^[a-z]/, ($0) => $0.toUpperCase());
+      const name = option.replace(/^[a-z]/, ($0) => $0.toUpperCase());
+      selectOption.textContent = this._locale.localize(`Blend-${name}`, name);
       selectlist.appendChild(selectOption);
     });
   }

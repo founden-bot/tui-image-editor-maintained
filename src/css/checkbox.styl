@@ -7,9 +7,13 @@
   .{prefix}-checkbox-wrap
       display: inline-block !important;
       text-align: left;
+  // Two columns as wide as their words: in some languages those are long.
   .{prefix}-checkbox-wrap.fixed-width
-      width: 187px;
-      white-space: normal;
+      display: inline-grid !important;
+      grid-template-columns: repeat(2, minmax(88px, max-content));
+      column-gap: 20px;
+      align-items: start;
+      white-space: nowrap;
   .{prefix}-checkbox
       display: inline-block;
       margin: 1px 0 1px 0;

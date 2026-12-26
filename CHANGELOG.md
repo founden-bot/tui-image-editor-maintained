@@ -1,5 +1,12 @@
 # Changes
 
+## 4.1.0 (26 December 2026)
+
+- `includeUI.language`: the whole editor in 23 more languages with one option, or `"auto"` for the language of your page. `includeUI.locale` works as before and comes first (#110, #369).
+- The words that could not be translated now can: the blend modes, Opacity, and what the history says (#203, #885).
+- Long words get the room they need: the round buttons grow with their text, and the filters no longer run into each other.
+- "Zoom in", "Zoom out" and "Delete all" are written as words.
+
 ## 4.0.0 (26 December 2026)
 
 The first version after TOAST UI Image Editor 3.15.3. The API is the same. The numbers are issues in [the original's list](https://github.com/nhn/tui.image-editor/issues).

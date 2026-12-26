@@ -225,6 +225,44 @@ await Promise.all(names.map(async (name) => {
     }), []);
   });
 
+  await test("every language has every word", "/", async (page) => {
+    const read = (options) => page.evaluate(async (more) => {
+      const all = new window.tui.ImageEditor(document.getElementById("e"), { includeUI: { loadImage: { path: "/slow.png", name: "x" }, ...more }, cssMaxWidth: 700, cssMaxHeight: 450 }), e = document.getElementById("e");
+      ["Shape", "Load", "Delete"].forEach((name) => all.ui._addHistory(name)); all.ui._addHistory({ name: "flip", args: [0, "reset"] }); all.ui._addHistory({ name: "applyFilter", args: [0, "blendColor", { mode: "subtract" }] }); all.ui._addHistory({ name: "applyFilter", args: [0, "removeColor", {}] });
+      const words = [...(function* () { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!w.currentNode.parentElement.closest("style, svg")) yield w.currentNode.data.trim(); })(), ...[...e.querySelectorAll("[tooltip-content]")].map((n) => n.getAttribute("tooltip-content"))];
+      const found = [words.map((w) => w.replace(/\s+/g, " ")), all.ui.localize("Double Click"), e.firstElementChild.lang];
+      all.destroy(); return found;
+    }, options);
+    const [english, , tag] = await read({}); is("without the option", tag, "en");
+    const same = /^(|px|SnapApp|#\w+|[\W\d]+)$/, kept = [];
+    for (const language of ["ar", "cs", "da", "de", "es", "fi", "fr", "he", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-BR", "ru", "sv", "tr", "uk", "zh-Hans", "zh-Hant"]) {
+      const [words, text, lang] = await read({ language });
+      is(`${language}: marked and complete`, [lang, words.length, text !== "Double Click"], [language, english.length, true]);
+      const left = [...new Set(words.filter((word, i) => word === english[i] && !same.test(word)))];
+      if (left.length > 12) throw new Error(`${language} still says ${left.join(", ")}`);
+      kept.push(...left);
+      if (words.some((word) => /\b(undefined|null)\b/.test(word))) throw new Error(`${language} has a hole`);
+    }
+    if (process.env.WORDS) console.log("the same in English:", [...new Set(kept)].join(", "));
+    is("another country", (await read({ language: "de-AT" }))[2], "de"); is("unknown", (await read({ language: "xx" }))[2], "en");
+    await page.evaluate(() => { document.documentElement.lang = "nl-BE"; });
+    is("the page's own", (await read({ language: "auto" }))[0].includes("Bijsnijden"), true);
+    is("own words come first", (await read({ language: "nl", locale: { Crop: "Knippen" } }))[0].filter((w) => /Knippen|Bijsnijden/.test(w))[0], "Knippen");
+  });
+
+  for (const [language, width] of [["de", 330], ["ru", 330], ["hu", 600], ["fr", 900], ["ru", 1200], ["ar", 330]]) await test(`long words stay in reach, ${language} at ${width} pixels`, "/", async (page) => {
+    await page.evaluate((w) => { document.getElementById("place").style.width = `${w}px`; }, width);
+    await start(page, { initMenu: "crop", language });
+    for (const menu of ["resize", "crop", "flip", "rotate", "draw", "shape", "icon", "text", "mask", "filter", "redact"]) {
+      if (menu !== "crop") await page.click(`.tie-btn-${menu}`);
+      await page.waitForTimeout(menu === "resize" ? 500 : 60);
+      is(menu, await page.evaluate(() => {
+        const inside = document.getElementById("e").getBoundingClientRect(), all = [...document.querySelectorAll(".tui-image-editor-menu > .tui-image-editor-item, .tui-image-editor-header-buttons > div, .tui-image-editor-header-buttons > button, .tui-image-editor-submenu .tui-image-editor-button")].filter((e) => e.offsetWidth && !e.querySelector(".tui-image-editor-icpartition"));
+        return all.filter((e) => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 14)); return r.left < inside.left - 1 || r.right > inside.right + 1 || !hit || !e.contains(hit); }).map((e) => e.className.toString().slice(0, 60)).concat([...document.querySelectorAll(".tui-image-editor-submenu label, .tui-image-editor-submenu span")].filter((e) => e.offsetWidth && e.textContent.trim() && (e.getBoundingClientRect().right > inside.right + 1 || e.getBoundingClientRect().left < inside.left - 1)).map((e) => `text: ${e.textContent.trim()}`)).concat((() => { const boxes = [...document.querySelectorAll(".tui-image-editor-submenu .tui-image-editor-checkbox > label > span")].filter((e) => e.offsetWidth).map((e) => [e, e.getBoundingClientRect()]); return boxes.filter(([e, r]) => boxes.some(([f, q]) => f !== e && r.top < q.bottom && r.bottom > q.top && r.left < q.left && r.right > q.left - 23)).map(([e]) => `over its neighbor: ${e.textContent}`); })());
+      }), []);
+    }
+  });
+
   // Touch can only be made up in Chromium; the code is the same for a finger in every browser.
   if (name === "chromium") await test("a slider follows a finger", "/", async (page) => {
     await start(page, { initMenu: "draw" });

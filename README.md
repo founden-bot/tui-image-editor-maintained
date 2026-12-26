@@ -14,7 +14,7 @@ In `package.json`, keep the name your code imports and point it here:
 
 ```json
 "dependencies": {
-  "tui-image-editor": "github:founden-bot/tui-image-editor-maintained#v4.0.0"
+  "tui-image-editor": "github:founden-bot/tui-image-editor-maintained#v4.1.0"
 }
 ```
 
@@ -28,7 +28,7 @@ If you use `@toast-ui/react-image-editor` or `@toast-ui/vue-image-editor`, take 
 ## Start new
 
 ```sh
-npm install github:founden-bot/tui-image-editor-maintained#v4.0.0
+npm install github:founden-bot/tui-image-editor-maintained#v4.1.0
 ```
 
 ```js
@@ -48,8 +48,8 @@ const editor = new ImageEditor("#editor", {
 The element around `#editor` needs a height. Without a build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.0.0/dist/tui-image-editor.min.css">
-<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.0.0/dist/tui-image-editor.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist/tui-image-editor.min.css">
+<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist/tui-image-editor.min.js"></script>
 <div style="height: 700px"><div id="editor"></div></div>
 <script>
   const editor = new tui.ImageEditor("#editor", { includeUI: { loadImage: { path: "/photo.jpg", name: "photo" } } });
@@ -105,7 +105,7 @@ const options = { includeUI: { loadImage: { path: "/photo.jpg", name: "photo" } 
 ```js
 import tuiPlugin from "grapesjs-tui-image-editor";
 
-const files = "https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.0.0/dist";
+const files = "https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist";
 grapesjs.init({
   container: "#gjs",
   plugins: [(editor) => tuiPlugin(editor, {
@@ -122,17 +122,17 @@ A license key goes in its `config`: `config: { licenseKey: "..." }`.
 Froala's Advanced Edit button (its plugin `imageTUI`) opens this editor when you load these two files before Froala, in place of Fabric.js, tui-code-snippet, tui-color-picker and tui-image-editor 3.2.2:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.0.0/dist/tui-image-editor.min.css">
-<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.0.0/dist/tui-image-editor.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist/tui-image-editor.min.css">
+<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist/tui-image-editor.min.js"></script>
 ```
 
-With imports, as in React, give it in Froala's option `tui`. Your `imageTUIOptions` stay as they are, and `licenseKey` goes there:
+With imports, as in React, give it in Froala's option `tui`. Your `imageTUIOptions` stay as they are, `licenseKey` goes there, and so does [the language](#languages):
 
 ```js
 import ImageEditor from "tui-image-editor";
 import "tui-image-editor/dist/tui-image-editor.css";
 
-const config = { tui: { ImageEditor }, imageTUIOptions: { includeUI: { initMenu: "redact", menuBarPosition: "bottom" } } };
+const config = { tui: { ImageEditor }, imageTUIOptions: { includeUI: { initMenu: "redact", menuBarPosition: "bottom", language: "de" } } };
 ```
 
 Tried with Froala 5.6.1. [More about it](https://snapapp.im/annotate/froala)
@@ -147,10 +147,23 @@ await editor.redact({ left: 120, top: 40, width: 300, height: 24 }, "blur"); // 
 
 An ordinary blur or mosaic is worked out from the pixels under it, and short text can be worked back from it by trying every possibility. The covers here are painted new, from two colors of the area and random numbers. Nothing else of what stood there is in the exported picture.
 
+## Languages
+
+One option puts every word of the editor in another language. Version 3 is in English until you write a list of your own.
+
+```js
+includeUI: { language: "de" } // or "auto", for the language in your page's <html lang>
+```
+
+Ready are Arabic (`ar`), Chinese (`zh-Hans`, `zh-Hant`), Czech (`cs`), Danish (`da`), Dutch (`nl`), English (`en`), Finnish (`fi`), French (`fr`), German (`de`), Hebrew (`he`), Hungarian (`hu`), Italian (`it`), Japanese (`ja`), Korean (`ko`), Norwegian (`nb`), Polish (`pl`), Portuguese (`pt`, `pt-BR`), Russian (`ru`), Spanish (`es`), Swedish (`sv`), Turkish (`tr`) and Ukrainian (`uk`). `de-AT` reads `de`, and a language that is not here reads English.
+
+A list in `includeUI.locale` still works as in version 3, for a language of your own or to change a word: `{ language: "nl", locale: { Crop: "Knippen" } }`.
+
 ## What version 4 adds
 
 | Option or method | What it does |
 | --- | --- |
+| `includeUI.language` | The language of the editor's words, or `"auto"` for your page's (4.1) |
 | `includeUI.defaults` | What each tool starts with: `{ draw: { color, width }, shape: { stroke, fill, strokeWidth }, icon: { color }, text: { color, fontSize, fontFamily }, redact: { style } }` |
 | `includeUI.hide` | Buttons to leave out: `"load"`, `"download"`, `"zoomIn"`, `"zoomOut"`, `"hand"`, `"history"`, `"undo"`, `"redo"`, `"reset"`, `"delete"`, `"deleteAll"` |
 | `includeUI.onDownload` | A function that gets `{ blob, dataURL, imageName }` when Download is pressed, to upload the picture in place of saving it |

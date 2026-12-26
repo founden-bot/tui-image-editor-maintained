@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.0.0 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.1.0 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -211,9 +211,10 @@ body > textarea {
 .tui-image-editor-container .tui-image-editor-controls-buttons div {
   display: inline-block;
   position: relative;
-  width: 120px;
+  width: auto;
+  min-width: 120px;
   height: 40px;
-  padding: 0;
+  padding: 0 14px;
   line-height: 40px;
   outline: none;
   border-radius: 20px;
@@ -589,8 +590,11 @@ body > textarea {
   text-align: left;
 }
 .tui-image-editor-container .tui-image-editor-checkbox-wrap.fixed-width {
-  width: 187px;
-  white-space: normal;
+  display: inline-grid !important;
+  grid-template-columns: repeat(2, minmax(88px, max-content));
+  column-gap: 20px;
+  align-items: start;
+  white-space: nowrap;
 }
 .tui-image-editor-container .tui-image-editor-checkbox {
   display: inline-block;
@@ -859,7 +863,9 @@ body > textarea {
 }
 .tui-image-editor-container.left .tui-image-editor-checkbox-wrap.fixed-width,
 .tui-image-editor-container.right .tui-image-editor-checkbox-wrap.fixed-width {
-  width: 182px;
+  grid-template-columns: repeat(2, auto);
+  width: auto;
+  max-width: 220px;
   white-space: normal;
 }
 .tui-image-editor-container.left .tui-image-editor-range-wrap.tui-image-editor-newline label.range,
@@ -1444,7 +1450,9 @@ body > textarea {
 /* SMALL: A PHONE, OR A SMALL DIALOG */
 .tui-image-editor-container.tui-image-editor-small .tui-image-editor-header-buttons button,
 .tui-image-editor-container.tui-image-editor-small .tui-image-editor-header-buttons div {
-  width: 88px;
+  width: auto;
+  min-width: 88px;
+  padding: 0 10px;
   height: 32px;
   line-height: 30px;
 }
