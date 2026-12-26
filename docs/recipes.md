@@ -54,6 +54,25 @@ const smallFile = editor.toDataURL({ format: "jpeg", quality: 0.8 });
 const twiceAsLarge = editor.toDataURL({ multiplier: 2 });
 ```
 
+## The saved picture is cut off after zooming in
+
+Version 3 saves only the part in view, with the scroll bars of the zoom printed on it. Go back to the whole picture first:
+
+```js zoomed
+editor.resetZoom();
+const picture = editor.toDataURL();
+```
+
+For the Download button, do the same just before its own work starts:
+
+```js zoomed-button
+document.querySelector("#editor").addEventListener("click", (event) => {
+  if (event.target.closest(".tui-image-editor-download-btn")) editor.resetZoom();
+}, true);
+```
+
+The maintained version saves the whole picture from 4.2 on, whatever the zoom is, so it needs neither.
+
 ## Open another picture from an address
 
 `loadImageFromURL` changes the picture and answers with the old and the new size. Give those to `resizeEditor`, or the new picture is drawn in the space of the old one.
@@ -116,7 +135,7 @@ editor.stopDrawingMode();
 
 The crop menu shows the shapes you name, in your order. `"1200x630"` keeps the shape of that size. Leave `"free"` out and people can only crop to a shape you gave: the first one stands ready as soon as the menu opens.
 
-The resize menu gets a button for each size. With both numbers the picture is stretched to them, so crop to the same shape first. With one number the other follows.
+The resize menu gets a button for each size. With both numbers the picture is stretched to them, so crop to the same shape first. With one number the other follows. (Both are new in version 4.2.)
 
 ```js options
 includeUI: {
