@@ -8,7 +8,7 @@
     "start": "vite"
   },
   "dependencies": {
-    "tui-image-editor": "npm:tui-image-editor-maintained@^4.2.1",
+    "tui-image-editor": "npm:tui-image-editor-maintained@^4",
     "vue": "^3.5.48"
   },
   "devDependencies": {
