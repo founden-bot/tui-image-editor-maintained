@@ -1,0 +1,29 @@
+{
+  "name": "tui-image-editor-maintained",
+  "version": "4.0.0",
+  "description": "Maintained successor of TOAST UI Image Editor (tui-image-editor): same API, React 18 and 19, Vue 3, server rendering, no dependencies, no tracking, plus a redact tool that cannot be worked back.",
+  "keywords": ["tui-image-editor", "toast ui image editor", "tui", "image editor", "photo editor", "react image editor", "react 19", "vue 3", "maintained fork", "drop-in replacement", "crop", "filter", "annotate", "redact", "blur", "canvas", "fabric", "grapesjs"],
+  "homepage": "https://snapapp.im/annotate/tui-image-editor",
+  "bugs": "https://github.com/founden-bot/tui-image-editor-maintained/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/tui-image-editor-maintained.git" },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "SnapApp (https://snapapp.im)",
+  "sideEffects": ["*.css"],
+  "main": "./dist/tui-image-editor.js",
+  "module": "./dist/tui-image-editor.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/tui-image-editor.min.js",
+  "jsdelivr": "./dist/tui-image-editor.min.js",
+  "exports": {
+    ".": { "import": { "types": "./dist/index.d.mts", "default": "./dist/tui-image-editor.mjs" }, "default": { "types": "./dist/index.d.ts", "default": "./dist/tui-image-editor.js" } },
+    "./react": { "import": { "types": "./dist/react.d.mts", "default": "./dist/react.mjs" }, "default": { "types": "./dist/react.d.ts", "default": "./dist/react.js" } },
+    "./vue": { "import": { "types": "./dist/vue.d.mts", "default": "./dist/vue.mjs" }, "default": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" } },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE.md", "README.md", "CHANGELOG.md"],
+  "scripts": { "make": "node build.mjs", "test": "node test/run.mjs" },
+  "peerDependencies": { "react": ">=17", "vue": ">=3" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "vue": { "optional": true } },
+  "devDependencies": { "esbuild": "^0.28.2", "fabric": "4.6.0", "playwright": "^1.66.1", "react": "^19.3.1", "react-dom": "^19.3.1", "stylus": "^0.64.0", "tui-code-snippet": "2.3.3", "tui-color-picker": "2.2.8", "typescript": "^7.1.2", "vue": "^3.5.48" }
+}

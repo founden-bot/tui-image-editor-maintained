@@ -1,0 +1,103 @@
+prefix = 'tui-image-editor'
+
+@import 'main.styl'
+@import 'gridtable.styl'
+@import 'submenu.styl'
+@import 'checkbox.styl'
+@import 'range.styl'
+@import 'position.styl'
+@import 'icon.styl'
+@import 'colorpicker.styl'
+@import 'buttons.styl'
+.{prefix}-container.top
+    &.{prefix}-top-optimization
+      .{prefix}-controls ul
+          text-align: right;
+      .{prefix}-controls-logo
+          display: none;
+
+/* THE MARK OF THE FREE EDITION */
+.{prefix}-mark
+    position: absolute;
+    left: 14px;
+    top: 78px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 7px;
+    border-radius: 14px;
+    background: #fff;
+    color: #111;
+    font: 600 12px/18px system-ui, -apple-system, 'Segoe UI', sans-serif;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    svg
+        width: 16px;
+        height: 16px;
+.{prefix}-container
+    &.left .{prefix}-mark
+        left: 78px;
+    // In the bar under the picture, where it never covers any of it.
+    &.bottom .{prefix}-mark
+        top: auto;
+        bottom: 18px;
+
+/* NARROW: THE TWO ROUND BUTTONS WOULD COVER THE HELP MENU */
+.{prefix}-container.{prefix}-narrow
+    .{prefix}-header
+        min-width: 0;
+    .{prefix}-header-logo
+        display: none;
+    .{prefix}-help-menu.top, .{prefix}-help-menu.bottom
+        left: 8px;
+        right: auto;
+        margin: 0;
+        transform: none;
+
+/* SMALL: A PHONE, OR A SMALL DIALOG */
+.{prefix}-container.{prefix}-small
+    .{prefix}-header-buttons button,
+    .{prefix}-header-buttons div
+        width: 88px;
+        height: 32px;
+        line-height: 30px;
+    &.bottom
+        .{prefix}-main
+            top: 92px;
+        .{prefix}-mark
+            top: 10px;
+            bottom: auto;
+            left: 10px;
+        .{prefix}-controls
+            padding: 0 6px;
+        .{prefix}-menu
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            width: 100%;
+            height: 100%;
+        .{prefix}-menu > .{prefix}-item
+            flex: 0 1 40px;
+            margin: 0;
+            padding: 7px 0 3px;
+        .{prefix}-help-menu
+            top: 50px;
+            left: 8px;
+            right: 8px;
+            width: auto;
+            display: flex;
+            justify-content: space-evenly;
+        .{prefix}-help-menu > .{prefix}-item
+            flex: 0 1 40px;
+            margin: 0;
+            padding: 6px 0 4px;
+        .{prefix}-item[tooltip-content]:before,
+        .{prefix}-item[tooltip-content]:after
+            content: none !important;
+        .{prefix}-submenu
+            white-space: normal;
+            .{prefix}-submenu-item
+                padding: 0 6px;
+            .{prefix}-button
+                margin: 4px 7px;
