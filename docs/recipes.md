@@ -1,6 +1,6 @@
 # TOAST UI Image Editor: recipes
 
-Short answers to what people ask most about TOAST UI Image Editor, with code to copy. Every block here runs as it is printed: `npm run recipes` takes the code out of this page and tries it in a browser with version 4.1 of `tui-image-editor-maintained`. Where the archived version 3.15.3 needs something else, it says so.
+Short answers to what people ask most about TOAST UI Image Editor, with code to copy. Every block here runs as it is printed: `npm run recipes` takes the code out of this page and tries it in a browser with version 4.1 of `tui-image-editor-maintained`. What is not marked as new in version 4 ran in the archived version 3.15.3 too.
 
 `editor` is the editor on your page:
 
