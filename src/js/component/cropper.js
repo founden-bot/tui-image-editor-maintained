@@ -3,7 +3,7 @@ import extend from 'tui-code-snippet/object/extend';
 import Component from '@/interface/component';
 import Cropzone from '@/extension/cropzone';
 import { keyCodes, componentNames, CROPZONE_DEFAULT_OPTIONS } from '@/consts';
-import { clamp, fixFloatingPoint } from '@/util';
+import { atFullSize, clamp, fixFloatingPoint } from '@/util';
 
 const MOUSE_MOVE_THRESHOLD = 10;
 const DEFAULT_OPTION = {
@@ -93,6 +93,7 @@ class Cropper extends Component {
           cornerSize: 10,
           cornerColor: 'black',
           fill: 'transparent',
+          excludeFromExport: true,
         },
         CROPZONE_DEFAULT_OPTIONS,
         this.graphics.cropSelectionStyle
@@ -120,6 +121,7 @@ class Cropper extends Component {
       return;
     }
     canvas.remove(cropzone);
+    cropzone.dispose();
     canvas.selection = true;
     canvas.defaultCursor = 'default';
     canvas.off('mouse:down', this._listeners.mousedown);
@@ -131,16 +133,6 @@ class Cropper extends Component {
 
     fabric.util.removeListener(document, 'keydown', this._listeners.keydown);
     fabric.util.removeListener(document, 'keyup', this._listeners.keyup);
-  }
-
-  /**
-   * Change cropzone visible
-   * @param {boolean} visible - cropzone visible state
-   */
-  changeVisibility(visible) {
-    if (this._cropzone) {
-      this._cropzone.set({ visible });
-    }
   }
 
   /**
@@ -298,7 +290,7 @@ class Cropper extends Component {
 
     const imageData = {
       imageName: this.getImageName(),
-      url: canvas.toDataURL(cropRect),
+      url: atFullSize(canvas, () => canvas.toDataURL(cropRect)),
     };
 
     // Taking the frame off clears the selection, and with another menu open the interface ends cropping on that.

@@ -1,54 +1,27 @@
+import { escapeHtml } from '@/util';
+
 /**
  * @param {Object} submenuInfo - submenu info for make template
  *   @param {Locale} locale - Translate text
  *   @param {Function} makeSvgIcon - svg icon generator
+ *   @param {Array.<{name: string, label: string, ratio: ?number}>} ratios - the shapes to choose from
  * @returns {string}
  */
-export default ({ locale, makeSvgIcon }) => `
+export default ({ locale, makeSvgIcon, ratios }) => `
     <ul class="tui-image-editor-submenu-item">
-        <li class="tie-crop-preset-button">
-            <div class="tui-image-editor-button preset preset-none active">
+        <li class="tie-crop-preset-button">${ratios
+          .map(
+            ({ name, label, ratio }, index) => `
+            <div class="tui-image-editor-button preset preset-${name}${
+              index ? '' : ' active'
+            }" data-index="${index}">
                 <div>
-                    ${makeSvgIcon(['normal', 'active'], 'shape-rectangle', true)}
+                    ${makeSvgIcon(['normal', 'active'], ratio ? 'crop' : 'shape-rectangle', true)}
                 </div>
-                <label> ${locale.localize('Custom')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-square">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('Square')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-3-2">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('3:2')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-4-3">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('4:3')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-5-4">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('5:4')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-7-5">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('7:5')} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-16-9">
-                <div>
-                    ${makeSvgIcon(['normal', 'active'], 'crop', true)}
-                </div>
-                <label> ${locale.localize('16:9')} </label>
-            </div>
+                <label> ${escapeHtml(locale.localize(label))} </label>
+            </div>`
+          )
+          .join('')}
         </li>
         <li class="tui-image-editor-partition tui-image-editor-newline">
         </li>

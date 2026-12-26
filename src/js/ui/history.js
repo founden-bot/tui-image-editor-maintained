@@ -61,7 +61,8 @@ class History extends Panel {
    * Select previous history of current selected history
    */
   prev() {
-    this._historyIndex -= 1;
+    // A picture loaded from code is undone too and has no entry here: the first entry is as far back as it goes.
+    this._historyIndex = Math.max(0, this._historyIndex - 1);
     this._selectItem(this._historyIndex);
   }
 
@@ -69,7 +70,7 @@ class History extends Panel {
    * Select next history of current selected history
    */
   next() {
-    this._historyIndex += 1;
+    this._historyIndex = Math.min(this.getListLength() - 1, this._historyIndex + 1);
     this._selectItem(this._historyIndex);
   }
 

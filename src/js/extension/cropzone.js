@@ -1,6 +1,6 @@
 import { fabric } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
-import { clamp } from '@/util';
+import { clamp, screenScale } from '@/util';
 import { eventNames as events, keyCodes } from '@/consts';
 
 const CORNER_TYPE_TOP_LEFT = 'tl';
@@ -95,12 +95,18 @@ const Cropzone = fabric.util.createClass(
         moving: this._onMoving.bind(this),
         scaling: this._onScaling.bind(this),
       });
-      fabric.util.addListener(document, 'keydown', this._onKeyDown.bind(this));
-      fabric.util.addListener(document, 'keyup', this._onKeyUp.bind(this));
+      this._keys = { keydown: this._onKeyDown.bind(this), keyup: this._onKeyUp.bind(this) };
+      fabric.util.addListener(document, 'keydown', this._keys.keydown);
+      fabric.util.addListener(document, 'keyup', this._keys.keyup);
+    },
+    dispose() {
+      fabric.util.removeListener(document, 'keydown', this._keys.keydown);
+      fabric.util.removeListener(document, 'keyup', this._keys.keyup);
     },
     _renderCropzone(ctx) {
-      const cropzoneDashLineWidth = 7;
-      const cropzoneDashLineOffset = 7;
+      const scale = screenScale(this.canvas);
+      const cropzoneDashLineWidth = 7 * scale;
+      const cropzoneDashLineOffset = 7 * scale;
 
       // Calc original scale
       const originalFlipX = this.flipX ? -1 : 1;
@@ -117,18 +123,20 @@ const Cropzone = fabric.util.createClass(
       if (this.options.lineWidth) {
         this._fillInnerRect(ctx);
         this._strokeBorder(ctx, 'rgb(255, 255, 255)', {
-          lineWidth: this.options.lineWidth,
+          lineWidth: this.options.lineWidth * scale,
         });
       } else {
         // Black dash line
         this._strokeBorder(ctx, 'rgb(0, 0, 0)', {
           lineDashWidth: cropzoneDashLineWidth,
+          lineWidth: scale,
         });
 
         // White dash line
         this._strokeBorder(ctx, 'rgb(255, 255, 255)', {
           lineDashWidth: cropzoneDashLineWidth,
           lineDashOffset: cropzoneDashLineOffset,
+          lineWidth: scale,
         });
       }
 
@@ -212,7 +220,7 @@ const Cropzone = fabric.util.createClass(
 
       ctx.save();
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.lineWidth = this.options.lineWidth;
+      ctx.lineWidth = this.options.lineWidth * screenScale(this.canvas);
       ctx.beginPath();
 
       ctx.moveTo(x[0], y[1]);
@@ -422,7 +430,7 @@ const Cropzone = fabric.util.createClass(
         left: rectLeft,
         width: rectWidth,
         height: rectHeight,
-      } = this.getBoundingRect(false, true);
+      } = this.getBoundingRect(true, true);
 
       return {
         rectTop,

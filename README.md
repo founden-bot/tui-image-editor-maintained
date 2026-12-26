@@ -165,6 +165,8 @@ A list in `includeUI.locale` still works as in version 3, for a language of your
 | --- | --- |
 | `includeUI.language` | The language of the editor's words, or `"auto"` for your page's (4.1) |
 | `includeUI.defaults` | What each tool starts with: `{ draw: { color, width }, shape: { stroke, fill, strokeWidth }, icon: { color }, text: { color, fontSize, fontFamily }, redact: { style } }` |
+| `includeUI.cropRatios` | The crop shapes to offer, such as `["free", "1:1", "1200x630", { label: "Banner", ratio: "4:1" }]`. Without `"free"` the first one stands ready and no other shape is possible (4.2) |
+| `includeUI.resizeSizes` | Sizes to choose from in the resize menu, such as `["1200x630", { label: "Newsletter", width: 800 }]`. With one number the other follows (4.2) |
 | `includeUI.hide` | Buttons to leave out: `"load"`, `"download"`, `"zoomIn"`, `"zoomOut"`, `"hand"`, `"history"`, `"undo"`, `"redo"`, `"reset"`, `"delete"`, `"deleteAll"` |
 | `includeUI.onDownload` | A function that gets `{ blob, dataURL, imageName }` when Download is pressed, to upload the picture in place of saving it |
 | `licenseKey` | Takes the SnapApp mark away |

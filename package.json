@@ -1,6 +1,6 @@
 {
   "name": "tui-image-editor-maintained",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "description": "Maintained successor of TOAST UI Image Editor (tui-image-editor): same API, React 18 and 19, Vue 3, server rendering, no dependencies, no tracking, plus a redact tool that cannot be worked back.",
   "keywords": ["tui-image-editor", "toast ui image editor", "tui", "image editor", "photo editor", "react image editor", "react 19", "vue 3", "maintained fork", "drop-in replacement", "crop", "filter", "annotate", "redact", "blur", "canvas", "fabric", "grapesjs"],
   "homepage": "https://snapapp.im/annotate/tui-image-editor",

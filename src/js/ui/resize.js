@@ -1,6 +1,6 @@
 import Submenu from '@/ui/submenuBase';
 import templateHtml from '@/ui/template/submenu/resize';
-import { assignmentForDestroy, toInteger } from '@/util';
+import { assignmentForDestroy, readSize, toInteger } from '@/util';
 import Range from '@/ui/tools/range';
 import { defaultResizePixelValues } from '@/consts';
 
@@ -10,7 +10,9 @@ import { defaultResizePixelValues } from '@/consts';
  * @ignore
  */
 class Resize extends Submenu {
-  constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics }) {
+  constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics, sizes }) {
+    const choices = (sizes || []).map(readSize).filter(Boolean);
+
     super(subMenuElement, {
       locale,
       name: 'resize',
@@ -18,11 +20,13 @@ class Resize extends Submenu {
       menuBarPosition,
       templateHtml,
       usageStatistics,
+      sizes: choices,
     });
 
     this.status = 'active';
 
     this._lockState = false;
+    this._sizes = choices;
 
     /**
      * Original dimensions
@@ -49,6 +53,7 @@ class Resize extends Submenu {
       lockAspectRatio: this.selector('.tie-lock-aspect-ratio'),
       apply: this.selector('.tie-resize-button .apply'),
       cancel: this.selector('.tie-resize-button .cancel'),
+      sizes: this.selector('.tie-resize-preset-button'),
     };
   }
 
@@ -69,6 +74,7 @@ class Resize extends Submenu {
    * Returns the menu to its default state.
    */
   changeStandbyMode() {
+    this._markSize();
     this.actions.stopDrawingMode();
     this.actions.reset(true);
   }
@@ -162,14 +168,42 @@ class Resize extends Submenu {
     const apply = this._applyEventHandler.bind(this);
     const cancel = this._cancelEventHandler.bind(this);
 
+    const size = this._sizeEventHandler.bind(this);
+
     this.eventHandler = {
       apply,
       cancel,
+      size,
     };
 
     this.actions = actions;
     this._els.apply.addEventListener('click', apply);
     this._els.cancel.addEventListener('click', cancel);
+    if (this._els.sizes) {
+      this._els.sizes.addEventListener('click', size);
+    }
+  }
+
+  _sizeEventHandler(event) {
+    const button = event.target.closest('.preset');
+
+    if (button) {
+      this._markSize(button);
+      this.actions.size(this._sizes[button.dataset.index]);
+    }
+  }
+
+  /**
+   * Show which size is chosen; none without a button
+   * @param {HTMLElement} [chosen] - the button
+   * @private
+   */
+  _markSize(chosen) {
+    if (this._els.sizes) {
+      this._els.sizes
+        .querySelectorAll('.preset')
+        .forEach((button) => button.classList.toggle('active', button === chosen));
+    }
   }
 
   /**
@@ -178,6 +212,7 @@ class Resize extends Submenu {
    * @private
    */
   _changeWidthRangeHandler(value) {
+    this._markSize();
     this.actions.preview('width', toInteger(value), this._lockState);
   }
 
@@ -187,6 +222,7 @@ class Resize extends Submenu {
    * @private
    */
   _changeHeightRangeHandler(value) {
+    this._markSize();
     this.actions.preview('height', toInteger(value), this._lockState);
   }
 
@@ -211,6 +247,9 @@ class Resize extends Submenu {
   _removeEvent() {
     this._els.apply.removeEventListener('click', this.eventHandler.apply);
     this._els.cancel.removeEventListener('click', this.eventHandler.cancel);
+    if (this._els.sizes) {
+      this._els.sizes.removeEventListener('click', this.eventHandler.size);
+    }
   }
 
   _applyEventHandler() {

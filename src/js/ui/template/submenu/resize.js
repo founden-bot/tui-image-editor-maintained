@@ -1,11 +1,31 @@
+import { escapeHtml } from '@/util';
+
 /**
  * @param {Object} submenuInfo - submenu info for make template
  *   @param {Locale} locale - Translate text
  *   @param {Function} makeSvgIcon - svg icon generator
+ *   @param {Array.<{label: string, width: ?number, height: ?number}>} sizes - sizes to choose from
  * @returns {string}
  */
-export default ({ locale, makeSvgIcon }) => `
-    <ul class="tui-image-editor-submenu-item">
+export default ({ locale, makeSvgIcon, sizes }) => `
+    <ul class="tui-image-editor-submenu-item">${
+      sizes.length
+        ? `
+        <li class="tie-resize-preset-button">${sizes
+          .map(
+            ({ label }, index) => `
+            <div class="tui-image-editor-button preset" data-index="${index}">
+                <label> ${escapeHtml(locale.localize(label))} </label>
+            </div>`
+          )
+          .join('')}
+        </li>
+        <li class="tui-image-editor-partition tui-image-editor-newline"></li>
+        <li class="tui-image-editor-partition only-left-right">
+            <div></div>
+        </li>`
+        : ''
+    }
         <li class="tui-image-editor-submenu-align">
             <div class="tui-image-editor-range-wrap tui-image-editor-newline">
                 <label class="range">${locale.localize('Width')}&nbsp;</label>

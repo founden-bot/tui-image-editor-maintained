@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.1.1 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.2.0 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -1337,6 +1337,15 @@ body > textarea {
 .tie-crop-button .tui-image-editor-button.apply.active svg > use.active,
 .tie-crop-preset-button .tui-image-editor-button.apply.active svg > use.active {
   display: block;
+}
+.tui-image-editor-container .tui-image-editor-submenu .tie-resize-preset-button .tui-image-editor-button.tui-image-editor-button.preset {
+  margin: 0 4px 8px;
+  padding: 5px 10px;
+  border: 1px solid #4b4b4b;
+  border-radius: 14px;
+}
+.tui-image-editor-container .tui-image-editor-submenu .tie-resize-preset-button .tui-image-editor-button.tui-image-editor-button.preset.active {
+  border-color: #fff;
 }
 .tie-resize-button .tui-image-editor-button.apply,
 .tie-resize-preset-button .tui-image-editor-button.apply {

@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.1.1 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.2.0 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -47,29 +47,29 @@ var bundled = (() => {
   ));
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // node_modules/fabric/dist/fabric.js
+  // ../../../tuibuild/node_modules/fabric/dist/fabric.js
   var require_fabric = __commonJS({
-    "node_modules/fabric/dist/fabric.js"(exports) {
-      var fabric22 = fabric22 || { version: "4.6.0" };
+    "../../../tuibuild/node_modules/fabric/dist/fabric.js"(exports) {
+      var fabric23 = fabric23 || { version: "4.6.0" };
       if (typeof exports !== "undefined") {
-        exports.fabric = fabric22;
+        exports.fabric = fabric23;
       } else if (typeof define === "function" && define.amd) {
         define([], function() {
-          return fabric22;
+          return fabric23;
         });
       }
       if (typeof document !== "undefined" && typeof window !== "undefined") {
         if (document instanceof (typeof HTMLDocument !== "undefined" ? HTMLDocument : Document)) {
-          fabric22.document = document;
+          fabric23.document = document;
         } else {
-          fabric22.document = document.implementation.createHTMLDocument("");
+          fabric23.document = document.implementation.createHTMLDocument("");
         }
-        fabric22.window = window;
+        fabric23.window = window;
       } else {
       }
-      fabric22.isTouchSupported = "ontouchstart" in fabric22.window || "ontouchstart" in fabric22.document || fabric22.window && fabric22.window.navigator && fabric22.window.navigator.maxTouchPoints > 0;
-      fabric22.isLikelyNode = typeof Buffer !== "undefined" && typeof window === "undefined";
-      fabric22.SHARED_ATTRIBUTES = [
+      fabric23.isTouchSupported = "ontouchstart" in fabric23.window || "ontouchstart" in fabric23.document || fabric23.window && fabric23.window.navigator && fabric23.window.navigator.maxTouchPoints > 0;
+      fabric23.isLikelyNode = typeof Buffer !== "undefined" && typeof window === "undefined";
+      fabric23.SHARED_ATTRIBUTES = [
         "display",
         "transform",
         "fill",
@@ -90,37 +90,37 @@ var bundled = (() => {
         "instantiated_by_use",
         "clip-path"
       ];
-      fabric22.DPI = 96;
-      fabric22.reNum = "(?:[-+]?(?:\\d+|\\d*\\.\\d+)(?:[eE][-+]?\\d+)?)";
-      fabric22.commaWsp = "(?:\\s+,?\\s*|,\\s*)";
-      fabric22.rePathCommand = /([-+]?((\d+\.\d+)|((\d+)|(\.\d+)))(?:[eE][-+]?\d+)?)/ig;
-      fabric22.reNonWord = /[ \n\.,;!\?\-]/;
-      fabric22.fontPaths = {};
-      fabric22.iMatrix = [1, 0, 0, 1, 0, 0];
-      fabric22.svgNS = "http://www.w3.org/2000/svg";
-      fabric22.perfLimitSizeTotal = 2097152;
-      fabric22.maxCacheSideLimit = 4096;
-      fabric22.minCacheSideLimit = 256;
-      fabric22.charWidthsCache = {};
-      fabric22.textureSize = 2048;
-      fabric22.disableStyleCopyPaste = false;
-      fabric22.enableGLFiltering = true;
-      fabric22.devicePixelRatio = fabric22.window.devicePixelRatio || fabric22.window.webkitDevicePixelRatio || fabric22.window.mozDevicePixelRatio || 1;
-      fabric22.browserShadowBlurConstant = 1;
-      fabric22.arcToSegmentsCache = {};
-      fabric22.boundsOfCurveCache = {};
-      fabric22.cachesBoundsOfCurve = true;
-      fabric22.forceGLPutImageData = false;
-      fabric22.initFilterBackend = function() {
-        if (fabric22.enableGLFiltering && fabric22.isWebglSupported && fabric22.isWebglSupported(fabric22.textureSize)) {
-          console.log("max texture size: " + fabric22.maxTextureSize);
-          return new fabric22.WebglFilterBackend({ tileSize: fabric22.textureSize });
-        } else if (fabric22.Canvas2dFilterBackend) {
-          return new fabric22.Canvas2dFilterBackend();
+      fabric23.DPI = 96;
+      fabric23.reNum = "(?:[-+]?(?:\\d+|\\d*\\.\\d+)(?:[eE][-+]?\\d+)?)";
+      fabric23.commaWsp = "(?:\\s+,?\\s*|,\\s*)";
+      fabric23.rePathCommand = /([-+]?((\d+\.\d+)|((\d+)|(\.\d+)))(?:[eE][-+]?\d+)?)/ig;
+      fabric23.reNonWord = /[ \n\.,;!\?\-]/;
+      fabric23.fontPaths = {};
+      fabric23.iMatrix = [1, 0, 0, 1, 0, 0];
+      fabric23.svgNS = "http://www.w3.org/2000/svg";
+      fabric23.perfLimitSizeTotal = 2097152;
+      fabric23.maxCacheSideLimit = 4096;
+      fabric23.minCacheSideLimit = 256;
+      fabric23.charWidthsCache = {};
+      fabric23.textureSize = 2048;
+      fabric23.disableStyleCopyPaste = false;
+      fabric23.enableGLFiltering = true;
+      fabric23.devicePixelRatio = fabric23.window.devicePixelRatio || fabric23.window.webkitDevicePixelRatio || fabric23.window.mozDevicePixelRatio || 1;
+      fabric23.browserShadowBlurConstant = 1;
+      fabric23.arcToSegmentsCache = {};
+      fabric23.boundsOfCurveCache = {};
+      fabric23.cachesBoundsOfCurve = true;
+      fabric23.forceGLPutImageData = false;
+      fabric23.initFilterBackend = function() {
+        if (fabric23.enableGLFiltering && fabric23.isWebglSupported && fabric23.isWebglSupported(fabric23.textureSize)) {
+          console.log("max texture size: " + fabric23.maxTextureSize);
+          return new fabric23.WebglFilterBackend({ tileSize: fabric23.textureSize });
+        } else if (fabric23.Canvas2dFilterBackend) {
+          return new fabric23.Canvas2dFilterBackend();
         }
       };
       if (typeof document !== "undefined" && typeof window !== "undefined") {
-        window.fabric = fabric22;
+        window.fabric = fabric23;
       }
       (function() {
         function _removeEventListener(eventName, handler) {
@@ -131,7 +131,7 @@ var bundled = (() => {
           if (handler) {
             eventListener[eventListener.indexOf(handler)] = false;
           } else {
-            fabric22.util.array.fill(eventListener, false);
+            fabric23.util.array.fill(eventListener, false);
           }
         }
         function on(eventName, handler) {
@@ -200,14 +200,14 @@ var bundled = (() => {
           });
           return this;
         }
-        fabric22.Observable = {
+        fabric23.Observable = {
           fire,
           on,
           once,
           off
         };
       })();
-      fabric22.Collection = {
+      fabric23.Collection = {
         _objects: [],
         /**
          * Adds objects to collection, Canvas or Group, then renders canvas
@@ -356,7 +356,7 @@ var bundled = (() => {
           }, 0);
         }
       };
-      fabric22.CommonMethods = {
+      fabric23.CommonMethods = {
         /**
          * Sets object's properties from options
          * @param {Object} [options] Options object
@@ -372,8 +372,8 @@ var bundled = (() => {
          * @param {String} [property] property to set the Gradient to
          */
         _initGradient: function(filler, property) {
-          if (filler && filler.colorStops && !(filler instanceof fabric22.Gradient)) {
-            this.set(property, new fabric22.Gradient(filler));
+          if (filler && filler.colorStops && !(filler instanceof fabric23.Gradient)) {
+            this.set(property, new fabric23.Gradient(filler));
           }
         },
         /**
@@ -383,8 +383,8 @@ var bundled = (() => {
          * @param {Function} [callback] callback to invoke after pattern load
          */
         _initPattern: function(filler, property, callback) {
-          if (filler && filler.source && !(filler instanceof fabric22.Pattern)) {
-            this.set(property, new fabric22.Pattern(filler, callback));
+          if (filler && filler.source && !(filler instanceof fabric23.Pattern)) {
+            this.set(property, new fabric23.Pattern(filler, callback));
           } else {
             callback && callback();
           }
@@ -439,7 +439,7 @@ var bundled = (() => {
       };
       (function(global) {
         var sqrt = Math.sqrt, atan2 = Math.atan2, pow = Math.pow, PiBy180 = Math.PI / 180, PiBy2 = Math.PI / 2;
-        fabric22.util = {
+        fabric23.util = {
           /**
            * Calculate the cos of an angle, avoiding returning floats for known results
            * @static
@@ -546,8 +546,8 @@ var bundled = (() => {
            * @return {fabric.Point} The new rotated point
            */
           rotatePoint: function(point, origin, radians) {
-            var newPoint = new fabric22.Point(point.x - origin.x, point.y - origin.y), v = fabric22.util.rotateVector(newPoint, radians);
-            return new fabric22.Point(v.x, v.y).addEquals(origin);
+            var newPoint = new fabric23.Point(point.x - origin.x, point.y - origin.y), v = fabric23.util.rotateVector(newPoint, radians);
+            return new fabric23.Point(v.x, v.y).addEquals(origin);
           },
           /**
            * Rotates `vector` with `radians`
@@ -558,7 +558,7 @@ var bundled = (() => {
            * @return {Object} The new rotated point
            */
           rotateVector: function(vector, radians) {
-            var sin = fabric22.util.sin(radians), cos = fabric22.util.cos(radians), rx = vector.x * cos - vector.y * sin, ry = vector.x * sin + vector.y * cos;
+            var sin = fabric23.util.sin(radians), cos = fabric23.util.cos(radians), rx = vector.x * cos - vector.y * sin, ry = vector.x * sin + vector.y * cos;
             return {
               x: rx,
               y: ry
@@ -575,12 +575,12 @@ var bundled = (() => {
            */
           transformPoint: function(p, t, ignoreOffset) {
             if (ignoreOffset) {
-              return new fabric22.Point(
+              return new fabric23.Point(
                 t[0] * p.x + t[2] * p.y,
                 t[1] * p.x + t[3] * p.y
               );
             }
-            return new fabric22.Point(
+            return new fabric23.Point(
               t[0] * p.x + t[2] * p.y + t[4],
               t[1] * p.x + t[3] * p.y + t[5]
             );
@@ -594,10 +594,10 @@ var bundled = (() => {
           makeBoundingBoxFromPoints: function(points, transform) {
             if (transform) {
               for (var i = 0; i < points.length; i++) {
-                points[i] = fabric22.util.transformPoint(points[i], transform);
+                points[i] = fabric23.util.transformPoint(points[i], transform);
               }
             }
-            var xPoints = [points[0].x, points[1].x, points[2].x, points[3].x], minX = fabric22.util.array.min(xPoints), maxX = fabric22.util.array.max(xPoints), width = maxX - minX, yPoints = [points[0].y, points[1].y, points[2].y, points[3].y], minY = fabric22.util.array.min(yPoints), maxY = fabric22.util.array.max(yPoints), height = maxY - minY;
+            var xPoints = [points[0].x, points[1].x, points[2].x, points[3].x], minX = fabric23.util.array.min(xPoints), maxX = fabric23.util.array.max(xPoints), width = maxX - minX, yPoints = [points[0].y, points[1].y, points[2].y, points[3].y], minY = fabric23.util.array.min(yPoints), maxY = fabric23.util.array.max(yPoints), height = maxY - minY;
             return {
               left: minX,
               top: minY,
@@ -613,7 +613,7 @@ var bundled = (() => {
            * @return {Array} The inverted transform
            */
           invertTransform: function(t) {
-            var a = 1 / (t[0] * t[3] - t[1] * t[2]), r = [a * t[3], -a * t[1], -a * t[2], a * t[0]], o = fabric22.util.transformPoint({ x: t[4], y: t[5] }, r, true);
+            var a = 1 / (t[0] * t[3] - t[1] * t[2]), r = [a * t[3], -a * t[1], -a * t[2], a * t[0]], o = fabric23.util.transformPoint({ x: t[4], y: t[5] }, r, true);
             r[4] = -o.x;
             r[5] = -o.y;
             return r;
@@ -639,20 +639,20 @@ var bundled = (() => {
           parseUnit: function(value, fontSize) {
             var unit = /\D{0,2}$/.exec(value), number = parseFloat(value);
             if (!fontSize) {
-              fontSize = fabric22.Text.DEFAULT_SVG_FONT_SIZE;
+              fontSize = fabric23.Text.DEFAULT_SVG_FONT_SIZE;
             }
             switch (unit[0]) {
               case "mm":
-                return number * fabric22.DPI / 25.4;
+                return number * fabric23.DPI / 25.4;
               case "cm":
-                return number * fabric22.DPI / 2.54;
+                return number * fabric23.DPI / 2.54;
               case "in":
-                return number * fabric22.DPI;
+                return number * fabric23.DPI;
               case "pt":
-                return number * fabric22.DPI / 72;
+                return number * fabric23.DPI / 72;
               // or * 4 / 3
               case "pc":
-                return number * fabric22.DPI / 72 * 12;
+                return number * fabric23.DPI / 72 * 12;
               // or * 16
               case "em":
                 return number * fontSize;
@@ -677,8 +677,8 @@ var bundled = (() => {
            * @return {Object} klass "Class"
            */
           getKlass: function(type, namespace) {
-            type = fabric22.util.string.camelize(type.charAt(0).toUpperCase() + type.slice(1));
-            return fabric22.util.resolveNamespace(namespace)[type];
+            type = fabric23.util.string.camelize(type.charAt(0).toUpperCase() + type.slice(1));
+            return fabric23.util.resolveNamespace(namespace)[type];
           },
           /**
            * Returns array of attributes for given svg that fabric parses
@@ -714,9 +714,9 @@ var bundled = (() => {
            */
           resolveNamespace: function(namespace) {
             if (!namespace) {
-              return fabric22;
+              return fabric23;
             }
-            var parts = namespace.split("."), len = parts.length, i, obj = global || fabric22.window;
+            var parts = namespace.split("."), len = parts.length, i, obj = global || fabric23.window;
             for (i = 0; i < len; ++i) {
               obj = obj[parts[i]];
             }
@@ -735,14 +735,14 @@ var bundled = (() => {
               callback && callback.call(context, url);
               return;
             }
-            var img = fabric22.util.createImage();
+            var img = fabric23.util.createImage();
             var onLoadCallback = function() {
               callback && callback.call(context, img, false);
               img = img.onload = img.onerror = null;
             };
             img.onload = onLoadCallback;
             img.onerror = function() {
-              fabric22.log("Error loading " + img.src);
+              fabric23.log("Error loading " + img.src);
               callback && callback.call(context, null, true);
               img = img.onload = img.onerror = null;
             };
@@ -751,7 +751,7 @@ var bundled = (() => {
             }
             if (url.substring(0, 14) === "data:image/svg") {
               img.onload = null;
-              fabric22.util.loadImageInDom(img, onLoadCallback);
+              fabric23.util.loadImageInDom(img, onLoadCallback);
             }
             img.src = url;
           },
@@ -763,12 +763,12 @@ var bundled = (() => {
            * @return {Object} DOM element (div containing the SVG image)
            */
           loadImageInDom: function(img, onLoadCallback) {
-            var div = fabric22.document.createElement("div");
+            var div = fabric23.document.createElement("div");
             div.style.width = div.style.height = "1px";
             div.style.left = div.style.top = "-100%";
             div.style.position = "absolute";
             div.appendChild(img);
-            fabric22.document.querySelector("body").appendChild(div);
+            fabric23.document.querySelector("body").appendChild(div);
             img.onload = function() {
               onLoadCallback();
               div.parentNode.removeChild(div);
@@ -804,7 +804,7 @@ var bundled = (() => {
                 onLoaded();
                 return;
               }
-              var klass = fabric22.util.getKlass(o.type, namespace);
+              var klass = fabric23.util.getKlass(o.type, namespace);
               klass.fromObject(o, function(obj, error) {
                 error || (enlivenedObjects[index] = obj);
                 reviver && reviver(o, obj, error);
@@ -834,7 +834,7 @@ var bundled = (() => {
             }
             patterns.forEach(function(p, index) {
               if (p && p.source) {
-                new fabric22.Pattern(p, function(pattern) {
+                new fabric23.Pattern(p, function(pattern) {
                   enlivenedPatterns[index] = pattern;
                   onLoaded();
                 });
@@ -869,7 +869,7 @@ var bundled = (() => {
                 delete options.height;
               }
             }
-            object = new fabric22.Group(elements, options);
+            object = new fabric23.Group(elements, options);
             if (typeof path !== "undefined") {
               object.sourcePath = path;
             }
@@ -932,7 +932,7 @@ var bundled = (() => {
            * @return {CanvasElement} initialized canvas element
            */
           createCanvasElement: function() {
-            return fabric22.document.createElement("canvas");
+            return fabric23.document.createElement("canvas");
           },
           /**
            * Creates a canvas element that is a copy of another and is also painted
@@ -942,7 +942,7 @@ var bundled = (() => {
            * @return {CanvasElement} initialized canvas element
            */
           copyCanvasElement: function(canvas) {
-            var newCanvas = fabric22.util.createCanvasElement();
+            var newCanvas = fabric23.util.createCanvasElement();
             newCanvas.width = canvas.width;
             newCanvas.height = canvas.height;
             newCanvas.getContext("2d").drawImage(canvas, 0, 0);
@@ -967,7 +967,7 @@ var bundled = (() => {
            * @return {HTMLImageElement} HTML image element
            */
           createImage: function() {
-            return fabric22.document.createElement("img");
+            return fabric23.document.createElement("img");
           },
           /**
            * Multiply matrix A by matrix B to nest transformations
@@ -1019,9 +1019,9 @@ var bundled = (() => {
            */
           calcRotateMatrix: function(options) {
             if (!options.angle) {
-              return fabric22.iMatrix.concat();
+              return fabric23.iMatrix.concat();
             }
-            var theta = fabric22.util.degreesToRadians(options.angle), cos = fabric22.util.cos(theta), sin = fabric22.util.sin(theta);
+            var theta = fabric23.util.degreesToRadians(options.angle), cos = fabric23.util.cos(theta), sin = fabric23.util.sin(theta);
             return [cos, sin, -sin, cos, 0, 0];
           },
           /**
@@ -1049,7 +1049,7 @@ var bundled = (() => {
               options.flipY ? -scaleY : scaleY,
               0,
               0
-            ], multiply = fabric22.util.multiplyTransformMatrices, degreesToRadians = fabric22.util.degreesToRadians;
+            ], multiply = fabric23.util.multiplyTransformMatrices, degreesToRadians = fabric23.util.degreesToRadians;
             if (options.skewX) {
               scaleMatrix = multiply(
                 scaleMatrix,
@@ -1085,12 +1085,12 @@ var bundled = (() => {
            * @return {Number[]} transform matrix
            */
           composeMatrix: function(options) {
-            var matrix = [1, 0, 0, 1, options.translateX || 0, options.translateY || 0], multiply = fabric22.util.multiplyTransformMatrices;
+            var matrix = [1, 0, 0, 1, options.translateX || 0, options.translateY || 0], multiply = fabric23.util.multiplyTransformMatrices;
             if (options.angle) {
-              matrix = multiply(matrix, fabric22.util.calcRotateMatrix(options));
+              matrix = multiply(matrix, fabric23.util.calcRotateMatrix(options));
             }
             if (options.scaleX !== 1 || options.scaleY !== 1 || options.skewX || options.skewY || options.flipX || options.flipY) {
-              matrix = multiply(matrix, fabric22.util.calcDimensionsMatrix(options));
+              matrix = multiply(matrix, fabric23.util.calcDimensionsMatrix(options));
             }
             return matrix;
           },
@@ -1200,9 +1200,9 @@ var bundled = (() => {
           clearFabricFontCache: function(fontFamily) {
             fontFamily = (fontFamily || "").toLowerCase();
             if (!fontFamily) {
-              fabric22.charWidthsCache = {};
-            } else if (fabric22.charWidthsCache[fontFamily]) {
-              delete fabric22.charWidthsCache[fontFamily];
+              fabric23.charWidthsCache = {};
+            } else if (fabric23.charWidthsCache[fontFamily]) {
+              delete fabric23.charWidthsCache[fontFamily];
             }
           },
           /**
@@ -1262,7 +1262,7 @@ var bundled = (() => {
            */
           matrixToSVG: function(transform) {
             return "matrix(" + transform.map(function(value) {
-              return fabric22.util.toFixed(value, fabric22.Object.NUM_FRACTION_DIGITS);
+              return fabric23.util.toFixed(value, fabric23.Object.NUM_FRACTION_DIGITS);
             }).join(" ") + ")";
           },
           /**
@@ -1278,8 +1278,8 @@ var bundled = (() => {
            * @param {Array} transform the destination transform
            */
           removeTransformFromObject: function(object, transform) {
-            var inverted = fabric22.util.invertTransform(transform), finalTransform = fabric22.util.multiplyTransformMatrices(inverted, object.calcOwnMatrix());
-            fabric22.util.applyTransformToObject(object, finalTransform);
+            var inverted = fabric23.util.invertTransform(transform), finalTransform = fabric23.util.multiplyTransformMatrices(inverted, object.calcOwnMatrix());
+            fabric23.util.applyTransformToObject(object, finalTransform);
           },
           /**
            * given an object and a transform, apply the transform to the object.
@@ -1291,9 +1291,9 @@ var bundled = (() => {
            * @param {Array} transform the destination transform
            */
           addTransformToObject: function(object, transform) {
-            fabric22.util.applyTransformToObject(
+            fabric23.util.applyTransformToObject(
               object,
-              fabric22.util.multiplyTransformMatrices(transform, object.calcOwnMatrix())
+              fabric23.util.multiplyTransformMatrices(transform, object.calcOwnMatrix())
             );
           },
           /**
@@ -1303,7 +1303,7 @@ var bundled = (() => {
            * @param {Array} transform the destination transform
            */
           applyTransformToObject: function(object, transform) {
-            var options = fabric22.util.qrDecompose(transform), center = new fabric22.Point(options.translateX, options.translateY);
+            var options = fabric23.util.qrDecompose(transform), center = new fabric23.Point(options.translateX, options.translateY);
             object.flipX = false;
             object.flipY = false;
             object.set("scaleX", options.scaleX);
@@ -1347,7 +1347,7 @@ var bundled = (() => {
                 x: dimX,
                 y: dimY
               }
-            ], transformMatrix = fabric22.util.calcDimensionsMatrix(options), bbox = fabric22.util.makeBoundingBoxFromPoints(points, transformMatrix);
+            ], transformMatrix = fabric23.util.calcDimensionsMatrix(options), bbox = fabric23.util.makeBoundingBoxFromPoints(points, transformMatrix);
             return {
               x: bbox.width,
               y: bbox.height
@@ -1371,7 +1371,7 @@ var bundled = (() => {
           M: "L"
         };
         function segmentToBezier(th2, th3, cosTh, sinTh, rx, ry, cx1, cy1, mT, fromX, fromY) {
-          var costh2 = fabric22.util.cos(th2), sinth2 = fabric22.util.sin(th2), costh3 = fabric22.util.cos(th3), sinth3 = fabric22.util.sin(th3), toX = cosTh * rx * costh3 - sinTh * ry * sinth3 + cx1, toY = sinTh * rx * costh3 + cosTh * ry * sinth3 + cy1, cp1X = fromX + mT * (-cosTh * rx * sinth2 - sinTh * ry * costh2), cp1Y = fromY + mT * (-sinTh * rx * sinth2 + cosTh * ry * costh2), cp2X = toX + mT * (cosTh * rx * sinth3 + sinTh * ry * costh3), cp2Y = toY + mT * (sinTh * rx * sinth3 - cosTh * ry * costh3);
+          var costh2 = fabric23.util.cos(th2), sinth2 = fabric23.util.sin(th2), costh3 = fabric23.util.cos(th3), sinth3 = fabric23.util.sin(th3), toX = cosTh * rx * costh3 - sinTh * ry * sinth3 + cx1, toY = sinTh * rx * costh3 + cosTh * ry * sinth3 + cy1, cp1X = fromX + mT * (-cosTh * rx * sinth2 - sinTh * ry * costh2), cp1Y = fromY + mT * (-sinTh * rx * sinth2 + cosTh * ry * costh2), cp2X = toX + mT * (cosTh * rx * sinth3 + sinTh * ry * costh3), cp2Y = toY + mT * (sinTh * rx * sinth3 - cosTh * ry * costh3);
           return [
             "C",
             cp1X,
@@ -1383,7 +1383,7 @@ var bundled = (() => {
           ];
         }
         function arcToSegments(toX, toY, rx, ry, large, sweep, rotateX) {
-          var PI = Math.PI, th = rotateX * PI / 180, sinTh = fabric22.util.sin(th), cosTh = fabric22.util.cos(th), fromX = 0, fromY = 0;
+          var PI = Math.PI, th = rotateX * PI / 180, sinTh = fabric23.util.sin(th), cosTh = fabric23.util.cos(th), fromX = 0, fromY = 0;
           rx = Math.abs(rx);
           ry = Math.abs(ry);
           var px = -cosTh * toX * 0.5 - sinTh * toY * 0.5, py = -cosTh * toY * 0.5 + sinTh * toX * 0.5, rx2 = rx * rx, ry2 = ry * ry, py2 = py * py, px2 = px * px, pl = rx2 * ry2 - rx2 * py2 - ry2 * px2, root = 0;
@@ -1420,10 +1420,10 @@ var bundled = (() => {
         }
         function getBoundsOfCurve(x0, y0, x1, y1, x2, y2, x3, y3) {
           var argsString;
-          if (fabric22.cachesBoundsOfCurve) {
+          if (fabric23.cachesBoundsOfCurve) {
             argsString = _join.call(arguments);
-            if (fabric22.boundsOfCurveCache[argsString]) {
-              return fabric22.boundsOfCurveCache[argsString];
+            if (fabric23.boundsOfCurveCache[argsString]) {
+              return fabric23.boundsOfCurveCache[argsString];
             }
           }
           var sqrt = Math.sqrt, min2 = Math.min, max2 = Math.max, abs = Math.abs, tvalues = [], bounds = [[], []], a, b, c, t, t1, t2, b2ac, sqrtb2ac;
@@ -1483,8 +1483,8 @@ var bundled = (() => {
               y: max2.apply(null, bounds[1])
             }
           ];
-          if (fabric22.cachesBoundsOfCurve) {
-            fabric22.boundsOfCurveCache[argsString] = result;
+          if (fabric23.cachesBoundsOfCurve) {
+            fabric23.boundsOfCurveCache[argsString] = result;
           }
           return result;
         }
@@ -1829,15 +1829,15 @@ var bundled = (() => {
               return { x: segInfo.x, y: segInfo.y, angle: 0 };
             case "Z":
             case "z":
-              info = new fabric22.Point(segInfo.x, segInfo.y).lerp(
-                new fabric22.Point(segInfo.destX, segInfo.destY),
+              info = new fabric23.Point(segInfo.x, segInfo.y).lerp(
+                new fabric23.Point(segInfo.destX, segInfo.destY),
                 segPercent
               );
               info.angle = Math.atan2(segInfo.destY - segInfo.y, segInfo.destX - segInfo.x);
               return info;
             case "L":
-              info = new fabric22.Point(segInfo.x, segInfo.y).lerp(
-                new fabric22.Point(segment[1], segment[2]),
+              info = new fabric23.Point(segInfo.x, segInfo.y).lerp(
+                new fabric23.Point(segment[1], segment[2]),
                 segPercent
               );
               info.angle = Math.atan2(segment[2] - segInfo.y, segment[1] - segInfo.x);
@@ -1849,7 +1849,7 @@ var bundled = (() => {
           }
         }
         function parsePath(pathString) {
-          var result = [], coords = [], currentPath, parsed, re = fabric22.rePathCommand, rNumber = "[-+]?(?:\\d*\\.\\d+|\\d+\\.?)(?:[eE][-+]?\\d+)?\\s*", rNumberCommaWsp = "(" + rNumber + ")" + fabric22.commaWsp, rFlagCommaWsp = "([01])" + fabric22.commaWsp + "?", rArcSeq = rNumberCommaWsp + "?" + rNumberCommaWsp + "?" + rNumberCommaWsp + rFlagCommaWsp + rFlagCommaWsp + rNumberCommaWsp + "?(" + rNumber + ")", regArcArgumentSequence = new RegExp(rArcSeq, "g"), match, coordsStr, path;
+          var result = [], coords = [], currentPath, parsed, re = fabric23.rePathCommand, rNumber = "[-+]?(?:\\d*\\.\\d+|\\d+\\.?)(?:[eE][-+]?\\d+)?\\s*", rNumberCommaWsp = "(" + rNumber + ")" + fabric23.commaWsp, rFlagCommaWsp = "([01])" + fabric23.commaWsp + "?", rArcSeq = rNumberCommaWsp + "?" + rNumberCommaWsp + "?" + rNumberCommaWsp + rFlagCommaWsp + rFlagCommaWsp + rNumberCommaWsp + "?(" + rNumber + ")", regArcArgumentSequence = new RegExp(rArcSeq, "g"), match, coordsStr, path;
           if (!pathString || !pathString.match) {
             return result;
           }
@@ -1891,7 +1891,7 @@ var bundled = (() => {
         }
         ;
         function getSmoothPathFromPoints(points, correction) {
-          var path = [], i, p1 = new fabric22.Point(points[0].x, points[0].y), p2 = new fabric22.Point(points[1].x, points[1].y), len = points.length, multSignX = 1, multSignY = 0, manyPoints = len > 2;
+          var path = [], i, p1 = new fabric23.Point(points[0].x, points[0].y), p2 = new fabric23.Point(points[1].x, points[1].y), len = points.length, multSignX = 1, multSignY = 0, manyPoints = len > 2;
           correction = correction || 0;
           if (manyPoints) {
             multSignX = points[2].x < p2.x ? -1 : points[2].x === p2.x ? 0 : 1;
@@ -1917,7 +1917,7 @@ var bundled = (() => {
         }
         function transformPath(path, transform, pathOffset) {
           if (pathOffset) {
-            transform = fabric22.util.multiplyTransformMatrices(
+            transform = fabric23.util.multiplyTransformMatrices(
               transform,
               [1, 0, 0, 1, -pathOffset.x, -pathOffset.y]
             );
@@ -1927,7 +1927,7 @@ var bundled = (() => {
             for (var i = 1; i < pathSegment.length - 1; i += 2) {
               point.x = pathSegment[i];
               point.y = pathSegment[i + 1];
-              point = fabric22.util.transformPoint(point, transform);
+              point = fabric23.util.transformPoint(point, transform);
               newSegment[i] = point.x;
               newSegment[i + 1] = point.y;
             }
@@ -1954,21 +1954,21 @@ var bundled = (() => {
           });
         }
         ;
-        fabric22.util.joinPath = function(pathData) {
+        fabric23.util.joinPath = function(pathData) {
           return pathData.map(function(segment) {
             return segment.join(" ");
           }).join(" ");
         };
-        fabric22.util.parsePath = parsePath;
-        fabric22.util.makePathSimpler = makePathSimpler;
-        fabric22.util.getSmoothPathFromPoints = getSmoothPathFromPoints;
-        fabric22.util.getPathSegmentsInfo = getPathSegmentsInfo;
-        fabric22.util.getBoundsOfCurve = getBoundsOfCurve;
-        fabric22.util.getPointOnPath = getPointOnPath;
-        fabric22.util.transformPath = transformPath;
-        fabric22.util.fromArcToBeizers = fromArcToBeziers;
-        fabric22.util.getBoundsOfArc = getBoundsOfArc;
-        fabric22.util.drawArc = drawArc;
+        fabric23.util.parsePath = parsePath;
+        fabric23.util.makePathSimpler = makePathSimpler;
+        fabric23.util.getSmoothPathFromPoints = getSmoothPathFromPoints;
+        fabric23.util.getPathSegmentsInfo = getPathSegmentsInfo;
+        fabric23.util.getBoundsOfCurve = getBoundsOfCurve;
+        fabric23.util.getPointOnPath = getPointOnPath;
+        fabric23.util.transformPath = transformPath;
+        fabric23.util.fromArcToBeizers = fromArcToBeziers;
+        fabric23.util.getBoundsOfArc = getBoundsOfArc;
+        fabric23.util.drawArc = drawArc;
       })();
       (function() {
         var slice = Array.prototype.slice;
@@ -2016,7 +2016,7 @@ var bundled = (() => {
           }
           return result;
         }
-        fabric22.util.array = {
+        fabric23.util.array = {
           fill,
           invoke,
           min: min2,
@@ -2026,7 +2026,7 @@ var bundled = (() => {
       (function() {
         function extend24(destination, source, deep) {
           if (deep) {
-            if (!fabric22.isLikelyNode && source instanceof Element) {
+            if (!fabric23.isLikelyNode && source instanceof Element) {
               destination = source;
             } else if (source instanceof Array) {
               destination = [];
@@ -2054,11 +2054,11 @@ var bundled = (() => {
         function clone(object, deep) {
           return extend24({}, object, deep);
         }
-        fabric22.util.object = {
+        fabric23.util.object = {
           extend: extend24,
           clone
         };
-        fabric22.util.object.extend(fabric22.util, fabric22.Observable);
+        fabric23.util.object.extend(fabric23.util, fabric23.Observable);
       })();
       (function() {
         function camelize(string) {
@@ -2109,7 +2109,7 @@ var bundled = (() => {
           }
           return false;
         }
-        fabric22.util.string = {
+        fabric23.util.string = {
           camelize,
           capitalize,
           escapeXml,
@@ -2194,14 +2194,14 @@ var bundled = (() => {
           klass.prototype.callSuper = callSuper;
           return klass;
         }
-        fabric22.util.createClass = createClass;
+        fabric23.util.createClass = createClass;
       })();
       (function() {
-        var couldUseAttachEvent = !!fabric22.document.createElement("div").attachEvent, touchEvents = ["touchstart", "touchmove", "touchend"];
-        fabric22.util.addListener = function(element, eventName, handler, options) {
+        var couldUseAttachEvent = !!fabric23.document.createElement("div").attachEvent, touchEvents = ["touchstart", "touchmove", "touchend"];
+        fabric23.util.addListener = function(element, eventName, handler, options) {
           element && element.addEventListener(eventName, handler, couldUseAttachEvent ? false : options);
         };
-        fabric22.util.removeListener = function(element, eventName, handler, options) {
+        fabric23.util.removeListener = function(element, eventName, handler, options) {
           element && element.removeEventListener(eventName, handler, couldUseAttachEvent ? false : options);
         };
         function getTouchInfo(event) {
@@ -2211,14 +2211,14 @@ var bundled = (() => {
           }
           return event;
         }
-        fabric22.util.getPointer = function(event) {
-          var element = event.target, scroll = fabric22.util.getScrollLeftTop(element), _evt = getTouchInfo(event);
+        fabric23.util.getPointer = function(event) {
+          var element = event.target, scroll = fabric23.util.getScrollLeftTop(element), _evt = getTouchInfo(event);
           return {
             x: _evt.clientX + scroll.left,
             y: _evt.clientY + scroll.top
           };
         };
-        fabric22.util.isTouchEvent = function(event) {
+        fabric23.util.isTouchEvent = function(event) {
           return touchEvents.indexOf(event.type) > -1 || event.pointerType === "touch";
         };
       })();
@@ -2242,7 +2242,7 @@ var bundled = (() => {
           }
           return element;
         }
-        var parseEl = fabric22.document.createElement("div"), supportsOpacity = typeof parseEl.style.opacity === "string", supportsFilters = typeof parseEl.style.filter === "string", reOpacity = /alpha\s*\(\s*opacity\s*=\s*([^\)]+)\)/, setOpacity = function(element) {
+        var parseEl = fabric23.document.createElement("div"), supportsOpacity = typeof parseEl.style.opacity === "string", supportsFilters = typeof parseEl.style.filter === "string", reOpacity = /alpha\s*\(\s*opacity\s*=\s*([^\)]+)\)/, setOpacity = function(element) {
           return element;
         };
         if (supportsOpacity) {
@@ -2265,18 +2265,18 @@ var bundled = (() => {
             return element;
           };
         }
-        fabric22.util.setStyle = setStyle;
+        fabric23.util.setStyle = setStyle;
       })();
       (function() {
         var _slice = Array.prototype.slice;
         function getById(id) {
-          return typeof id === "string" ? fabric22.document.getElementById(id) : id;
+          return typeof id === "string" ? fabric23.document.getElementById(id) : id;
         }
         var sliceCanConvertNodelists, toArray = function(arrayLike) {
           return _slice.call(arrayLike, 0);
         };
         try {
-          sliceCanConvertNodelists = toArray(fabric22.document.childNodes) instanceof Array;
+          sliceCanConvertNodelists = toArray(fabric23.document.childNodes) instanceof Array;
         } catch (err) {
         }
         if (!sliceCanConvertNodelists) {
@@ -2289,7 +2289,7 @@ var bundled = (() => {
           };
         }
         function makeElement(tagName, attributes) {
-          var el = fabric22.document.createElement(tagName);
+          var el = fabric23.document.createElement(tagName);
           for (var prop in attributes) {
             if (prop === "class") {
               el.className = attributes[prop];
@@ -2317,13 +2317,13 @@ var bundled = (() => {
           return wrapper;
         }
         function getScrollLeftTop(element) {
-          var left = 0, top = 0, docElement = fabric22.document.documentElement, body = fabric22.document.body || {
+          var left = 0, top = 0, docElement = fabric23.document.documentElement, body = fabric23.document.body || {
             scrollLeft: 0,
             scrollTop: 0
           };
           while (element && (element.parentNode || element.host)) {
             element = element.parentNode || element.host;
-            if (element === fabric22.document) {
+            if (element === fabric23.document) {
               left = body.scrollLeft || docElement.scrollLeft || 0;
               top = body.scrollTop || docElement.scrollTop || 0;
             } else {
@@ -2360,9 +2360,9 @@ var bundled = (() => {
           };
         }
         var getElementStyle;
-        if (fabric22.document.defaultView && fabric22.document.defaultView.getComputedStyle) {
+        if (fabric23.document.defaultView && fabric23.document.defaultView.getComputedStyle) {
           getElementStyle = function(element, attr) {
-            var style = fabric22.document.defaultView.getComputedStyle(element, null);
+            var style = fabric23.document.defaultView.getComputedStyle(element, null);
             return style ? style[attr] : void 0;
           };
         } else {
@@ -2375,10 +2375,10 @@ var bundled = (() => {
           };
         }
         (function() {
-          var style = fabric22.document.documentElement.style, selectProp = "userSelect" in style ? "userSelect" : "MozUserSelect" in style ? "MozUserSelect" : "WebkitUserSelect" in style ? "WebkitUserSelect" : "KhtmlUserSelect" in style ? "KhtmlUserSelect" : "";
+          var style = fabric23.document.documentElement.style, selectProp = "userSelect" in style ? "userSelect" : "MozUserSelect" in style ? "MozUserSelect" : "WebkitUserSelect" in style ? "WebkitUserSelect" : "KhtmlUserSelect" in style ? "KhtmlUserSelect" : "";
           function makeElementUnselectable(element) {
             if (typeof element.onselectstart !== "undefined") {
-              element.onselectstart = fabric22.util.falseFunction;
+              element.onselectstart = fabric23.util.falseFunction;
             }
             if (selectProp) {
               element.style[selectProp] = "none";
@@ -2398,19 +2398,19 @@ var bundled = (() => {
             }
             return element;
           }
-          fabric22.util.makeElementUnselectable = makeElementUnselectable;
-          fabric22.util.makeElementSelectable = makeElementSelectable;
+          fabric23.util.makeElementUnselectable = makeElementUnselectable;
+          fabric23.util.makeElementSelectable = makeElementSelectable;
         })();
         function getNodeCanvas(element) {
-          var impl = fabric22.jsdomImplForWrapper(element);
+          var impl = fabric23.jsdomImplForWrapper(element);
           return impl._canvas || impl._image;
         }
         ;
         function cleanUpJsdomNode(element) {
-          if (!fabric22.isLikelyNode) {
+          if (!fabric23.isLikelyNode) {
             return;
           }
-          var impl = fabric22.jsdomImplForWrapper(element);
+          var impl = fabric23.jsdomImplForWrapper(element);
           if (impl) {
             impl._image = null;
             impl._canvas = null;
@@ -2423,16 +2423,16 @@ var bundled = (() => {
           ctx.imageSmoothingEnabled = ctx.imageSmoothingEnabled || ctx.webkitImageSmoothingEnabled || ctx.mozImageSmoothingEnabled || ctx.msImageSmoothingEnabled || ctx.oImageSmoothingEnabled;
           ctx.imageSmoothingEnabled = value;
         }
-        fabric22.util.setImageSmoothing = setImageSmoothing;
-        fabric22.util.getById = getById;
-        fabric22.util.toArray = toArray;
-        fabric22.util.addClass = addClass;
-        fabric22.util.makeElement = makeElement;
-        fabric22.util.wrapElement = wrapElement;
-        fabric22.util.getScrollLeftTop = getScrollLeftTop;
-        fabric22.util.getElementOffset = getElementOffset;
-        fabric22.util.getNodeCanvas = getNodeCanvas;
-        fabric22.util.cleanUpJsdomNode = cleanUpJsdomNode;
+        fabric23.util.setImageSmoothing = setImageSmoothing;
+        fabric23.util.getById = getById;
+        fabric23.util.toArray = toArray;
+        fabric23.util.addClass = addClass;
+        fabric23.util.makeElement = makeElement;
+        fabric23.util.wrapElement = wrapElement;
+        fabric23.util.getScrollLeftTop = getScrollLeftTop;
+        fabric23.util.getElementOffset = getElementOffset;
+        fabric23.util.getNodeCanvas = getNodeCanvas;
+        fabric23.util.cleanUpJsdomNode = cleanUpJsdomNode;
       })();
       (function() {
         function addParamToUrl(url, param) {
@@ -2443,7 +2443,7 @@ var bundled = (() => {
         function request(url, options) {
           options || (options = {});
           var method = options.method ? options.method.toUpperCase() : "GET", onComplete = options.onComplete || function() {
-          }, xhr = new fabric22.window.XMLHttpRequest(), body = options.body || options.parameters;
+          }, xhr = new fabric23.window.XMLHttpRequest(), body = options.body || options.parameters;
           xhr.onreadystatechange = function() {
             if (xhr.readyState === 4) {
               onComplete(xhr);
@@ -2463,10 +2463,10 @@ var bundled = (() => {
           xhr.send(body);
           return xhr;
         }
-        fabric22.util.request = request;
+        fabric23.util.request = request;
       })();
-      fabric22.log = console.log;
-      fabric22.warn = console.warn;
+      fabric23.log = console.log;
+      fabric23.warn = console.warn;
       (function() {
         function noop() {
           return false;
@@ -2504,19 +2504,19 @@ var bundled = (() => {
             cancel = true;
           };
         }
-        var _requestAnimFrame = fabric22.window.requestAnimationFrame || fabric22.window.webkitRequestAnimationFrame || fabric22.window.mozRequestAnimationFrame || fabric22.window.oRequestAnimationFrame || fabric22.window.msRequestAnimationFrame || function(callback) {
-          return fabric22.window.setTimeout(callback, 1e3 / 60);
+        var _requestAnimFrame = fabric23.window.requestAnimationFrame || fabric23.window.webkitRequestAnimationFrame || fabric23.window.mozRequestAnimationFrame || fabric23.window.oRequestAnimationFrame || fabric23.window.msRequestAnimationFrame || function(callback) {
+          return fabric23.window.setTimeout(callback, 1e3 / 60);
         };
-        var _cancelAnimFrame = fabric22.window.cancelAnimationFrame || fabric22.window.clearTimeout;
+        var _cancelAnimFrame = fabric23.window.cancelAnimationFrame || fabric23.window.clearTimeout;
         function requestAnimFrame() {
-          return _requestAnimFrame.apply(fabric22.window, arguments);
+          return _requestAnimFrame.apply(fabric23.window, arguments);
         }
         function cancelAnimFrame() {
-          return _cancelAnimFrame.apply(fabric22.window, arguments);
+          return _cancelAnimFrame.apply(fabric23.window, arguments);
         }
-        fabric22.util.animate = animate;
-        fabric22.util.requestAnimFrame = requestAnimFrame;
-        fabric22.util.cancelAnimFrame = cancelAnimFrame;
+        fabric23.util.animate = animate;
+        fabric23.util.requestAnimFrame = requestAnimFrame;
+        fabric23.util.cancelAnimFrame = cancelAnimFrame;
       })();
       (function() {
         function calculateColor(begin, end, pos) {
@@ -2526,9 +2526,9 @@ var bundled = (() => {
           return color;
         }
         function animateColor(fromColor, toColor, duration, options) {
-          var startColor = new fabric22.Color(fromColor).getSource(), endColor = new fabric22.Color(toColor).getSource(), originalOnComplete = options.onComplete, originalOnChange = options.onChange;
+          var startColor = new fabric23.Color(fromColor).getSource(), endColor = new fabric23.Color(toColor).getSource(), originalOnComplete = options.onComplete, originalOnChange = options.onChange;
           options = options || {};
-          return fabric22.util.animate(fabric22.util.object.extend(options, {
+          return fabric23.util.animate(fabric23.util.object.extend(options, {
             duration: duration || 500,
             startValue: startColor,
             endValue: endColor,
@@ -2561,7 +2561,7 @@ var bundled = (() => {
             }
           }));
         }
-        fabric22.util.animateColor = animateColor;
+        fabric23.util.animateColor = animateColor;
       })();
       (function() {
         function normalize(a, c, p, s) {
@@ -2747,7 +2747,7 @@ var bundled = (() => {
           }
           return easeOutBounce(t * 2 - d, 0, c, d) * 0.5 + c * 0.5 + b;
         }
-        fabric22.util.ease = {
+        fabric23.util.ease = {
           /**
            * Quadratic easing in
            * @memberOf fabric.util.ease
@@ -2810,7 +2810,7 @@ var bundled = (() => {
       })();
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, clone = fabric23.util.object.clone, toFixed = fabric23.util.toFixed, parseUnit = fabric23.util.parseUnit, multiplyTransformMatrices = fabric23.util.multiplyTransformMatrices, svgValidTagNames = [
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, clone = fabric24.util.object.clone, toFixed = fabric24.util.toFixed, parseUnit = fabric24.util.parseUnit, multiplyTransformMatrices = fabric24.util.multiplyTransformMatrices, svgValidTagNames = [
           "path",
           "circle",
           "polygon",
@@ -2855,13 +2855,13 @@ var bundled = (() => {
           stroke: "strokeOpacity",
           fill: "fillOpacity"
         }, fSize = "font-size", cPath = "clip-path";
-        fabric23.svgValidTagNamesRegEx = getSvgRegex(svgValidTagNames);
-        fabric23.svgViewBoxElementsRegEx = getSvgRegex(svgViewBoxElements);
-        fabric23.svgInvalidAncestorsRegEx = getSvgRegex(svgInvalidAncestors);
-        fabric23.svgValidParentsRegEx = getSvgRegex(svgValidParents);
-        fabric23.cssRules = {};
-        fabric23.gradientDefs = {};
-        fabric23.clipPaths = {};
+        fabric24.svgValidTagNamesRegEx = getSvgRegex(svgValidTagNames);
+        fabric24.svgViewBoxElementsRegEx = getSvgRegex(svgViewBoxElements);
+        fabric24.svgInvalidAncestorsRegEx = getSvgRegex(svgInvalidAncestors);
+        fabric24.svgValidParentsRegEx = getSvgRegex(svgValidParents);
+        fabric24.cssRules = {};
+        fabric24.gradientDefs = {};
+        fabric24.clipPaths = {};
         function normalizeAttr(attr) {
           if (attr in attributesMap) {
             return attributesMap[attr];
@@ -2884,10 +2884,10 @@ var bundled = (() => {
             if (parentAttributes && parentAttributes.transformMatrix) {
               value = multiplyTransformMatrices(
                 parentAttributes.transformMatrix,
-                fabric23.parseTransformAttribute(value)
+                fabric24.parseTransformAttribute(value)
               );
             } else {
-              value = fabric23.parseTransformAttribute(value);
+              value = fabric24.parseTransformAttribute(value);
             }
           } else if (attr === "visible") {
             value = value !== "none" && value !== "hidden";
@@ -2930,15 +2930,15 @@ var bundled = (() => {
               continue;
             }
             if (typeof attributes[attr] === "undefined") {
-              if (!fabric23.Object.prototype[attr]) {
+              if (!fabric24.Object.prototype[attr]) {
                 continue;
               }
-              attributes[attr] = fabric23.Object.prototype[attr];
+              attributes[attr] = fabric24.Object.prototype[attr];
             }
             if (attributes[attr].indexOf("url(") === 0) {
               continue;
             }
-            var color = new fabric23.Color(attributes[attr]);
+            var color = new fabric24.Color(attributes[attr]);
             attributes[attr] = color.setAlpha(toFixed(color.getAlpha() * attributes[colorAttributes[attr]], 2)).toRgba();
           }
           return attributes;
@@ -2952,9 +2952,9 @@ var bundled = (() => {
           }
           return nodeArray;
         }
-        fabric23.parseTransformAttribute = (function() {
+        fabric24.parseTransformAttribute = (function() {
           function rotateMatrix(matrix2, args) {
-            var cos = fabric23.util.cos(args[0]), sin = fabric23.util.sin(args[0]), x = 0, y = 0;
+            var cos = fabric24.util.cos(args[0]), sin = fabric24.util.sin(args[0]), x = 0, y = 0;
             if (args.length === 3) {
               x = args[1];
               y = args[2];
@@ -2972,7 +2972,7 @@ var bundled = (() => {
             matrix2[3] = multiplierY;
           }
           function skewMatrix(matrix2, args, pos) {
-            matrix2[pos] = Math.tan(fabric23.util.degreesToRadians(args[0]));
+            matrix2[pos] = Math.tan(fabric24.util.degreesToRadians(args[0]));
           }
           function translateMatrix(matrix2, args) {
             matrix2[4] = args[0];
@@ -2980,7 +2980,7 @@ var bundled = (() => {
               matrix2[5] = args[1];
             }
           }
-          var iMatrix = fabric23.iMatrix, number = fabric23.reNum, commaWsp = fabric23.commaWsp, skewX = "(?:(skewX)\\s*\\(\\s*(" + number + ")\\s*\\))", skewY = "(?:(skewY)\\s*\\(\\s*(" + number + ")\\s*\\))", rotate = "(?:(rotate)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + "))?\\s*\\))", scale = "(?:(scale)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + "))?\\s*\\))", translate = "(?:(translate)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + "))?\\s*\\))", matrix = "(?:(matrix)\\s*\\(\\s*(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")\\s*\\))", transform = "(?:" + matrix + "|" + translate + "|" + scale + "|" + rotate + "|" + skewX + "|" + skewY + ")", transforms = "(?:" + transform + "(?:" + commaWsp + "*" + transform + ")*)", transformList = "^\\s*(?:" + transforms + "?)\\s*$", reTransformList = new RegExp(transformList), reTransform = new RegExp(transform, "g");
+          var iMatrix = fabric24.iMatrix, number = fabric24.reNum, commaWsp = fabric24.commaWsp, skewX = "(?:(skewX)\\s*\\(\\s*(" + number + ")\\s*\\))", skewY = "(?:(skewY)\\s*\\(\\s*(" + number + ")\\s*\\))", rotate = "(?:(rotate)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + "))?\\s*\\))", scale = "(?:(scale)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + "))?\\s*\\))", translate = "(?:(translate)\\s*\\(\\s*(" + number + ")(?:" + commaWsp + "(" + number + "))?\\s*\\))", matrix = "(?:(matrix)\\s*\\(\\s*(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")" + commaWsp + "(" + number + ")\\s*\\))", transform = "(?:" + matrix + "|" + translate + "|" + scale + "|" + rotate + "|" + skewX + "|" + skewY + ")", transforms = "(?:" + transform + "(?:" + commaWsp + "*" + transform + ")*)", transformList = "^\\s*(?:" + transforms + "?)\\s*$", reTransformList = new RegExp(transformList), reTransform = new RegExp(transform, "g");
           return function(attributeValue) {
             var matrix2 = iMatrix.concat(), matrices = [];
             if (!attributeValue || attributeValue && !reTransformList.test(attributeValue)) {
@@ -2995,7 +2995,7 @@ var bundled = (() => {
                   translateMatrix(matrix2, args);
                   break;
                 case "rotate":
-                  args[0] = fabric23.util.degreesToRadians(args[0]);
+                  args[0] = fabric24.util.degreesToRadians(args[0]);
                   rotateMatrix(matrix2, args);
                   break;
                 case "scale":
@@ -3017,7 +3017,7 @@ var bundled = (() => {
             var combinedMatrix = matrices[0];
             while (matrices.length > 1) {
               matrices.shift();
-              combinedMatrix = fabric23.util.multiplyTransformMatrices(combinedMatrix, matrices[0]);
+              combinedMatrix = fabric24.util.multiplyTransformMatrices(combinedMatrix, matrices[0]);
             }
             return combinedMatrix;
           };
@@ -3044,10 +3044,10 @@ var bundled = (() => {
         }
         function getGlobalStylesForElement(element, svgUid) {
           var styles = {};
-          for (var rule in fabric23.cssRules[svgUid]) {
+          for (var rule in fabric24.cssRules[svgUid]) {
             if (elementMatchesRule(element, rule.split(" "))) {
-              for (var property in fabric23.cssRules[svgUid][rule]) {
-                styles[property] = fabric23.cssRules[svgUid][rule][property];
+              for (var property in fabric24.cssRules[svgUid][rule]) {
+                styles[property] = fabric24.cssRules[svgUid][rule][property];
               }
             }
           }
@@ -3110,7 +3110,7 @@ var bundled = (() => {
             if (xlinkAttribute === null) {
               return;
             }
-            var xlink = xlinkAttribute.substr(1), x = el.getAttribute("x") || 0, y = el.getAttribute("y") || 0, el2 = elementById(doc, xlink).cloneNode(true), currentTrans = (el2.getAttribute("transform") || "") + " translate(" + x + ", " + y + ")", parentNode, oldLength = nodelist.length, attr, j, attrs, len, namespace = fabric23.svgNS;
+            var xlink = xlinkAttribute.substr(1), x = el.getAttribute("x") || 0, y = el.getAttribute("y") || 0, el2 = elementById(doc, xlink).cloneNode(true), currentTrans = (el2.getAttribute("transform") || "") + " translate(" + x + ", " + y + ")", parentNode, oldLength = nodelist.length, attr, j, attrs, len, namespace = fabric24.svgNS;
             applyViewboxTransform(el2);
             if (/^svg$/i.test(el2.nodeName)) {
               var el3 = el2.ownerDocument.createElementNS(namespace, "g");
@@ -3145,10 +3145,10 @@ var bundled = (() => {
           }
         }
         var reViewBoxAttrValue = new RegExp(
-          "^\\s*(" + fabric23.reNum + "+)\\s*,?\\s*(" + fabric23.reNum + "+)\\s*,?\\s*(" + fabric23.reNum + "+)\\s*,?\\s*(" + fabric23.reNum + "+)\\s*$"
+          "^\\s*(" + fabric24.reNum + "+)\\s*,?\\s*(" + fabric24.reNum + "+)\\s*,?\\s*(" + fabric24.reNum + "+)\\s*,?\\s*(" + fabric24.reNum + "+)\\s*$"
         );
         function applyViewboxTransform(element) {
-          if (!fabric23.svgViewBoxElementsRegEx.test(element.nodeName)) {
+          if (!fabric24.svgViewBoxElementsRegEx.test(element.nodeName)) {
             return {};
           }
           var viewBoxAttr = element.getAttribute("viewBox"), scaleX = 1, scaleY = 1, minX = 0, minY = 0, viewBoxWidth, viewBoxHeight, matrix, el, widthAttr = element.getAttribute("width"), heightAttr = element.getAttribute("height"), x = element.getAttribute("x") || 0, y = element.getAttribute("y") || 0, preserveAspectRatio = element.getAttribute("preserveAspectRatio") || "", missingViewBox = !viewBoxAttr || !(viewBoxAttr = viewBoxAttr.match(reViewBoxAttrValue)), missingDimAttr = !widthAttr || !heightAttr || widthAttr === "100%" || heightAttr === "100%", toBeParsed = missingViewBox && missingDimAttr, parsedDim = {}, translateMatrix = "", widthDiff = 0, heightDiff = 0;
@@ -3189,7 +3189,7 @@ var bundled = (() => {
             parsedDim.width = viewBoxWidth;
             parsedDim.height = viewBoxHeight;
           }
-          preserveAspectRatio = fabric23.util.parsePreserveAspectRatioAttribute(preserveAspectRatio);
+          preserveAspectRatio = fabric24.util.parsePreserveAspectRatioAttribute(preserveAspectRatio);
           if (preserveAspectRatio.alignX !== "none") {
             if (preserveAspectRatio.meetOrSlice === "meet") {
               scaleY = scaleX = scaleX > scaleY ? scaleY : scaleX;
@@ -3220,7 +3220,7 @@ var bundled = (() => {
           }
           matrix = translateMatrix + " matrix(" + scaleX + " 0 0 " + scaleY + " " + (minX * scaleX + widthDiff) + " " + (minY * scaleY + heightDiff) + ") ";
           if (element.nodeName === "svg") {
-            el = element.ownerDocument.createElementNS(fabric23.svgNS, "g");
+            el = element.ownerDocument.createElementNS(fabric24.svgNS, "g");
             while (element.firstChild) {
               el.appendChild(element.firstChild);
             }
@@ -3242,15 +3242,15 @@ var bundled = (() => {
           }
           return false;
         }
-        fabric23.parseSVGDocument = function(doc, callback, reviver, parsingOptions) {
+        fabric24.parseSVGDocument = function(doc, callback, reviver, parsingOptions) {
           if (!doc) {
             return;
           }
           parseUseDirectives(doc);
-          var svgUid = fabric23.Object.__uid++, i, len, options = applyViewboxTransform(doc), descendants = fabric23.util.toArray(doc.getElementsByTagName("*"));
+          var svgUid = fabric24.Object.__uid++, i, len, options = applyViewboxTransform(doc), descendants = fabric24.util.toArray(doc.getElementsByTagName("*"));
           options.crossOrigin = parsingOptions && parsingOptions.crossOrigin;
           options.svgUid = svgUid;
-          if (descendants.length === 0 && fabric23.isLikelyNode) {
+          if (descendants.length === 0 && fabric24.isLikelyNode) {
             descendants = doc.selectNodes('//*[name(.)!="svg"]');
             var arr = [];
             for (i = 0, len = descendants.length; i < len; i++) {
@@ -3260,7 +3260,7 @@ var bundled = (() => {
           }
           var elements = descendants.filter(function(el) {
             applyViewboxTransform(el);
-            return fabric23.svgValidTagNamesRegEx.test(el.nodeName.replace("svg:", "")) && !hasAncestorWithNodeName(el, fabric23.svgInvalidAncestorsRegEx);
+            return fabric24.svgValidTagNamesRegEx.test(el.nodeName.replace("svg:", "")) && !hasAncestorWithNodeName(el, fabric24.svgInvalidAncestorsRegEx);
           });
           if (!elements || elements && !elements.length) {
             callback && callback([], {});
@@ -3271,19 +3271,19 @@ var bundled = (() => {
             return el.nodeName.replace("svg:", "") === "clipPath";
           }).forEach(function(el) {
             var id = el.getAttribute("id");
-            clipPaths[id] = fabric23.util.toArray(el.getElementsByTagName("*")).filter(function(el2) {
-              return fabric23.svgValidTagNamesRegEx.test(el2.nodeName.replace("svg:", ""));
+            clipPaths[id] = fabric24.util.toArray(el.getElementsByTagName("*")).filter(function(el2) {
+              return fabric24.svgValidTagNamesRegEx.test(el2.nodeName.replace("svg:", ""));
             });
           });
-          fabric23.gradientDefs[svgUid] = fabric23.getGradientDefs(doc);
-          fabric23.cssRules[svgUid] = fabric23.getCSSRules(doc);
-          fabric23.clipPaths[svgUid] = clipPaths;
-          fabric23.parseElements(elements, function(instances, elements2) {
+          fabric24.gradientDefs[svgUid] = fabric24.getGradientDefs(doc);
+          fabric24.cssRules[svgUid] = fabric24.getCSSRules(doc);
+          fabric24.clipPaths[svgUid] = clipPaths;
+          fabric24.parseElements(elements, function(instances, elements2) {
             if (callback) {
               callback(instances, options, elements2, descendants);
-              delete fabric23.gradientDefs[svgUid];
-              delete fabric23.cssRules[svgUid];
-              delete fabric23.clipPaths[svgUid];
+              delete fabric24.gradientDefs[svgUid];
+              delete fabric24.cssRules[svgUid];
+              delete fabric24.clipPaths[svgUid];
             }
           }, clone(options), reviver, parsingOptions);
         };
@@ -3306,9 +3306,9 @@ var bundled = (() => {
           gradient.removeAttribute(xlinkAttr);
         }
         var reFontDeclaration = new RegExp(
-          "(normal|italic)?\\s*(normal|small-caps)?\\s*(normal|bold|bolder|lighter|100|200|300|400|500|600|700|800|900)?\\s*(" + fabric23.reNum + "(?:px|cm|mm|em|pt|pc|in)*)(?:\\/(normal|" + fabric23.reNum + "))?\\s+(.*)"
+          "(normal|italic)?\\s*(normal|small-caps)?\\s*(normal|bold|bolder|lighter|100|200|300|400|500|600|700|800|900)?\\s*(" + fabric24.reNum + "(?:px|cm|mm|em|pt|pc|in)*)(?:\\/(normal|" + fabric24.reNum + "))?\\s+(.*)"
         );
-        extend24(fabric23, {
+        extend24(fabric24, {
           /**
            * Parses a short font declaration, building adding its properties to a style object
            * @static
@@ -3381,8 +3381,8 @@ var bundled = (() => {
             if (typeof svgUid === "undefined") {
               svgUid = element.getAttribute("svgUid");
             }
-            if (element.parentNode && fabric23.svgValidParentsRegEx.test(element.parentNode.nodeName)) {
-              parentAttributes = fabric23.parseAttributes(element.parentNode, attributes, svgUid);
+            if (element.parentNode && fabric24.svgValidParentsRegEx.test(element.parentNode.nodeName)) {
+              parentAttributes = fabric24.parseAttributes(element.parentNode, attributes, svgUid);
             }
             var ownAttributes = attributes.reduce(function(memo, attr2) {
               value = element.getAttribute(attr2);
@@ -3393,7 +3393,7 @@ var bundled = (() => {
             }, {});
             var cssAttrs = extend24(
               getGlobalStylesForElement(element, svgUid),
-              fabric23.parseStyleAttribute(element)
+              fabric24.parseStyleAttribute(element)
             );
             ownAttributes = extend24(
               ownAttributes,
@@ -3402,7 +3402,7 @@ var bundled = (() => {
             if (cssAttrs[cPath]) {
               element.setAttribute(cPath, cssAttrs[cPath]);
             }
-            fontSize = parentFontSize = parentAttributes.fontSize || fabric23.Text.DEFAULT_SVG_FONT_SIZE;
+            fontSize = parentFontSize = parentAttributes.fontSize || fabric24.Text.DEFAULT_SVG_FONT_SIZE;
             if (ownAttributes[fSize]) {
               ownAttributes[fSize] = fontSize = parseUnit(ownAttributes[fSize], parentFontSize);
             }
@@ -3413,10 +3413,10 @@ var bundled = (() => {
               normalizedStyle[normalizedAttr] = normalizedValue;
             }
             if (normalizedStyle && normalizedStyle.font) {
-              fabric23.parseFontDeclaration(normalizedStyle.font, normalizedStyle);
+              fabric24.parseFontDeclaration(normalizedStyle.font, normalizedStyle);
             }
             var mergedAttrs = extend24(parentAttributes, normalizedStyle);
-            return fabric23.svgValidParentsRegEx.test(element.nodeName) ? mergedAttrs : _setStrokeFillOpacity(mergedAttrs);
+            return fabric24.svgValidParentsRegEx.test(element.nodeName) ? mergedAttrs : _setStrokeFillOpacity(mergedAttrs);
           },
           /**
            * Transforms an array of svg elements to corresponding fabric.* instances
@@ -3428,7 +3428,7 @@ var bundled = (() => {
            * @param {Function} [reviver] Method for further parsing of SVG elements, called after each fabric object created.
            */
           parseElements: function(elements, callback, options, reviver, parsingOptions) {
-            new fabric23.ElementsParser(elements, callback, options, reviver, parsingOptions).parse();
+            new fabric24.ElementsParser(elements, callback, options, reviver, parsingOptions).parse();
           },
           /**
            * Parses "style" attribute, retuning an object with values
@@ -3504,9 +3504,9 @@ var bundled = (() => {
                     return;
                   }
                   if (allRules[_rule]) {
-                    fabric23.util.object.extend(allRules[_rule], ruleObj);
+                    fabric24.util.object.extend(allRules[_rule], ruleObj);
                   } else {
-                    allRules[_rule] = fabric23.util.object.clone(ruleObj);
+                    allRules[_rule] = fabric24.util.object.clone(ruleObj);
                   }
                 });
               });
@@ -3525,7 +3525,7 @@ var bundled = (() => {
            */
           loadSVGFromURL: function(url, callback, reviver, options) {
             url = url.replace(/^\n\s*/, "").trim();
-            new fabric23.util.request(url, {
+            new fabric24.util.request(url, {
               method: "get",
               onComplete
             });
@@ -3535,7 +3535,7 @@ var bundled = (() => {
                 callback && callback(null);
                 return false;
               }
-              fabric23.parseSVGDocument(xml.documentElement, function(results, _options, elements, allElements) {
+              fabric24.parseSVGDocument(xml.documentElement, function(results, _options, elements, allElements) {
                 callback && callback(results, _options, elements, allElements);
               }, reviver, options);
             }
@@ -3550,14 +3550,14 @@ var bundled = (() => {
            * @param {String} [options.crossOrigin] crossOrigin crossOrigin setting to use for external resources
            */
           loadSVGFromString: function(string, callback, reviver, options) {
-            var parser = new fabric23.window.DOMParser(), doc = parser.parseFromString(string.trim(), "text/xml");
-            fabric23.parseSVGDocument(doc.documentElement, function(results, _options, elements, allElements) {
+            var parser = new fabric24.window.DOMParser(), doc = parser.parseFromString(string.trim(), "text/xml");
+            fabric24.parseSVGDocument(doc.documentElement, function(results, _options, elements, allElements) {
               callback(results, _options, elements, allElements);
             }, reviver, options);
           }
         });
       })(typeof exports !== "undefined" ? exports : exports);
-      fabric22.ElementsParser = function(elements, callback, options, reviver, parsingOptions, doc) {
+      fabric23.ElementsParser = function(elements, callback, options, reviver, parsingOptions, doc) {
         this.elements = elements;
         this.callback = callback;
         this.options = options;
@@ -3581,7 +3581,7 @@ var bundled = (() => {
           });
         };
         proto.findTag = function(el) {
-          return fabric22[fabric22.util.string.capitalize(el.tagName.replace("svg:", ""))];
+          return fabric23[fabric23.util.string.capitalize(el.tagName.replace("svg:", ""))];
         };
         proto.createObject = function(el, index) {
           var klass = this.findTag(el);
@@ -3589,7 +3589,7 @@ var bundled = (() => {
             try {
               klass.fromElement(el, this.createCallback(index, el), this.options);
             } catch (err) {
-              fabric22.log(err);
+              fabric23.log(err);
             }
           } else {
             this.checkIfDone();
@@ -3601,7 +3601,7 @@ var bundled = (() => {
             var _options;
             _this.resolveGradient(obj, el, "fill");
             _this.resolveGradient(obj, el, "stroke");
-            if (obj instanceof fabric22.Image && obj._originalElement) {
+            if (obj instanceof fabric23.Image && obj._originalElement) {
               _options = obj.parsePreserveAspectRatioAttribute(el);
             }
             obj._removeTransformMatrix(_options);
@@ -3619,13 +3619,13 @@ var bundled = (() => {
           regex.lastIndex = 0;
           var id = regex.exec(value)[1];
           regex.lastIndex = 0;
-          return fabric22[storage][this.svgUid][id];
+          return fabric23[storage][this.svgUid][id];
         };
         proto.resolveGradient = function(obj, el, property) {
           var gradientDef = this.extractPropertyDefinition(obj, property, "gradientDefs");
           if (gradientDef) {
             var opacityAttr = el.getAttribute(property + "-opacity");
-            var gradient = fabric22.Gradient.fromElement(gradientDef, obj, opacityAttr, this.options);
+            var gradient = fabric23.Gradient.fromElement(gradientDef, obj, opacityAttr, this.options);
             obj.set(property, gradient);
           }
         };
@@ -3640,7 +3640,7 @@ var bundled = (() => {
           var clipPath = this.extractPropertyDefinition(obj, "clipPath", "clipPaths"), element, klass, objTransformInv, container, gTransform, options;
           if (clipPath) {
             container = [];
-            objTransformInv = fabric22.util.invertTransform(obj.calcTransformMatrix());
+            objTransformInv = fabric23.util.invertTransform(obj.calcTransformMatrix());
             var clipPathTag = clipPath[0].parentNode;
             var clipPathOwner = usingElement;
             while (clipPathOwner.parentNode && clipPathOwner.getAttribute("clip-path") !== obj.clipPath) {
@@ -3659,16 +3659,16 @@ var bundled = (() => {
             if (container.length === 1) {
               clipPath = container[0];
             } else {
-              clipPath = new fabric22.Group(container);
+              clipPath = new fabric23.Group(container);
             }
-            gTransform = fabric22.util.multiplyTransformMatrices(
+            gTransform = fabric23.util.multiplyTransformMatrices(
               objTransformInv,
               clipPath.calcTransformMatrix()
             );
             if (clipPath.clipPath) {
               this.resolveClipPath(clipPath, clipPathOwner);
             }
-            var options = fabric22.util.qrDecompose(gTransform);
+            var options = fabric23.util.qrDecompose(gTransform);
             clipPath.flipX = false;
             clipPath.flipY = false;
             clipPath.set("scaleX", options.scaleX);
@@ -3690,15 +3690,15 @@ var bundled = (() => {
             this.callback(this.instances, this.elements);
           }
         };
-      })(fabric22.ElementsParser.prototype);
+      })(fabric23.ElementsParser.prototype);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.Point) {
-          fabric23.warn("fabric.Point is already defined");
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.Point) {
+          fabric24.warn("fabric.Point is already defined");
           return;
         }
-        fabric23.Point = Point;
+        fabric24.Point = Point;
         function Point(x, y) {
           this.x = x;
           this.y = y;
@@ -3980,17 +3980,17 @@ var bundled = (() => {
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.Intersection) {
-          fabric23.warn("fabric.Intersection is already defined");
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.Intersection) {
+          fabric24.warn("fabric.Intersection is already defined");
           return;
         }
         function Intersection(status) {
           this.status = status;
           this.points = [];
         }
-        fabric23.Intersection = Intersection;
-        fabric23.Intersection.prototype = /** @lends fabric.Intersection.prototype */
+        fabric24.Intersection = Intersection;
+        fabric24.Intersection.prototype = /** @lends fabric.Intersection.prototype */
         {
           constructor: Intersection,
           /**
@@ -4014,13 +4014,13 @@ var bundled = (() => {
             return this;
           }
         };
-        fabric23.Intersection.intersectLineLine = function(a1, a2, b1, b2) {
+        fabric24.Intersection.intersectLineLine = function(a1, a2, b1, b2) {
           var result, uaT = (b2.x - b1.x) * (a1.y - b1.y) - (b2.y - b1.y) * (a1.x - b1.x), ubT = (a2.x - a1.x) * (a1.y - b1.y) - (a2.y - a1.y) * (a1.x - b1.x), uB = (b2.y - b1.y) * (a2.x - a1.x) - (b2.x - b1.x) * (a2.y - a1.y);
           if (uB !== 0) {
             var ua = uaT / uB, ub = ubT / uB;
             if (0 <= ua && ua <= 1 && 0 <= ub && ub <= 1) {
               result = new Intersection("Intersection");
-              result.appendPoint(new fabric23.Point(a1.x + ua * (a2.x - a1.x), a1.y + ua * (a2.y - a1.y)));
+              result.appendPoint(new fabric24.Point(a1.x + ua * (a2.x - a1.x), a1.y + ua * (a2.y - a1.y)));
             } else {
               result = new Intersection();
             }
@@ -4033,7 +4033,7 @@ var bundled = (() => {
           }
           return result;
         };
-        fabric23.Intersection.intersectLinePolygon = function(a1, a2, points) {
+        fabric24.Intersection.intersectLinePolygon = function(a1, a2, points) {
           var result = new Intersection(), length = points.length, b1, b2, inter, i;
           for (i = 0; i < length; i++) {
             b1 = points[i];
@@ -4046,7 +4046,7 @@ var bundled = (() => {
           }
           return result;
         };
-        fabric23.Intersection.intersectPolygonPolygon = function(points1, points2) {
+        fabric24.Intersection.intersectPolygonPolygon = function(points1, points2) {
           var result = new Intersection(), length = points1.length, i;
           for (i = 0; i < length; i++) {
             var a1 = points1[i], a2 = points1[(i + 1) % length], inter = Intersection.intersectLinePolygon(a1, a2, points2);
@@ -4057,8 +4057,8 @@ var bundled = (() => {
           }
           return result;
         };
-        fabric23.Intersection.intersectPolygonRectangle = function(points, r1, r2) {
-          var min2 = r1.min(r2), max2 = r1.max(r2), topRight = new fabric23.Point(max2.x, min2.y), bottomLeft = new fabric23.Point(min2.x, max2.y), inter1 = Intersection.intersectLinePolygon(min2, topRight, points), inter2 = Intersection.intersectLinePolygon(topRight, max2, points), inter3 = Intersection.intersectLinePolygon(max2, bottomLeft, points), inter4 = Intersection.intersectLinePolygon(bottomLeft, min2, points), result = new Intersection();
+        fabric24.Intersection.intersectPolygonRectangle = function(points, r1, r2) {
+          var min2 = r1.min(r2), max2 = r1.max(r2), topRight = new fabric24.Point(max2.x, min2.y), bottomLeft = new fabric24.Point(min2.x, max2.y), inter1 = Intersection.intersectLinePolygon(min2, topRight, points), inter2 = Intersection.intersectLinePolygon(topRight, max2, points), inter3 = Intersection.intersectLinePolygon(max2, bottomLeft, points), inter4 = Intersection.intersectLinePolygon(bottomLeft, min2, points), result = new Intersection();
           result.appendPoints(inter1.points);
           result.appendPoints(inter2.points);
           result.appendPoints(inter3.points);
@@ -4071,9 +4071,9 @@ var bundled = (() => {
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.Color) {
-          fabric23.warn("fabric.Color is already defined.");
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.Color) {
+          fabric24.warn("fabric.Color is already defined.");
           return;
         }
         function Color(color) {
@@ -4083,8 +4083,8 @@ var bundled = (() => {
             this._tryParsingColor(color);
           }
         }
-        fabric23.Color = Color;
-        fabric23.Color.prototype = /** @lends fabric.Color.prototype */
+        fabric24.Color = Color;
+        fabric24.Color.prototype = /** @lends fabric.Color.prototype */
         {
           /**
            * @private
@@ -4126,7 +4126,7 @@ var bundled = (() => {
             r /= 255;
             g /= 255;
             b /= 255;
-            var h, s, l, max2 = fabric23.util.array.max([r, g, b]), min2 = fabric23.util.array.min([r, g, b]);
+            var h, s, l, max2 = fabric24.util.array.max([r, g, b]), min2 = fabric24.util.array.min([r, g, b]);
             l = (max2 + min2) / 2;
             if (max2 === min2) {
               h = s = 0;
@@ -4280,10 +4280,10 @@ var bundled = (() => {
             return this;
           }
         };
-        fabric23.Color.reRGBa = /^rgba?\(\s*(\d{1,3}(?:\.\d+)?\%?)\s*,\s*(\d{1,3}(?:\.\d+)?\%?)\s*,\s*(\d{1,3}(?:\.\d+)?\%?)\s*(?:\s*,\s*((?:\d*\.?\d+)?)\s*)?\)$/i;
-        fabric23.Color.reHSLa = /^hsla?\(\s*(\d{1,3})\s*,\s*(\d{1,3}\%)\s*,\s*(\d{1,3}\%)\s*(?:\s*,\s*(\d+(?:\.\d+)?)\s*)?\)$/i;
-        fabric23.Color.reHex = /^#?([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})$/i;
-        fabric23.Color.colorNameMap = {
+        fabric24.Color.reRGBa = /^rgba?\(\s*(\d{1,3}(?:\.\d+)?\%?)\s*,\s*(\d{1,3}(?:\.\d+)?\%?)\s*,\s*(\d{1,3}(?:\.\d+)?\%?)\s*(?:\s*,\s*((?:\d*\.?\d+)?)\s*)?\)$/i;
+        fabric24.Color.reHSLa = /^hsla?\(\s*(\d{1,3})\s*,\s*(\d{1,3}\%)\s*,\s*(\d{1,3}\%)\s*(?:\s*,\s*(\d+(?:\.\d+)?)\s*)?\)$/i;
+        fabric24.Color.reHex = /^#?([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})$/i;
+        fabric24.Color.colorNameMap = {
           aliceblue: "#F0F8FF",
           antiquewhite: "#FAEBD7",
           aqua: "#00FFFF",
@@ -4451,10 +4451,10 @@ var bundled = (() => {
           }
           return p;
         }
-        fabric23.Color.fromRgb = function(color) {
+        fabric24.Color.fromRgb = function(color) {
           return Color.fromSource(Color.sourceFromRgb(color));
         };
-        fabric23.Color.sourceFromRgb = function(color) {
+        fabric24.Color.sourceFromRgb = function(color) {
           var match = color.match(Color.reRGBa);
           if (match) {
             var r = parseInt(match[1], 10) / (/%$/.test(match[1]) ? 100 : 1) * (/%$/.test(match[1]) ? 255 : 1), g = parseInt(match[2], 10) / (/%$/.test(match[2]) ? 100 : 1) * (/%$/.test(match[2]) ? 255 : 1), b = parseInt(match[3], 10) / (/%$/.test(match[3]) ? 100 : 1) * (/%$/.test(match[3]) ? 255 : 1);
@@ -4466,11 +4466,11 @@ var bundled = (() => {
             ];
           }
         };
-        fabric23.Color.fromRgba = Color.fromRgb;
-        fabric23.Color.fromHsl = function(color) {
+        fabric24.Color.fromRgba = Color.fromRgb;
+        fabric24.Color.fromHsl = function(color) {
           return Color.fromSource(Color.sourceFromHsl(color));
         };
-        fabric23.Color.sourceFromHsl = function(color) {
+        fabric24.Color.sourceFromHsl = function(color) {
           var match = color.match(Color.reHSLa);
           if (!match) {
             return;
@@ -4491,11 +4491,11 @@ var bundled = (() => {
             match[4] ? parseFloat(match[4]) : 1
           ];
         };
-        fabric23.Color.fromHsla = Color.fromHsl;
-        fabric23.Color.fromHex = function(color) {
+        fabric24.Color.fromHsla = Color.fromHsl;
+        fabric24.Color.fromHex = function(color) {
           return Color.fromSource(Color.sourceFromHex(color));
         };
-        fabric23.Color.sourceFromHex = function(color) {
+        fabric24.Color.sourceFromHex = function(color) {
           if (color.match(Color.reHex)) {
             var value = color.slice(color.indexOf("#") + 1), isShortNotation = value.length === 3 || value.length === 4, isRGBa = value.length === 8 || value.length === 4, r = isShortNotation ? value.charAt(0) + value.charAt(0) : value.substring(0, 2), g = isShortNotation ? value.charAt(1) + value.charAt(1) : value.substring(2, 4), b = isShortNotation ? value.charAt(2) + value.charAt(2) : value.substring(4, 6), a = isRGBa ? isShortNotation ? value.charAt(3) + value.charAt(3) : value.substring(6, 8) : "FF";
             return [
@@ -4506,7 +4506,7 @@ var bundled = (() => {
             ];
           }
         };
-        fabric23.Color.fromSource = function(source) {
+        fabric24.Color.fromSource = function(source) {
           var oColor = new Color();
           oColor.setSource(source);
           return oColor;
@@ -4514,13 +4514,13 @@ var bundled = (() => {
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), scaleMap = ["e", "se", "s", "sw", "w", "nw", "n", "ne", "e"], skewMap = ["ns", "nesw", "ew", "nwse"], controls = {}, LEFT = "left", TOP = "top", RIGHT = "right", BOTTOM = "bottom", CENTER = "center", opposite = {
+        var fabric24 = global.fabric || (global.fabric = {}), scaleMap = ["e", "se", "s", "sw", "w", "nw", "n", "ne", "e"], skewMap = ["ns", "nesw", "ew", "nwse"], controls = {}, LEFT = "left", TOP = "top", RIGHT = "right", BOTTOM = "bottom", CENTER = "center", opposite = {
           top: BOTTOM,
           bottom: TOP,
           left: RIGHT,
           right: LEFT,
           center: CENTER
-        }, radiansToDegrees = fabric23.util.radiansToDegrees, sign = Math.sign || function(x) {
+        }, radiansToDegrees = fabric24.util.radiansToDegrees, sign = Math.sign || function(x) {
           return (x > 0) - (x < 0) || +x;
         };
         function findCornerQuadrant(fabricObject, control) {
@@ -4528,7 +4528,7 @@ var bundled = (() => {
           return Math.round(cornerAngle % 360 / 45);
         }
         function fireEvent(eventName, options) {
-          var target = options.transform.target, canvas = target.canvas, canvasOptions = fabric23.util.object.clone(options);
+          var target = options.transform.target, canvas = target.canvas, canvasOptions = fabric24.util.object.clone(options);
           canvasOptions.target = target;
           canvas && canvas.fire("object:" + eventName, canvasOptions);
           target.fire(eventName, options);
@@ -4628,7 +4628,7 @@ var bundled = (() => {
           };
         }
         function getLocalPoint(transform, originX, originY, x, y) {
-          var target = transform.target, control = target.controls[transform.corner], zoom = target.canvas.getZoom(), padding = target.padding / zoom, localPoint = target.toLocalPoint(new fabric23.Point(x, y), originX, originY);
+          var target = transform.target, control = target.controls[transform.corner], zoom = target.canvas.getZoom(), padding = target.padding / zoom, localPoint = target.toLocalPoint(new fabric24.Point(x, y), originX, originY);
           if (localPoint.x >= padding) {
             localPoint.x -= padding;
           }
@@ -4893,11 +4893,11 @@ var bundled = (() => {
         controls.wrapWithFixedAnchor = wrapWithFixedAnchor;
         controls.wrapWithFireEvent = wrapWithFireEvent;
         controls.getLocalPoint = getLocalPoint;
-        fabric23.controlsUtils = controls;
+        fabric24.controlsUtils = controls;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), degreesToRadians = fabric23.util.degreesToRadians, controls = fabric23.controlsUtils;
+        var fabric24 = global.fabric || (global.fabric = {}), degreesToRadians = fabric24.util.degreesToRadians, controls = fabric24.controlsUtils;
         function renderCircleControl(ctx, left, top, styleOverride, fabricObject) {
           styleOverride = styleOverride || {};
           var xSize = this.sizeX || styleOverride.cornerSize || fabricObject.cornerSize, ySize = this.sizeY || styleOverride.cornerSize || fabricObject.cornerSize, transparentCorners = typeof styleOverride.transparentCorners !== "undefined" ? styleOverride.transparentCorners : fabricObject.transparentCorners, methodName = transparentCorners ? "stroke" : "fill", stroke = !transparentCorners && (styleOverride.cornerStrokeColor || fabricObject.cornerStrokeColor), myLeft = left, myTop = top, size;
@@ -4944,14 +4944,14 @@ var bundled = (() => {
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
+        var fabric24 = global.fabric || (global.fabric = {});
         function Control(options) {
           for (var i in options) {
             this[i] = options[i];
           }
         }
-        fabric23.Control = Control;
-        fabric23.Control.prototype = /** @lends fabric.Control.prototype */
+        fabric24.Control = Control;
+        fabric24.Control.prototype = /** @lends fabric.Control.prototype */
         {
           /**
            * keep track of control visibility.
@@ -5164,7 +5164,7 @@ var bundled = (() => {
             this.visible = visibility;
           },
           positionHandler: function(dim, finalMatrix) {
-            var point = fabric23.util.transformPoint({
+            var point = fabric24.util.transformPoint({
               x: this.x * dim.x + this.offsetX,
               y: this.y * dim.y + this.offsetY
             }, finalMatrix);
@@ -5184,18 +5184,18 @@ var bundled = (() => {
             if (xSize && ySize && xSize !== ySize) {
               var controlTriangleAngle = Math.atan2(ySize, xSize);
               var cornerHypotenuse = Math.sqrt(xSize * xSize + ySize * ySize) / 2;
-              var newTheta = controlTriangleAngle - fabric23.util.degreesToRadians(objectAngle);
-              var newThetaComp = Math.PI / 2 - controlTriangleAngle - fabric23.util.degreesToRadians(objectAngle);
-              cosHalfOffset = cornerHypotenuse * fabric23.util.cos(newTheta);
-              sinHalfOffset = cornerHypotenuse * fabric23.util.sin(newTheta);
-              cosHalfOffsetComp = cornerHypotenuse * fabric23.util.cos(newThetaComp);
-              sinHalfOffsetComp = cornerHypotenuse * fabric23.util.sin(newThetaComp);
+              var newTheta = controlTriangleAngle - fabric24.util.degreesToRadians(objectAngle);
+              var newThetaComp = Math.PI / 2 - controlTriangleAngle - fabric24.util.degreesToRadians(objectAngle);
+              cosHalfOffset = cornerHypotenuse * fabric24.util.cos(newTheta);
+              sinHalfOffset = cornerHypotenuse * fabric24.util.sin(newTheta);
+              cosHalfOffsetComp = cornerHypotenuse * fabric24.util.cos(newThetaComp);
+              sinHalfOffsetComp = cornerHypotenuse * fabric24.util.sin(newThetaComp);
             } else {
               var cornerSize = xSize && ySize ? xSize : objectCornerSize;
               cornerHypotenuse = cornerSize * 0.7071067812;
-              var newTheta = fabric23.util.degreesToRadians(45 - objectAngle);
-              cosHalfOffset = cosHalfOffsetComp = cornerHypotenuse * fabric23.util.cos(newTheta);
-              sinHalfOffset = sinHalfOffsetComp = cornerHypotenuse * fabric23.util.sin(newTheta);
+              var newTheta = fabric24.util.degreesToRadians(45 - objectAngle);
+              cosHalfOffset = cosHalfOffsetComp = cornerHypotenuse * fabric24.util.cos(newTheta);
+              sinHalfOffset = sinHalfOffsetComp = cornerHypotenuse * fabric24.util.sin(newTheta);
             }
             return {
               tl: {
@@ -5232,10 +5232,10 @@ var bundled = (() => {
             styleOverride = styleOverride || {};
             switch (styleOverride.cornerStyle || fabricObject.cornerStyle) {
               case "circle":
-                fabric23.controlsUtils.renderCircleControl.call(this, ctx, left, top, styleOverride, fabricObject);
+                fabric24.controlsUtils.renderCircleControl.call(this, ctx, left, top, styleOverride, fabricObject);
                 break;
               default:
-                fabric23.controlsUtils.renderSquareControl.call(this, ctx, left, top, styleOverride, fabricObject);
+                fabric24.controlsUtils.renderSquareControl.call(this, ctx, left, top, styleOverride, fabricObject);
             }
           }
         };
@@ -5265,7 +5265,7 @@ var bundled = (() => {
           if (!opacity) {
             opacity = el.getAttribute("stop-opacity");
           }
-          color = new fabric22.Color(color);
+          color = new fabric23.Color(color);
           colorAlpha = color.getAlpha();
           opacity = isNaN(parseFloat(opacity)) ? 1 : parseFloat(opacity);
           opacity *= colorAlpha * multiplier;
@@ -5293,8 +5293,8 @@ var bundled = (() => {
             r2: el.getAttribute("r") || "50%"
           };
         }
-        var clone = fabric22.util.object.clone;
-        fabric22.Gradient = fabric22.util.createClass(
+        var clone = fabric23.util.object.clone;
+        fabric23.Gradient = fabric23.util.createClass(
           /** @lends fabric.Gradient.prototype */
           {
             /**
@@ -5359,9 +5359,9 @@ var bundled = (() => {
                 _this[option] = options[option];
               });
               if (this.id) {
-                this.id += "_" + fabric22.Object.__uid++;
+                this.id += "_" + fabric23.Object.__uid++;
               } else {
-                this.id = fabric22.Object.__uid++;
+                this.id = fabric23.Object.__uid++;
               }
               coords = {
                 x1: options.coords.x1 || 0,
@@ -5383,7 +5383,7 @@ var bundled = (() => {
              */
             addColorStop: function(colorStops) {
               for (var position in colorStops) {
-                var color = new fabric22.Color(colorStops[position]);
+                var color = new fabric23.Color(colorStops[position]);
                 this.colorStops.push({
                   offset: parseFloat(position),
                   color: color.toRgb(),
@@ -5407,7 +5407,7 @@ var bundled = (() => {
                 gradientUnits: this.gradientUnits,
                 gradientTransform: this.gradientTransform ? this.gradientTransform.concat() : this.gradientTransform
               };
-              fabric22.util.populateWithProperties(this, object, propertiesToInclude);
+              fabric23.util.populateWithProperties(this, object, propertiesToInclude);
               return object;
             },
             /**
@@ -5416,7 +5416,7 @@ var bundled = (() => {
              * @return {CanvasGradient}
              */
             toLive: function(ctx) {
-              var gradient, coords = fabric22.util.object.clone(this.coords), i, len;
+              var gradient, coords = fabric23.util.object.clone(this.coords), i, len;
               if (!this.type) {
                 return;
               }
@@ -5440,7 +5440,7 @@ var bundled = (() => {
               for (i = 0, len = this.colorStops.length; i < len; i++) {
                 var color = this.colorStops[i].color, opacity = this.colorStops[i].opacity, offset = this.colorStops[i].offset;
                 if (typeof opacity !== "undefined") {
-                  color = new fabric22.Color(color).setAlpha(opacity).toRgba();
+                  color = new fabric23.Color(color).setAlpha(opacity).toRgba();
                 }
                 gradient.addColorStop(offset, color);
               }
@@ -5448,7 +5448,7 @@ var bundled = (() => {
             }
           }
         );
-        fabric22.util.object.extend(fabric22.Gradient, {
+        fabric23.util.object.extend(fabric23.Gradient, {
           /* _FROM_SVG_START_ */
           /**
            * Returns {@link fabric.Gradient} instance from an SVG element
@@ -5484,13 +5484,13 @@ var bundled = (() => {
             for (i = colorStopEls.length; i--; ) {
               colorStops.push(getColorStop(colorStopEls[i], multiplier));
             }
-            transformMatrix = fabric22.parseTransformAttribute(gradientTransform);
+            transformMatrix = fabric23.parseTransformAttribute(gradientTransform);
             __convertPercentUnitsToValues(instance, coords, svgOptions, gradientUnits);
             if (gradientUnits === "pixels") {
               offsetX = -instance.left;
               offsetY = -instance.top;
             }
-            var gradient = new fabric22.Gradient({
+            var gradient = new fabric23.Gradient({
               id: el.getAttribute("id"),
               type,
               coords,
@@ -5532,8 +5532,8 @@ var bundled = (() => {
       })();
       (function() {
         "use strict";
-        var toFixed = fabric22.util.toFixed;
-        fabric22.Pattern = fabric22.util.createClass(
+        var toFixed = fabric23.util.toFixed;
+        fabric23.Pattern = fabric23.util.createClass(
           /** @lends fabric.Pattern.prototype */
           {
             /**
@@ -5575,15 +5575,15 @@ var bundled = (() => {
              */
             initialize: function(options, callback) {
               options || (options = {});
-              this.id = fabric22.Object.__uid++;
+              this.id = fabric23.Object.__uid++;
               this.setOptions(options);
               if (!options.source || options.source && typeof options.source !== "string") {
                 callback && callback(this);
                 return;
               } else {
                 var _this = this;
-                this.source = fabric22.util.createImage();
-                fabric22.util.loadImage(options.source, function(img, isError) {
+                this.source = fabric23.util.createImage();
+                fabric23.util.loadImage(options.source, function(img, isError) {
                   _this.source = img;
                   callback && callback(_this, isError);
                 }, null, this.crossOrigin);
@@ -5595,7 +5595,7 @@ var bundled = (() => {
              * @return {Object} Object representation of a pattern instance
              */
             toObject: function(propertiesToInclude) {
-              var NUM_FRACTION_DIGITS = fabric22.Object.NUM_FRACTION_DIGITS, source, object;
+              var NUM_FRACTION_DIGITS = fabric23.Object.NUM_FRACTION_DIGITS, source, object;
               if (typeof this.source.src === "string") {
                 source = this.source.src;
               } else if (typeof this.source === "object" && this.source.toDataURL) {
@@ -5610,7 +5610,7 @@ var bundled = (() => {
                 offsetY: toFixed(this.offsetY, NUM_FRACTION_DIGITS),
                 patternTransform: this.patternTransform ? this.patternTransform.concat() : null
               };
-              fabric22.util.populateWithProperties(this, object, propertiesToInclude);
+              fabric23.util.populateWithProperties(this, object, propertiesToInclude);
               return object;
             },
             setOptions: function(options) {
@@ -5643,12 +5643,12 @@ var bundled = (() => {
       })();
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), toFixed = fabric23.util.toFixed;
-        if (fabric23.Shadow) {
-          fabric23.warn("fabric.Shadow is already defined.");
+        var fabric24 = global.fabric || (global.fabric = {}), toFixed = fabric24.util.toFixed;
+        if (fabric24.Shadow) {
+          fabric24.warn("fabric.Shadow is already defined.");
           return;
         }
-        fabric23.Shadow = fabric23.util.createClass(
+        fabric24.Shadow = fabric24.util.createClass(
           /** @lends fabric.Shadow.prototype */
           {
             /**
@@ -5706,7 +5706,7 @@ var bundled = (() => {
               for (var prop in options) {
                 this[prop] = options[prop];
               }
-              this.id = fabric23.Object.__uid++;
+              this.id = fabric24.Object.__uid++;
             },
             /**
              * @private
@@ -5714,7 +5714,7 @@ var bundled = (() => {
              * @return {Object} Shadow object with color, offsetX, offsetY and blur
              */
             _parseShadow: function(shadow) {
-              var shadowStr = shadow.trim(), offsetsAndBlur = fabric23.Shadow.reOffsetsAndBlur.exec(shadowStr) || [], color = shadowStr.replace(fabric23.Shadow.reOffsetsAndBlur, "") || "rgb(0,0,0)";
+              var shadowStr = shadow.trim(), offsetsAndBlur = fabric24.Shadow.reOffsetsAndBlur.exec(shadowStr) || [], color = shadowStr.replace(fabric24.Shadow.reOffsetsAndBlur, "") || "rgb(0,0,0)";
               return {
                 color: color.trim(),
                 offsetX: parseFloat(offsetsAndBlur[1], 10) || 0,
@@ -5745,7 +5745,7 @@ var bundled = (() => {
                   nonScaling: this.nonScaling
                 };
               }
-              var obj = {}, proto = fabric23.Shadow.prototype;
+              var obj = {}, proto = fabric24.Shadow.prototype;
               ["color", "blur", "offsetX", "offsetY", "affectStroke", "nonScaling"].forEach(function(prop) {
                 if (this[prop] !== proto[prop]) {
                   obj[prop] = this[prop];
@@ -5755,17 +5755,17 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Shadow.reOffsetsAndBlur = /(?:\s|^)(-?\d+(?:\.\d*)?(?:px)?(?:\s?|$))?(-?\d+(?:\.\d*)?(?:px)?(?:\s?|$))?(\d+(?:\.\d*)?(?:px)?)?(?:\s?|$)(?:$|\s)/;
+        fabric24.Shadow.reOffsetsAndBlur = /(?:\s|^)(-?\d+(?:\.\d*)?(?:px)?(?:\s?|$))?(-?\d+(?:\.\d*)?(?:px)?(?:\s?|$))?(\d+(?:\.\d*)?(?:px)?)?(?:\s?|$)(?:$|\s)/;
       })(typeof exports !== "undefined" ? exports : exports);
       (function() {
         "use strict";
-        if (fabric22.StaticCanvas) {
-          fabric22.warn("fabric.StaticCanvas is already defined.");
+        if (fabric23.StaticCanvas) {
+          fabric23.warn("fabric.StaticCanvas is already defined.");
           return;
         }
-        var extend24 = fabric22.util.object.extend, getElementOffset = fabric22.util.getElementOffset, removeFromArray = fabric22.util.removeFromArray, toFixed = fabric22.util.toFixed, transformPoint = fabric22.util.transformPoint, invertTransform = fabric22.util.invertTransform, getNodeCanvas = fabric22.util.getNodeCanvas, createCanvasElement = fabric22.util.createCanvasElement, CANVAS_INIT_ERROR = new Error("Could not initialize `canvas` element");
-        fabric22.StaticCanvas = fabric22.util.createClass(
-          fabric22.CommonMethods,
+        var extend24 = fabric23.util.object.extend, getElementOffset = fabric23.util.getElementOffset, removeFromArray = fabric23.util.removeFromArray, toFixed = fabric23.util.toFixed, transformPoint = fabric23.util.transformPoint, invertTransform = fabric23.util.invertTransform, getNodeCanvas = fabric23.util.getNodeCanvas, createCanvasElement = fabric23.util.createCanvasElement, CANVAS_INIT_ERROR = new Error("Could not initialize `canvas` element");
+        fabric23.StaticCanvas = fabric23.util.createClass(
+          fabric23.CommonMethods,
           /** @lends fabric.StaticCanvas.prototype */
           {
             /**
@@ -5860,7 +5860,7 @@ var bundled = (() => {
              * @type Array
              * @default
              */
-            viewportTransform: fabric22.iMatrix.concat(),
+            viewportTransform: fabric23.iMatrix.concat(),
             /**
              * if set to false background image is not affected by viewport transform
              * @since 1.6.3
@@ -5941,14 +5941,14 @@ var bundled = (() => {
              * @private
              */
             _isRetinaScaling: function() {
-              return fabric22.devicePixelRatio !== 1 && this.enableRetinaScaling;
+              return fabric23.devicePixelRatio !== 1 && this.enableRetinaScaling;
             },
             /**
              * @private
              * @return {Number} retinaScaling if applied, otherwise 1;
              */
             getRetinaScaling: function() {
-              return this._isRetinaScaling() ? fabric22.devicePixelRatio : 1;
+              return this._isRetinaScaling() ? fabric23.devicePixelRatio : 1;
             },
             /**
              * @private
@@ -5957,7 +5957,7 @@ var bundled = (() => {
               if (!this._isRetinaScaling()) {
                 return;
               }
-              var scaleRatio = fabric22.devicePixelRatio;
+              var scaleRatio = fabric23.devicePixelRatio;
               this.__initRetinaScaling(scaleRatio, this.lowerCanvasEl, this.contextContainer);
               if (this.upperCanvasEl) {
                 this.__initRetinaScaling(scaleRatio, this.upperCanvasEl, this.contextTop);
@@ -6137,9 +6137,9 @@ var bundled = (() => {
              */
             __setBgOverlayImage: function(property, image, callback, options) {
               if (typeof image === "string") {
-                fabric22.util.loadImage(image, function(img, isError) {
+                fabric23.util.loadImage(image, function(img, isError) {
                   if (img) {
-                    var instance = new fabric22.Image(img, options);
+                    var instance = new fabric23.Image(img, options);
                     this[property] = instance;
                     instance.canvas = this;
                   }
@@ -6209,9 +6209,9 @@ var bundled = (() => {
               if (canvasEl && canvasEl.getContext) {
                 this.lowerCanvasEl = canvasEl;
               } else {
-                this.lowerCanvasEl = fabric22.util.getById(canvasEl) || this._createCanvasElement();
+                this.lowerCanvasEl = fabric23.util.getById(canvasEl) || this._createCanvasElement();
               }
-              fabric22.util.addClass(this.lowerCanvasEl, "lower-canvas");
+              fabric23.util.addClass(this.lowerCanvasEl, "lower-canvas");
               this._originalCanvasStyle = this.lowerCanvasEl.style;
               if (this.interactive) {
                 this._applyCanvasStyle(this.lowerCanvasEl);
@@ -6388,7 +6388,7 @@ var bundled = (() => {
              * @chainable true
              */
             setZoom: function(value) {
-              this.zoomToPoint(new fabric22.Point(0, 0), value);
+              this.zoomToPoint(new fabric23.Point(0, 0), value);
               return this;
             },
             /**
@@ -6410,7 +6410,7 @@ var bundled = (() => {
              * @chainable true
              */
             relativePan: function(point) {
-              return this.absolutePan(new fabric22.Point(
+              return this.absolutePan(new fabric23.Point(
                 -point.x - this.viewportTransform[4],
                 -point.y - this.viewportTransform[5]
               ));
@@ -6513,7 +6513,7 @@ var bundled = (() => {
              */
             requestRenderAll: function() {
               if (!this.isRendering) {
-                this.isRendering = fabric22.util.requestAnimFrame(this.renderAndResetBound);
+                this.isRendering = fabric23.util.requestAnimFrame(this.renderAndResetBound);
               }
               return this;
             },
@@ -6528,14 +6528,14 @@ var bundled = (() => {
               var points = {}, width = this.width, height = this.height, iVpt = invertTransform(this.viewportTransform);
               points.tl = transformPoint({ x: 0, y: 0 }, iVpt);
               points.br = transformPoint({ x: width, y: height }, iVpt);
-              points.tr = new fabric22.Point(points.br.x, points.tl.y);
-              points.bl = new fabric22.Point(points.tl.x, points.br.y);
+              points.tr = new fabric23.Point(points.br.x, points.tl.y);
+              points.bl = new fabric23.Point(points.tl.x, points.br.y);
               this.vptCoords = points;
               return points;
             },
             cancelRequestedRender: function() {
               if (this.isRendering) {
-                fabric22.util.cancelAnimFrame(this.isRendering);
+                fabric23.util.cancelAnimFrame(this.isRendering);
                 this.isRendering = 0;
               }
             },
@@ -6551,7 +6551,7 @@ var bundled = (() => {
               this.cancelRequestedRender();
               this.calcViewportBoundaries();
               this.clearContext(ctx);
-              fabric22.util.setImageSmoothing(ctx, this.imageSmoothingEnabled);
+              fabric23.util.setImageSmoothing(ctx, this.imageSmoothingEnabled);
               this.fire("before:render", { ctx });
               this._renderBackground(ctx);
               ctx.save();
@@ -6667,7 +6667,7 @@ var bundled = (() => {
              * @return {fabric.Canvas} thisArg
              */
             centerObjectH: function(object) {
-              return this._centerObject(object, new fabric22.Point(this.getCenter().left, object.getCenterPoint().y));
+              return this._centerObject(object, new fabric23.Point(this.getCenter().left, object.getCenterPoint().y));
             },
             /**
              * Centers object vertically in the canvas
@@ -6676,7 +6676,7 @@ var bundled = (() => {
              * @chainable
              */
             centerObjectV: function(object) {
-              return this._centerObject(object, new fabric22.Point(object.getCenterPoint().x, this.getCenter().top));
+              return this._centerObject(object, new fabric23.Point(object.getCenterPoint().x, this.getCenter().top));
             },
             /**
              * Centers object vertically and horizontally in the canvas
@@ -6686,7 +6686,7 @@ var bundled = (() => {
              */
             centerObject: function(object) {
               var center = this.getCenter();
-              return this._centerObject(object, new fabric22.Point(center.left, center.top));
+              return this._centerObject(object, new fabric23.Point(center.left, center.top));
             },
             /**
              * Centers object vertically and horizontally in the viewport
@@ -6706,7 +6706,7 @@ var bundled = (() => {
              */
             viewportCenterObjectH: function(object) {
               var vpCenter = this.getVpCenter();
-              this._centerObject(object, new fabric22.Point(vpCenter.x, object.getCenterPoint().y));
+              this._centerObject(object, new fabric23.Point(vpCenter.x, object.getCenterPoint().y));
               return this;
             },
             /**
@@ -6717,7 +6717,7 @@ var bundled = (() => {
              */
             viewportCenterObjectV: function(object) {
               var vpCenter = this.getVpCenter();
-              return this._centerObject(object, new fabric22.Point(object.getCenterPoint().x, vpCenter.y));
+              return this._centerObject(object, new fabric23.Point(object.getCenterPoint().x, vpCenter.y));
             },
             /**
              * Calculate the point in canvas that correspond to the center of actual viewport.
@@ -6770,14 +6770,14 @@ var bundled = (() => {
              */
             _toObjectMethod: function(methodName, propertiesToInclude) {
               var clipPath = this.clipPath, data = {
-                version: fabric22.version,
+                version: fabric23.version,
                 objects: this._toObjects(methodName, propertiesToInclude)
               };
               if (clipPath && !clipPath.excludeFromExport) {
                 data.clipPath = this._toObject(this.clipPath, methodName, propertiesToInclude);
               }
               extend24(data, this.__serializeBgOverlay(methodName, propertiesToInclude));
-              fabric22.util.populateWithProperties(this, data, propertiesToInclude);
+              fabric23.util.populateWithProperties(this, data, propertiesToInclude);
               return data;
             },
             /**
@@ -7019,7 +7019,7 @@ var bundled = (() => {
              */
             dispose: function() {
               if (this.isRendering) {
-                fabric22.util.cancelAnimFrame(this.isRendering);
+                fabric23.util.cancelAnimFrame(this.isRendering);
                 this.isRendering = 0;
               }
               this.forEachObject(function(object) {
@@ -7041,7 +7041,7 @@ var bundled = (() => {
               delete this._originalCanvasStyle;
               this.lowerCanvasEl.setAttribute("width", this.width);
               this.lowerCanvasEl.setAttribute("height", this.height);
-              fabric22.util.cleanUpJsdomNode(this.lowerCanvasEl);
+              fabric23.util.cleanUpJsdomNode(this.lowerCanvasEl);
               this.lowerCanvasEl = void 0;
               return this;
             },
@@ -7054,11 +7054,11 @@ var bundled = (() => {
             }
           }
         );
-        extend24(fabric22.StaticCanvas.prototype, fabric22.Observable);
-        extend24(fabric22.StaticCanvas.prototype, fabric22.Collection);
-        extend24(fabric22.StaticCanvas.prototype, fabric22.DataURLExporter);
+        extend24(fabric23.StaticCanvas.prototype, fabric23.Observable);
+        extend24(fabric23.StaticCanvas.prototype, fabric23.Collection);
+        extend24(fabric23.StaticCanvas.prototype, fabric23.DataURLExporter);
         extend24(
-          fabric22.StaticCanvas,
+          fabric23.StaticCanvas,
           /** @lends fabric.StaticCanvas */
           {
             /**
@@ -7094,19 +7094,19 @@ var bundled = (() => {
             }
           }
         );
-        fabric22.StaticCanvas.prototype.toJSON = fabric22.StaticCanvas.prototype.toObject;
-        if (fabric22.isLikelyNode) {
-          fabric22.StaticCanvas.prototype.createPNGStream = function() {
+        fabric23.StaticCanvas.prototype.toJSON = fabric23.StaticCanvas.prototype.toObject;
+        if (fabric23.isLikelyNode) {
+          fabric23.StaticCanvas.prototype.createPNGStream = function() {
             var impl = getNodeCanvas(this.lowerCanvasEl);
             return impl && impl.createPNGStream();
           };
-          fabric22.StaticCanvas.prototype.createJPEGStream = function(opts) {
+          fabric23.StaticCanvas.prototype.createJPEGStream = function(opts) {
             var impl = getNodeCanvas(this.lowerCanvasEl);
             return impl && impl.createJPEGStream(opts);
           };
         }
       })();
-      fabric22.BaseBrush = fabric22.util.createClass(
+      fabric23.BaseBrush = fabric23.util.createClass(
         /** @lends fabric.BaseBrush.prototype */
         {
           /**
@@ -7192,7 +7192,7 @@ var bundled = (() => {
             }
             var canvas = this.canvas, shadow = this.shadow, ctx = canvas.contextTop, zoom = canvas.getZoom();
             if (canvas && canvas._isRetinaScaling()) {
-              zoom *= fabric22.devicePixelRatio;
+              zoom *= fabric23.devicePixelRatio;
             }
             ctx.shadowColor = shadow.color;
             ctx.shadowBlur = shadow.blur * zoom;
@@ -7200,7 +7200,7 @@ var bundled = (() => {
             ctx.shadowOffsetY = shadow.offsetY * zoom;
           },
           needsFullRender: function() {
-            var color = new fabric22.Color(this.color);
+            var color = new fabric23.Color(this.color);
             return color.getAlpha() < 1 || !!this.shadow;
           },
           /**
@@ -7223,8 +7223,8 @@ var bundled = (() => {
         }
       );
       (function() {
-        fabric22.PencilBrush = fabric22.util.createClass(
-          fabric22.BaseBrush,
+        fabric23.PencilBrush = fabric23.util.createClass(
+          fabric23.BaseBrush,
           /** @lends fabric.PencilBrush.prototype */
           {
             /**
@@ -7307,7 +7307,7 @@ var bundled = (() => {
              * @param {Object} pointer Actual mouse position related to the canvas.
              */
             _prepareForDrawing: function(pointer) {
-              var p = new fabric22.Point(pointer.x, pointer.y);
+              var p = new fabric23.Point(pointer.x, pointer.y);
               this._reset();
               this._addPoint(p);
               this.canvas.contextTop.moveTo(p.x, p.y);
@@ -7337,7 +7337,7 @@ var bundled = (() => {
              * @param {Object} pointer Actual mouse position related to the canvas.
              */
             _captureDrawingPath: function(pointer) {
-              var pointerPoint = new fabric22.Point(pointer.x, pointer.y);
+              var pointerPoint = new fabric23.Point(pointer.x, pointer.y);
               return this._addPoint(pointerPoint);
             },
             /**
@@ -7350,8 +7350,8 @@ var bundled = (() => {
               ctx.beginPath();
               if (this._points.length === 2 && p1.x === p2.x && p1.y === p2.y) {
                 var width = this.width / 1e3;
-                p1 = new fabric22.Point(p1.x, p1.y);
-                p2 = new fabric22.Point(p2.x, p2.y);
+                p1 = new fabric23.Point(p1.x, p1.y);
+                p2 = new fabric23.Point(p2.x, p2.y);
                 p1.x -= width;
                 p2.x += width;
               }
@@ -7372,7 +7372,7 @@ var bundled = (() => {
              */
             convertPointsToSVGPath: function(points) {
               var correction = this.width / 1e3;
-              return fabric22.util.getSmoothPathFromPoints(points, correction);
+              return fabric23.util.getSmoothPathFromPoints(points, correction);
             },
             /**
              * @private
@@ -7380,7 +7380,7 @@ var bundled = (() => {
              * @returns {boolean}
              */
             _isEmptySVGPath: function(pathData) {
-              var pathString = fabric22.util.joinPath(pathData);
+              var pathString = fabric23.util.joinPath(pathData);
               return pathString === "M 0 0 Q 0 0 0 0 L 0 0";
             },
             /**
@@ -7389,7 +7389,7 @@ var bundled = (() => {
              * @return {fabric.Path} Path to add on canvas
              */
             createPath: function(pathData) {
-              var path = new fabric22.Path(pathData, {
+              var path = new fabric23.Path(pathData, {
                 fill: null,
                 stroke: this.color,
                 strokeWidth: this.width,
@@ -7400,7 +7400,7 @@ var bundled = (() => {
               });
               if (this.shadow) {
                 this.shadow.affectStroke = true;
-                path.shadow = new fabric22.Shadow(this.shadow);
+                path.shadow = new fabric23.Shadow(this.shadow);
               }
               return path;
             },
@@ -7450,8 +7450,8 @@ var bundled = (() => {
           }
         );
       })();
-      fabric22.CircleBrush = fabric22.util.createClass(
-        fabric22.BaseBrush,
+      fabric23.CircleBrush = fabric23.util.createClass(
+        fabric23.BaseBrush,
         /** @lends fabric.CircleBrush.prototype */
         {
           /**
@@ -7531,7 +7531,7 @@ var bundled = (() => {
             this.canvas.renderOnAddRemove = false;
             var circles = [];
             for (i = 0, len = this.points.length; i < len; i++) {
-              var point = this.points[i], circle = new fabric22.Circle({
+              var point = this.points[i], circle = new fabric23.Circle({
                 radius: point.radius,
                 left: point.x,
                 top: point.y,
@@ -7539,10 +7539,10 @@ var bundled = (() => {
                 originY: "center",
                 fill: point.fill
               });
-              this.shadow && (circle.shadow = new fabric22.Shadow(this.shadow));
+              this.shadow && (circle.shadow = new fabric23.Shadow(this.shadow));
               circles.push(circle);
             }
-            var group = new fabric22.Group(circles);
+            var group = new fabric23.Group(circles);
             group.canvas = this.canvas;
             this.canvas.fire("before:path:created", { path: group });
             this.canvas.add(group);
@@ -7557,10 +7557,10 @@ var bundled = (() => {
            * @return {fabric.Point} Just added pointer point
            */
           addPoint: function(pointer) {
-            var pointerPoint = new fabric22.Point(pointer.x, pointer.y), circleRadius = fabric22.util.getRandomInt(
+            var pointerPoint = new fabric23.Point(pointer.x, pointer.y), circleRadius = fabric23.util.getRandomInt(
               Math.max(0, this.width - 20),
               this.width + 20
-            ) / 2, circleColor = new fabric22.Color(this.color).setAlpha(fabric22.util.getRandomInt(0, 100) / 100).toRgba();
+            ) / 2, circleColor = new fabric23.Color(this.color).setAlpha(fabric23.util.getRandomInt(0, 100) / 100).toRgba();
             pointerPoint.radius = circleRadius;
             pointerPoint.fill = circleColor;
             this.points.push(pointerPoint);
@@ -7568,8 +7568,8 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.SprayBrush = fabric22.util.createClass(
-        fabric22.BaseBrush,
+      fabric23.SprayBrush = fabric23.util.createClass(
+        fabric23.BaseBrush,
         /** @lends fabric.SprayBrush.prototype */
         {
           /**
@@ -7649,7 +7649,7 @@ var bundled = (() => {
             for (var i = 0, ilen = this.sprayChunks.length; i < ilen; i++) {
               var sprayChunk = this.sprayChunks[i];
               for (var j = 0, jlen = sprayChunk.length; j < jlen; j++) {
-                var rect = new fabric22.Rect({
+                var rect = new fabric23.Rect({
                   width: sprayChunk[j].width,
                   height: sprayChunk[j].width,
                   left: sprayChunk[j].x + 1,
@@ -7664,8 +7664,8 @@ var bundled = (() => {
             if (this.optimizeOverlapping) {
               rects = this._getOptimizedRects(rects);
             }
-            var group = new fabric22.Group(rects);
-            this.shadow && group.set("shadow", new fabric22.Shadow(this.shadow));
+            var group = new fabric23.Group(rects);
+            this.shadow && group.set("shadow", new fabric23.Shadow(this.shadow));
             this.canvas.fire("before:path:created", { path: group });
             this.canvas.add(group);
             this.canvas.fire("path:created", { path: group });
@@ -7727,10 +7727,10 @@ var bundled = (() => {
             this.sprayChunkPoints = [];
             var x, y, width, radius = this.width / 2, i;
             for (i = 0; i < this.density; i++) {
-              x = fabric22.util.getRandomInt(pointer.x - radius, pointer.x + radius);
-              y = fabric22.util.getRandomInt(pointer.y - radius, pointer.y + radius);
+              x = fabric23.util.getRandomInt(pointer.x - radius, pointer.x + radius);
+              y = fabric23.util.getRandomInt(pointer.y - radius, pointer.y + radius);
               if (this.dotWidthVariance) {
-                width = fabric22.util.getRandomInt(
+                width = fabric23.util.getRandomInt(
                   // bottom clamp width to 1
                   Math.max(1, this.dotWidth - this.dotWidthVariance),
                   this.dotWidth + this.dotWidthVariance
@@ -7738,10 +7738,10 @@ var bundled = (() => {
               } else {
                 width = this.dotWidth;
               }
-              var point = new fabric22.Point(x, y);
+              var point = new fabric23.Point(x, y);
               point.width = width;
               if (this.randomOpacity) {
-                point.opacity = fabric22.util.getRandomInt(0, 100) / 100;
+                point.opacity = fabric23.util.getRandomInt(0, 100) / 100;
               }
               this.sprayChunkPoints.push(point);
             }
@@ -7749,12 +7749,12 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.PatternBrush = fabric22.util.createClass(
-        fabric22.PencilBrush,
+      fabric23.PatternBrush = fabric23.util.createClass(
+        fabric23.PencilBrush,
         /** @lends fabric.PatternBrush.prototype */
         {
           getPatternSrc: function() {
-            var dotWidth = 20, dotDistance = 5, patternCanvas = fabric22.util.createCanvasElement(), patternCtx = patternCanvas.getContext("2d");
+            var dotWidth = 20, dotDistance = 5, patternCanvas = fabric23.util.createCanvasElement(), patternCtx = patternCanvas.getContext("2d");
             patternCanvas.width = patternCanvas.height = dotWidth + dotDistance;
             patternCtx.fillStyle = this.color;
             patternCtx.beginPath();
@@ -7784,7 +7784,7 @@ var bundled = (() => {
            */
           createPath: function(pathData) {
             var path = this.callSuper("createPath", pathData), topLeft = path._getLeftTopCoords().scalarAdd(path.strokeWidth / 2);
-            path.stroke = new fabric22.Pattern({
+            path.stroke = new fabric23.Pattern({
               source: this.source || this.getPatternSrcFunction(),
               offsetX: -topLeft.x,
               offsetY: -topLeft.y
@@ -7794,9 +7794,9 @@ var bundled = (() => {
         }
       );
       (function() {
-        var getPointer = fabric22.util.getPointer, degreesToRadians = fabric22.util.degreesToRadians, isTouchEvent = fabric22.util.isTouchEvent;
-        fabric22.Canvas = fabric22.util.createClass(
-          fabric22.StaticCanvas,
+        var getPointer = fabric23.util.getPointer, degreesToRadians = fabric23.util.degreesToRadians, isTouchEvent = fabric23.util.isTouchEvent;
+        fabric23.Canvas = fabric23.util.createClass(
+          fabric23.StaticCanvas,
           /** @lends fabric.Canvas.prototype */
           {
             /**
@@ -8081,7 +8081,7 @@ var bundled = (() => {
               this._createUpperCanvas();
               this._initEventListeners();
               this._initRetinaScaling();
-              this.freeDrawingBrush = fabric22.PencilBrush && new fabric22.PencilBrush(this);
+              this.freeDrawingBrush = fabric23.PencilBrush && new fabric23.PencilBrush(this);
               this.calcOffset();
             },
             /**
@@ -8157,8 +8157,8 @@ var bundled = (() => {
              * @private
              */
             _normalizePointer: function(object, pointer) {
-              var m = object.calcTransformMatrix(), invertedM = fabric22.util.invertTransform(m), vptPointer = this.restorePointerVpt(pointer);
-              return fabric22.util.transformPoint(vptPointer, invertedM);
+              var m = object.calcTransformMatrix(), invertedM = fabric23.util.invertTransform(m), vptPointer = this.restorePointerVpt(pointer);
+              return fabric23.util.transformPoint(vptPointer, invertedM);
             },
             /**
              * Returns true if object is transparent at a certain location
@@ -8170,7 +8170,7 @@ var bundled = (() => {
             isTargetTransparent: function(target, x, y) {
               if (target.shouldCache() && target._cacheCanvas && target !== this._activeObject) {
                 var normalizedPointer = this._normalizePointer(target, { x, y }), targetRelativeX = Math.max(target.cacheTranslationX + normalizedPointer.x * target.zoomX, 0), targetRelativeY = Math.max(target.cacheTranslationY + normalizedPointer.y * target.zoomY, 0);
-                var isTransparent = fabric22.util.isTransparent(
+                var isTransparent = fabric23.util.isTransparent(
                   target._cacheContext,
                   Math.round(targetRelativeX),
                   Math.round(targetRelativeY),
@@ -8186,7 +8186,7 @@ var bundled = (() => {
               target.render(ctx);
               ctx.restore();
               target.selectionBackgroundColor = originalColor;
-              var isTransparent = fabric22.util.isTransparent(
+              var isTransparent = fabric23.util.isTransparent(
                 ctx,
                 x,
                 y,
@@ -8285,7 +8285,7 @@ var bundled = (() => {
               if (!target) {
                 return;
               }
-              var pointer = this.getPointer(e), corner = target.__corner, control = target.controls[corner], actionHandler = alreadySelected && corner ? control.getActionHandler(e, target, control) : fabric22.controlsUtils.dragHandler, action = this._getActionFromCorner(alreadySelected, corner, e, target), origin = this._getOriginFromCorner(target, corner), altKey = e[this.centeredKey], transform = {
+              var pointer = this.getPointer(e), corner = target.__corner, control = target.controls[corner], actionHandler = alreadySelected && corner ? control.getActionHandler(e, target, control) : fabric23.controlsUtils.dragHandler, action = this._getActionFromCorner(alreadySelected, corner, e, target), origin = this._getOriginFromCorner(target, corner), altKey = e[this.centeredKey], transform = {
                 target,
                 action,
                 actionHandler,
@@ -8311,7 +8311,7 @@ var bundled = (() => {
                 width: target.width * target.scaleX,
                 shiftKey: e.shiftKey,
                 altKey,
-                original: fabric22.util.saveObjectTransform(target)
+                original: fabric23.util.saveObjectTransform(target)
               };
               if (this._shouldCenterTransform(target, action, altKey)) {
                 transform.originX = "center";
@@ -8335,7 +8335,7 @@ var bundled = (() => {
              * @param {CanvasRenderingContext2D} ctx to draw the selection on
              */
             _drawSelection: function(ctx) {
-              var selector = this._groupSelector, viewportStart = new fabric22.Point(selector.ex, selector.ey), start = fabric22.util.transformPoint(viewportStart, this.viewportTransform), viewportExtent = new fabric22.Point(selector.ex + selector.left, selector.ey + selector.top), extent = fabric22.util.transformPoint(viewportExtent, this.viewportTransform), minX = Math.min(start.x, extent.x), minY = Math.min(start.y, extent.y), maxX = Math.max(start.x, extent.x), maxY = Math.max(start.y, extent.y), strokeOffset = this.selectionLineWidth / 2;
+              var selector = this._groupSelector, viewportStart = new fabric23.Point(selector.ex, selector.ey), start = fabric23.util.transformPoint(viewportStart, this.viewportTransform), viewportExtent = new fabric23.Point(selector.ex + selector.left, selector.ey + selector.top), extent = fabric23.util.transformPoint(viewportExtent, this.viewportTransform), minX = Math.min(start.x, extent.x), minY = Math.min(start.y, extent.y), maxX = Math.max(start.x, extent.x), maxY = Math.max(start.y, extent.y), strokeOffset = this.selectionLineWidth / 2;
               if (this.selectionColor) {
                 ctx.fillStyle = this.selectionColor;
                 ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
@@ -8349,7 +8349,7 @@ var bundled = (() => {
               minY += strokeOffset;
               maxX -= strokeOffset;
               maxY -= strokeOffset;
-              fabric22.Object.prototype._setLineDash.call(this, ctx, this.selectionDashArray);
+              fabric23.Object.prototype._setLineDash.call(this, ctx, this.selectionDashArray);
               ctx.strokeRect(minX, minY, maxX - minX, maxY - minY);
             },
             /**
@@ -8425,7 +8425,7 @@ var bundled = (() => {
                 var pointerToUse = objToCheck.group ? this._normalizePointer(objToCheck.group, pointer) : pointer;
                 if (this._checkTarget(pointerToUse, objToCheck, pointer)) {
                   target = objects[i];
-                  if (target.subTargetCheck && target instanceof fabric22.Group) {
+                  if (target.subTargetCheck && target instanceof fabric23.Group) {
                     subTarget = this._searchPossibleTargets(target._objects, pointer);
                     subTarget && this.targets.push(subTarget);
                   }
@@ -8440,9 +8440,9 @@ var bundled = (() => {
              * @return {Object} object with "x" and "y" number values
              */
             restorePointerVpt: function(pointer) {
-              return fabric22.util.transformPoint(
+              return fabric23.util.transformPoint(
                 pointer,
-                fabric22.util.invertTransform(this.viewportTransform)
+                fabric23.util.invertTransform(this.viewportTransform)
               );
             },
             /**
@@ -8515,7 +8515,7 @@ var bundled = (() => {
                 upperCanvasEl = this._createCanvasElement();
                 this.upperCanvasEl = upperCanvasEl;
               }
-              fabric22.util.addClass(upperCanvasEl, "upper-canvas " + lowerCanvasClass);
+              fabric23.util.addClass(upperCanvasEl, "upper-canvas " + lowerCanvasClass);
               this.wrapperEl.appendChild(upperCanvasEl);
               this._copyCanvasStyle(lowerCanvasEl, upperCanvasEl);
               this._applyCanvasStyle(upperCanvasEl);
@@ -8534,15 +8534,15 @@ var bundled = (() => {
              * @private
              */
             _initWrapperElement: function() {
-              this.wrapperEl = fabric22.util.wrapElement(this.lowerCanvasEl, "div", {
+              this.wrapperEl = fabric23.util.wrapElement(this.lowerCanvasEl, "div", {
                 "class": this.containerClass
               });
-              fabric22.util.setStyle(this.wrapperEl, {
+              fabric23.util.setStyle(this.wrapperEl, {
                 width: this.width + "px",
                 height: this.height + "px",
                 position: "relative"
               });
-              fabric22.util.makeElementUnselectable(this.wrapperEl);
+              fabric23.util.makeElementUnselectable(this.wrapperEl);
             },
             /**
              * @private
@@ -8550,7 +8550,7 @@ var bundled = (() => {
              */
             _applyCanvasStyle: function(element) {
               var width = this.width || element.width, height = this.height || element.height;
-              fabric22.util.setStyle(element, {
+              fabric23.util.setStyle(element, {
                 position: "absolute",
                 width: width + "px",
                 height: height + "px",
@@ -8561,7 +8561,7 @@ var bundled = (() => {
               });
               element.width = width;
               element.height = height;
-              fabric22.util.makeElementUnselectable(element);
+              fabric23.util.makeElementUnselectable(element);
             },
             /**
              * Copy the entire inline style from one element (fromEl) to another (toEl)
@@ -8762,14 +8762,14 @@ var bundled = (() => {
               this.contextCache = null;
               this.contextTop = null;
               ["upperCanvasEl", "cacheCanvasEl"].forEach((function(element) {
-                fabric22.util.cleanUpJsdomNode(this[element]);
+                fabric23.util.cleanUpJsdomNode(this[element]);
                 this[element] = void 0;
               }).bind(this));
               if (wrapper.parentNode) {
                 wrapper.parentNode.replaceChild(this.lowerCanvasEl, this.wrapperEl);
               }
               delete this.wrapperEl;
-              fabric22.StaticCanvas.prototype.dispose.call(this);
+              fabric23.StaticCanvas.prototype.dispose.call(this);
               return this;
             },
             /**
@@ -8813,7 +8813,7 @@ var bundled = (() => {
                 layoutProps.forEach(function(prop2) {
                   originalValues[prop2] = instance[prop2];
                 });
-                fabric22.util.addTransformToObject(instance, this._activeObject.calcOwnMatrix());
+                fabric23.util.addTransformToObject(instance, this._activeObject.calcOwnMatrix());
                 return originalValues;
               } else {
                 return null;
@@ -8842,23 +8842,23 @@ var bundled = (() => {
               if (this.renderOnAddRemove && this._activeObject && this._activeObject.isEditing) {
                 this._activeObject.clearContextTop();
               }
-              fabric22.StaticCanvas.prototype.setViewportTransform.call(this, vpt);
+              fabric23.StaticCanvas.prototype.setViewportTransform.call(this, vpt);
             }
           }
         );
-        for (var prop in fabric22.StaticCanvas) {
+        for (var prop in fabric23.StaticCanvas) {
           if (prop !== "prototype") {
-            fabric22.Canvas[prop] = fabric22.StaticCanvas[prop];
+            fabric23.Canvas[prop] = fabric23.StaticCanvas[prop];
           }
         }
       })();
       (function() {
-        var addListener = fabric22.util.addListener, removeListener = fabric22.util.removeListener, RIGHT_CLICK = 3, MIDDLE_CLICK = 2, LEFT_CLICK = 1, addEventOptions = { passive: false };
+        var addListener = fabric23.util.addListener, removeListener = fabric23.util.removeListener, RIGHT_CLICK = 3, MIDDLE_CLICK = 2, LEFT_CLICK = 1, addEventOptions = { passive: false };
         function checkClick(e, value) {
           return e.button && e.button === value - 1;
         }
-        fabric22.util.object.extend(
-          fabric22.Canvas.prototype,
+        fabric23.util.object.extend(
+          fabric23.Canvas.prototype,
           /** @lends fabric.Canvas.prototype */
           {
             /**
@@ -8885,7 +8885,7 @@ var bundled = (() => {
             },
             addOrRemove: function(functor, eventjsFunctor) {
               var canvasElement = this.upperCanvasEl, eventTypePrefix = this._getEventPrefix();
-              functor(fabric22.window, "resize", this._onResize);
+              functor(fabric23.window, "resize", this._onResize);
               functor(canvasElement, eventTypePrefix + "down", this._onMouseDown);
               functor(canvasElement, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
               functor(canvasElement, eventTypePrefix + "out", this._onMouseOut);
@@ -8914,10 +8914,10 @@ var bundled = (() => {
             removeListeners: function() {
               this.addOrRemove(removeListener, "remove");
               var eventTypePrefix = this._getEventPrefix();
-              removeListener(fabric22.document, eventTypePrefix + "up", this._onMouseUp);
-              removeListener(fabric22.document, "touchend", this._onTouchEnd, addEventOptions);
-              removeListener(fabric22.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
-              removeListener(fabric22.document, "touchmove", this._onMouseMove, addEventOptions);
+              removeListener(fabric23.document, eventTypePrefix + "up", this._onMouseUp);
+              removeListener(fabric23.document, "touchend", this._onTouchEnd, addEventOptions);
+              removeListener(fabric23.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
+              removeListener(fabric23.document, "touchmove", this._onMouseMove, addEventOptions);
             },
             /**
              * @private
@@ -9107,8 +9107,8 @@ var bundled = (() => {
               this.__onMouseDown(e);
               this._resetTransformEventData();
               var canvasElement = this.upperCanvasEl, eventTypePrefix = this._getEventPrefix();
-              addListener(fabric22.document, "touchend", this._onTouchEnd, addEventOptions);
-              addListener(fabric22.document, "touchmove", this._onMouseMove, addEventOptions);
+              addListener(fabric23.document, "touchend", this._onTouchEnd, addEventOptions);
+              addListener(fabric23.document, "touchmove", this._onMouseMove, addEventOptions);
               removeListener(canvasElement, eventTypePrefix + "down", this._onMouseDown);
             },
             /**
@@ -9120,8 +9120,8 @@ var bundled = (() => {
               this._resetTransformEventData();
               var canvasElement = this.upperCanvasEl, eventTypePrefix = this._getEventPrefix();
               removeListener(canvasElement, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
-              addListener(fabric22.document, eventTypePrefix + "up", this._onMouseUp);
-              addListener(fabric22.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
+              addListener(fabric23.document, eventTypePrefix + "up", this._onMouseUp);
+              addListener(fabric23.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
             },
             /**
              * @private
@@ -9135,8 +9135,8 @@ var bundled = (() => {
               this._resetTransformEventData();
               this.mainTouchId = null;
               var eventTypePrefix = this._getEventPrefix();
-              removeListener(fabric22.document, "touchend", this._onTouchEnd, addEventOptions);
-              removeListener(fabric22.document, "touchmove", this._onMouseMove, addEventOptions);
+              removeListener(fabric23.document, "touchend", this._onTouchEnd, addEventOptions);
+              removeListener(fabric23.document, "touchmove", this._onMouseMove, addEventOptions);
               var _this = this;
               if (this._willAddMouseDown) {
                 clearTimeout(this._willAddMouseDown);
@@ -9155,8 +9155,8 @@ var bundled = (() => {
               this._resetTransformEventData();
               var canvasElement = this.upperCanvasEl, eventTypePrefix = this._getEventPrefix();
               if (this._isMainEvent(e)) {
-                removeListener(fabric22.document, eventTypePrefix + "up", this._onMouseUp);
-                removeListener(fabric22.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
+                removeListener(fabric23.document, eventTypePrefix + "up", this._onMouseUp);
+                removeListener(fabric23.document, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
                 addListener(canvasElement, eventTypePrefix + "move", this._onMouseMove, addEventOptions);
               }
             },
@@ -9238,7 +9238,7 @@ var bundled = (() => {
                 } else {
                   var corner = target._findTargetCorner(
                     this.getPointer(e, true),
-                    fabric22.util.isTouchEvent(e)
+                    fabric23.util.isTouchEvent(e)
                   );
                   var control = target.controls[corner], mouseUpHandler = control && control.getMouseUpHandler(e, target, control);
                   if (mouseUpHandler) {
@@ -9467,7 +9467,7 @@ var bundled = (() => {
                 }
                 var corner = target._findTargetCorner(
                   this.getPointer(e, true),
-                  fabric22.util.isTouchEvent(e)
+                  fabric23.util.isTouchEvent(e)
                 );
                 target.__corner = corner;
                 if (target === this._activeObject && (corner || !shouldGroup)) {
@@ -9662,7 +9662,7 @@ var bundled = (() => {
             /**
              * @private
              */
-            _fire: fabric22.controlsUtils.fireEvent,
+            _fire: fabric23.controlsUtils.fireEvent,
             /**
              * Sets the cursor depending on where the canvas is being hovered.
              * Note: very buggy in Opera
@@ -9698,8 +9698,8 @@ var bundled = (() => {
       })();
       (function() {
         var min2 = Math.min, max2 = Math.max;
-        fabric22.util.object.extend(
-          fabric22.Canvas.prototype,
+        fabric23.util.object.extend(
+          fabric23.Canvas.prototype,
           /** @lends fabric.Canvas.prototype */
           {
             /**
@@ -9769,7 +9769,7 @@ var bundled = (() => {
             _createGroup: function(target) {
               var objects = this._objects, isActiveLower = objects.indexOf(this._activeObject) < objects.indexOf(target), groupObjects = isActiveLower ? [this._activeObject, target] : [target, this._activeObject];
               this._activeObject.isEditing && this._activeObject.exitEditing();
-              return new fabric22.ActiveSelection(groupObjects, {
+              return new fabric23.ActiveSelection(groupObjects, {
                 canvas: this
               });
             },
@@ -9782,7 +9782,7 @@ var bundled = (() => {
               if (group.length === 1) {
                 this.setActiveObject(group[0], e);
               } else if (group.length > 1) {
-                aGroup = new fabric22.ActiveSelection(group.reverse(), {
+                aGroup = new fabric23.ActiveSelection(group.reverse(), {
                   canvas: this
                 });
                 this.setActiveObject(aGroup, e);
@@ -9792,7 +9792,7 @@ var bundled = (() => {
              * @private
              */
             _collectObjects: function(e) {
-              var group = [], currentObject, x1 = this._groupSelector.ex, y1 = this._groupSelector.ey, x2 = x1 + this._groupSelector.left, y2 = y1 + this._groupSelector.top, selectionX1Y1 = new fabric22.Point(min2(x1, x2), min2(y1, y2)), selectionX2Y2 = new fabric22.Point(max2(x1, x2), max2(y1, y2)), allowIntersect = !this.selectionFullyContained, isClick = x1 === x2 && y1 === y2;
+              var group = [], currentObject, x1 = this._groupSelector.ex, y1 = this._groupSelector.ey, x2 = x1 + this._groupSelector.left, y2 = y1 + this._groupSelector.top, selectionX1Y1 = new fabric23.Point(min2(x1, x2), min2(y1, y2)), selectionX2Y2 = new fabric23.Point(max2(x1, x2), max2(y1, y2)), allowIntersect = !this.selectionFullyContained, isClick = x1 === x2 && y1 === y2;
               for (var i = this._objects.length; i--; ) {
                 currentObject = this._objects[i];
                 if (!currentObject || !currentObject.selectable || !currentObject.visible) {
@@ -9826,8 +9826,8 @@ var bundled = (() => {
         );
       })();
       (function() {
-        fabric22.util.object.extend(
-          fabric22.StaticCanvas.prototype,
+        fabric23.util.object.extend(
+          fabric23.StaticCanvas.prototype,
           /** @lends fabric.StaticCanvas.prototype */
           {
             /**
@@ -9865,7 +9865,7 @@ var bundled = (() => {
             toDataURL: function(options) {
               options || (options = {});
               var format = options.format || "png", quality = options.quality || 1, multiplier = (options.multiplier || 1) * (options.enableRetinaScaling ? this.getRetinaScaling() : 1), canvasEl = this.toCanvasElement(multiplier, options);
-              return fabric22.util.toDataURL(canvasEl, format, quality);
+              return fabric23.util.toDataURL(canvasEl, format, quality);
             },
             /**
              * Create a new HTMLCanvas element painted with the current canvas content.
@@ -9883,7 +9883,7 @@ var bundled = (() => {
             toCanvasElement: function(multiplier, cropping) {
               multiplier = multiplier || 1;
               cropping = cropping || {};
-              var scaledWidth = (cropping.width || this.width) * multiplier, scaledHeight = (cropping.height || this.height) * multiplier, zoom = this.getZoom(), originalWidth = this.width, originalHeight = this.height, newZoom = zoom * multiplier, vp = this.viewportTransform, translateX = (vp[4] - (cropping.left || 0)) * multiplier, translateY = (vp[5] - (cropping.top || 0)) * multiplier, originalInteractive = this.interactive, newVp = [newZoom, 0, 0, newZoom, translateX, translateY], originalRetina = this.enableRetinaScaling, canvasEl = fabric22.util.createCanvasElement(), originalContextTop = this.contextTop;
+              var scaledWidth = (cropping.width || this.width) * multiplier, scaledHeight = (cropping.height || this.height) * multiplier, zoom = this.getZoom(), originalWidth = this.width, originalHeight = this.height, newZoom = zoom * multiplier, vp = this.viewportTransform, translateX = (vp[4] - (cropping.left || 0)) * multiplier, translateY = (vp[5] - (cropping.top || 0)) * multiplier, originalInteractive = this.interactive, newVp = [newZoom, 0, 0, newZoom, translateX, translateY], originalRetina = this.enableRetinaScaling, canvasEl = fabric23.util.createCanvasElement(), originalContextTop = this.contextTop;
               canvasEl.width = scaledWidth;
               canvasEl.height = scaledHeight;
               this.contextTop = null;
@@ -9906,8 +9906,8 @@ var bundled = (() => {
           }
         );
       })();
-      fabric22.util.object.extend(
-        fabric22.StaticCanvas.prototype,
+      fabric23.util.object.extend(
+        fabric23.StaticCanvas.prototype,
         /** @lends fabric.StaticCanvas.prototype */
         {
           /**
@@ -9935,7 +9935,7 @@ var bundled = (() => {
             if (!json) {
               return;
             }
-            var serialized = typeof json === "string" ? JSON.parse(json) : fabric22.util.object.clone(json);
+            var serialized = typeof json === "string" ? JSON.parse(json) : fabric23.util.object.clone(json);
             var _this = this, clipPath = serialized.clipPath, renderOnAddRemove = this.renderOnAddRemove;
             this.renderOnAddRemove = false;
             delete serialized.clipPath;
@@ -10017,13 +10017,13 @@ var bundled = (() => {
               return;
             }
             if (property === "backgroundImage" || property === "overlayImage") {
-              fabric22.util.enlivenObjects([value], function(enlivedObject) {
+              fabric23.util.enlivenObjects([value], function(enlivedObject) {
                 _this[property] = enlivedObject[0];
                 loaded[property] = true;
                 callback && callback();
               });
             } else {
-              this["set" + fabric22.util.string.capitalize(property, true)](value, function() {
+              this["set" + fabric23.util.string.capitalize(property, true)](value, function() {
                 loaded[property] = true;
                 callback && callback();
               });
@@ -10040,7 +10040,7 @@ var bundled = (() => {
               callback && callback([]);
               return;
             }
-            fabric22.util.enlivenObjects(objects, function(enlivenedObjects) {
+            fabric23.util.enlivenObjects(objects, function(enlivenedObjects) {
               callback && callback(enlivenedObjects);
             }, null, reviver);
           },
@@ -10085,10 +10085,10 @@ var bundled = (() => {
            * @param {Object} [callback] Receives cloned instance as a first argument
            */
           cloneWithoutData: function(callback) {
-            var el = fabric22.util.createCanvasElement();
+            var el = fabric23.util.createCanvasElement();
             el.width = this.width;
             el.height = this.height;
-            var clone = new fabric22.Canvas(el);
+            var clone = new fabric23.Canvas(el);
             if (this.backgroundImage) {
               clone.setBackgroundImage(this.backgroundImage.src, function() {
                 clone.renderAll();
@@ -10104,12 +10104,12 @@ var bundled = (() => {
       );
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, clone = fabric23.util.object.clone, toFixed = fabric23.util.toFixed, capitalize = fabric23.util.string.capitalize, degreesToRadians = fabric23.util.degreesToRadians, objectCaching = !fabric23.isLikelyNode, ALIASING_LIMIT = 2;
-        if (fabric23.Object) {
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, clone = fabric24.util.object.clone, toFixed = fabric24.util.toFixed, capitalize = fabric24.util.string.capitalize, degreesToRadians = fabric24.util.degreesToRadians, objectCaching = !fabric24.isLikelyNode, ALIASING_LIMIT = 2;
+        if (fabric24.Object) {
           return;
         }
-        fabric23.Object = fabric23.util.createClass(
-          fabric23.CommonMethods,
+        fabric24.Object = fabric24.util.createClass(
+          fabric24.CommonMethods,
           /** @lends fabric.Object.prototype */
           {
             /**
@@ -10634,7 +10634,7 @@ var bundled = (() => {
              */
             _createCacheCanvas: function() {
               this._cacheProperties = {};
-              this._cacheCanvas = fabric23.util.createCanvasElement();
+              this._cacheCanvas = fabric24.util.createCanvasElement();
               this._cacheContext = this._cacheCanvas.getContext("2d");
               this._updateCacheCanvas();
               this.dirty = true;
@@ -10655,7 +10655,7 @@ var bundled = (() => {
              * @return {Object}.zoomY zoomY zoom value to unscale the canvas before drawing cache
              */
             _limitCacheSize: function(dims) {
-              var perfLimitSizeTotal = fabric23.perfLimitSizeTotal, width = dims.width, height = dims.height, max2 = fabric23.maxCacheSideLimit, min2 = fabric23.minCacheSideLimit;
+              var perfLimitSizeTotal = fabric24.perfLimitSizeTotal, width = dims.width, height = dims.height, max2 = fabric24.maxCacheSideLimit, min2 = fabric24.minCacheSideLimit;
               if (width <= max2 && height <= max2 && width * height <= perfLimitSizeTotal) {
                 if (width < min2) {
                   dims.width = min2;
@@ -10665,7 +10665,7 @@ var bundled = (() => {
                 }
                 return dims;
               }
-              var ar = width / height, limitedDims = fabric23.util.limitDimsByArea(ar, perfLimitSizeTotal), capValue = fabric23.util.capValue, x = capValue(min2, limitedDims.x, max2), y = capValue(min2, limitedDims.y, max2);
+              var ar = width / height, limitedDims = fabric24.util.limitDimsByArea(ar, perfLimitSizeTotal), capValue = fabric24.util.capValue, x = capValue(min2, limitedDims.x, max2), y = capValue(min2, limitedDims.y, max2);
               if (width > x) {
                 dims.zoomX /= width / x;
                 dims.width = x;
@@ -10717,7 +10717,7 @@ var bundled = (() => {
                   return false;
                 }
               }
-              var canvas = this._cacheCanvas, dims = this._limitCacheSize(this._getCacheCanvasDimensions()), minCacheSize = fabric23.minCacheSideLimit, width = dims.width, height = dims.height, drawingWidth, drawingHeight, zoomX = dims.zoomX, zoomY = dims.zoomY, dimensionsChanged = width !== this.cacheWidth || height !== this.cacheHeight, zoomChanged = this.zoomX !== zoomX || this.zoomY !== zoomY, shouldRedraw = dimensionsChanged || zoomChanged, additionalWidth = 0, additionalHeight = 0, shouldResizeCanvas = false;
+              var canvas = this._cacheCanvas, dims = this._limitCacheSize(this._getCacheCanvasDimensions()), minCacheSize = fabric24.minCacheSideLimit, width = dims.width, height = dims.height, drawingWidth, drawingHeight, zoomX = dims.zoomX, zoomY = dims.zoomY, dimensionsChanged = width !== this.cacheWidth || height !== this.cacheHeight, zoomChanged = this.zoomX !== zoomX || this.zoomY !== zoomY, shouldRedraw = dimensionsChanged || zoomChanged, additionalWidth = 0, additionalHeight = 0, shouldResizeCanvas = false;
               if (dimensionsChanged) {
                 var canvasWidth = this._cacheCanvas.width, canvasHeight = this._cacheCanvas.height, sizeGrowing = width > canvasWidth || height > canvasHeight, sizeShrinking = (width < canvasWidth * 0.9 || height < canvasHeight * 0.9) && canvasWidth > minCacheSize && canvasHeight > minCacheSize;
                 shouldResizeCanvas = sizeGrowing || sizeShrinking;
@@ -10726,7 +10726,7 @@ var bundled = (() => {
                   additionalHeight = height * 0.1;
                 }
               }
-              if (this instanceof fabric23.Text && this.path) {
+              if (this instanceof fabric24.Text && this.path) {
                 shouldRedraw = true;
                 shouldResizeCanvas = true;
                 additionalWidth += this.getHeightOfLine(0) * this.zoomX;
@@ -10780,9 +10780,9 @@ var bundled = (() => {
              * @return {Object} Object representation of an instance
              */
             toObject: function(propertiesToInclude) {
-              var NUM_FRACTION_DIGITS = fabric23.Object.NUM_FRACTION_DIGITS, object = {
+              var NUM_FRACTION_DIGITS = fabric24.Object.NUM_FRACTION_DIGITS, object = {
                 type: this.type,
-                version: fabric23.version,
+                version: fabric24.version,
                 originX: this.originX,
                 originY: this.originY,
                 left: toFixed(this.left, NUM_FRACTION_DIGITS),
@@ -10818,7 +10818,7 @@ var bundled = (() => {
                 object.clipPath.inverted = this.clipPath.inverted;
                 object.clipPath.absolutePositioned = this.clipPath.absolutePositioned;
               }
-              fabric23.util.populateWithProperties(this, object, propertiesToInclude);
+              fabric24.util.populateWithProperties(this, object, propertiesToInclude);
               if (!this.includeDefaultValues) {
                 object = this._removeDefaultValues(object);
               }
@@ -10837,16 +10837,16 @@ var bundled = (() => {
              * @param {Object} object
              */
             _removeDefaultValues: function(object) {
-              var prototype = fabric23.util.getKlass(object.type).prototype, stateProperties = prototype.stateProperties;
+              var prototype2 = fabric24.util.getKlass(object.type).prototype, stateProperties = prototype2.stateProperties;
               stateProperties.forEach(function(prop) {
                 if (prop === "left" || prop === "top") {
                   return;
                 }
-                if (object[prop] === prototype[prop]) {
+                if (object[prop] === prototype2[prop]) {
                   delete object[prop];
                 }
-                var isArray2 = Object.prototype.toString.call(object[prop]) === "[object Array]" && Object.prototype.toString.call(prototype[prop]) === "[object Array]";
-                if (isArray2 && object[prop].length === 0 && prototype[prop].length === 0) {
+                var isArray2 = Object.prototype.toString.call(object[prop]) === "[object Array]" && Object.prototype.toString.call(prototype2[prop]) === "[object Array]";
+                if (isArray2 && object[prop].length === 0 && prototype2[prop].length === 0) {
                   delete object[prop];
                 }
               });
@@ -10870,7 +10870,7 @@ var bundled = (() => {
                   scaleY: this.scaleY
                 };
               }
-              var options = fabric23.util.qrDecompose(this.calcTransformMatrix());
+              var options = fabric24.util.qrDecompose(this.calcTransformMatrix());
               return { scaleX: Math.abs(options.scaleX), scaleY: Math.abs(options.scaleY) };
             },
             /**
@@ -10915,8 +10915,8 @@ var bundled = (() => {
               } else if (key === "scaleY" && value < 0) {
                 this.flipY = !this.flipY;
                 value *= -1;
-              } else if (key === "shadow" && value && !(value instanceof fabric23.Shadow)) {
-                value = new fabric23.Shadow(value);
+              } else if (key === "shadow" && value && !(value instanceof fabric24.Shadow)) {
+                value = new fabric24.Shadow(value);
               } else if (key === "dirty" && this.group) {
                 this.group.set("dirty", value);
               }
@@ -10950,7 +10950,7 @@ var bundled = (() => {
               if (this.canvas && this.canvas.viewportTransform) {
                 return this.canvas.viewportTransform;
               }
-              return fabric23.iMatrix.concat();
+              return fabric24.iMatrix.concat();
             },
             /*
              * @private
@@ -11087,7 +11087,7 @@ var bundled = (() => {
                 ctx.globalCompositeOperation = "destination-in";
               }
               if (path.absolutePositioned) {
-                var m = fabric23.util.invertTransform(this.calcTransformMatrix());
+                var m = fabric24.util.invertTransform(this.calcTransformMatrix());
                 ctx.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
               }
               path.transform(ctx);
@@ -11246,8 +11246,8 @@ var bundled = (() => {
               styleOverride = styleOverride || {};
               drawBorders = typeof styleOverride.hasBorders !== "undefined" ? styleOverride.hasBorders : this.hasBorders;
               drawControls = typeof styleOverride.hasControls !== "undefined" ? styleOverride.hasControls : this.hasControls;
-              matrix = fabric23.util.multiplyTransformMatrices(vpt, matrix);
-              options = fabric23.util.qrDecompose(matrix);
+              matrix = fabric24.util.multiplyTransformMatrices(vpt, matrix);
+              options = fabric24.util.qrDecompose(matrix);
               ctx.save();
               ctx.translate(options.translateX, options.translateY);
               ctx.lineWidth = 1 * this.borderScaleFactor;
@@ -11278,11 +11278,11 @@ var bundled = (() => {
                 scaling = this.getObjectScaling();
               }
               if (canvas && canvas._isRetinaScaling()) {
-                multX *= fabric23.devicePixelRatio;
-                multY *= fabric23.devicePixelRatio;
+                multX *= fabric24.devicePixelRatio;
+                multY *= fabric24.devicePixelRatio;
               }
               ctx.shadowColor = shadow.color;
-              ctx.shadowBlur = shadow.blur * fabric23.browserShadowBlurConstant * (multX + multY) * (scaling.scaleX + scaling.scaleY) / 4;
+              ctx.shadowBlur = shadow.blur * fabric24.browserShadowBlurConstant * (multX + multY) * (scaling.scaleX + scaling.scaleY) / 4;
               ctx.shadowOffsetX = shadow.offsetX * multX * scaling.scaleX;
               ctx.shadowOffsetY = shadow.offsetY * multY * scaling.scaleY;
             },
@@ -11394,7 +11394,7 @@ var bundled = (() => {
              * @param {fabric.Gradient} filler a fabric gradient instance
              */
             _applyPatternForTransformedGradient: function(ctx, filler) {
-              var dims = this._limitCacheSize(this._getCacheCanvasDimensions()), pCanvas = fabric23.util.createCanvasElement(), pCtx, retinaScaling = this.canvas.getRetinaScaling(), width = dims.x / this.scaleX / retinaScaling, height = dims.y / this.scaleY / retinaScaling;
+              var dims = this._limitCacheSize(this._getCacheCanvasDimensions()), pCanvas = fabric24.util.createCanvasElement(), pCtx, retinaScaling = this.canvas.getRetinaScaling(), width = dims.x / this.scaleX / retinaScaling, height = dims.y / this.scaleY / retinaScaling;
               pCanvas.width = width;
               pCanvas.height = height;
               pCtx = pCanvas.getContext("2d");
@@ -11437,7 +11437,7 @@ var bundled = (() => {
              */
             _assignTransformMatrixProps: function() {
               if (this.transformMatrix) {
-                var options = fabric23.util.qrDecompose(this.transformMatrix);
+                var options = fabric24.util.qrDecompose(this.transformMatrix);
                 this.flipX = false;
                 this.flipY = false;
                 this.set("scaleX", options.scaleX);
@@ -11458,7 +11458,7 @@ var bundled = (() => {
               var center = this._findCenterFromElement();
               if (this.transformMatrix) {
                 this._assignTransformMatrixProps();
-                center = fabric23.util.transformPoint(center, this.transformMatrix);
+                center = fabric24.util.transformPoint(center, this.transformMatrix);
               }
               this.transformMatrix = null;
               if (preserveAspectRatioOptions) {
@@ -11483,7 +11483,7 @@ var bundled = (() => {
               if (this.constructor.fromObject) {
                 this.constructor.fromObject(objectForm, callback);
               } else {
-                fabric23.Object._fromObject("Object", objectForm, callback);
+                fabric24.Object._fromObject("Object", objectForm, callback);
               }
             },
             /**
@@ -11510,7 +11510,7 @@ var bundled = (() => {
             cloneAsImage: function(callback, options) {
               var canvasEl = this.toCanvasElement(options);
               if (callback) {
-                callback(new fabric23.Image(canvasEl));
+                callback(new fabric24.Image(canvasEl));
               }
               return this;
             },
@@ -11529,7 +11529,7 @@ var bundled = (() => {
              */
             toCanvasElement: function(options) {
               options || (options = {});
-              var utils = fabric23.util, origParams = utils.saveObjectTransform(this), originalGroup = this.group, originalShadow = this.shadow, abs = Math.abs, multiplier = (options.multiplier || 1) * (options.enableRetinaScaling ? fabric23.devicePixelRatio : 1);
+              var utils = fabric24.util, origParams = utils.saveObjectTransform(this), originalGroup = this.group, originalShadow = this.shadow, abs = Math.abs, multiplier = (options.multiplier || 1) * (options.enableRetinaScaling ? fabric24.devicePixelRatio : 1);
               delete this.group;
               if (options.withoutTransform) {
                 utils.resetObjectTransform(this);
@@ -11537,7 +11537,7 @@ var bundled = (() => {
               if (options.withoutShadow) {
                 this.shadow = null;
               }
-              var el = fabric23.util.createCanvasElement(), boundingRect = this.getBoundingRect(true, true), shadow = this.shadow, scaling, shadowOffset = { x: 0, y: 0 }, shadowBlur, width, height;
+              var el = fabric24.util.createCanvasElement(), boundingRect = this.getBoundingRect(true, true), shadow = this.shadow, scaling, shadowOffset = { x: 0, y: 0 }, shadowBlur, width, height;
               if (shadow) {
                 shadowBlur = shadow.blur;
                 if (shadow.nonScaling) {
@@ -11552,7 +11552,7 @@ var bundled = (() => {
               height = boundingRect.height + shadowOffset.y;
               el.width = Math.ceil(width);
               el.height = Math.ceil(height);
-              var canvas = new fabric23.StaticCanvas(el, {
+              var canvas = new fabric24.StaticCanvas(el, {
                 enableRetinaScaling: false,
                 renderOnAddRemove: false,
                 skipOffscreen: false
@@ -11560,7 +11560,7 @@ var bundled = (() => {
               if (options.format === "jpeg") {
                 canvas.backgroundColor = "#fff";
               }
-              this.setPositionByOrigin(new fabric23.Point(canvas.width / 2, canvas.height / 2), "center", "center");
+              this.setPositionByOrigin(new fabric24.Point(canvas.width / 2, canvas.height / 2), "center", "center");
               var originalCanvas = this.canvas;
               canvas.add(this);
               var canvasEl = canvas.toCanvasElement(multiplier || 1, options);
@@ -11592,7 +11592,7 @@ var bundled = (() => {
              */
             toDataURL: function(options) {
               options || (options = {});
-              return fabric23.util.toDataURL(this.toCanvasElement(options), options.format || "png", options.quality || 1);
+              return fabric24.util.toDataURL(this.toCanvasElement(options), options.format || "png", options.quality || 1);
             },
             /**
              * Returns true if specified type is identical to the type of an instance
@@ -11702,9 +11702,9 @@ var bundled = (() => {
              */
             getLocalPointer: function(e, pointer) {
               pointer = pointer || this.canvas.getPointer(e);
-              var pClicked = new fabric23.Point(pointer.x, pointer.y), objectLeftTop = this._getLeftTopCoords();
+              var pClicked = new fabric24.Point(pointer.x, pointer.y), objectLeftTop = this._getLeftTopCoords();
               if (this.angle) {
-                pClicked = fabric23.util.rotatePoint(
+                pClicked = fabric24.util.rotatePoint(
                   pClicked,
                   objectLeftTop,
                   degreesToRadians(-this.angle)
@@ -11727,30 +11727,30 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.util.createAccessors && fabric23.util.createAccessors(fabric23.Object);
-        extend24(fabric23.Object.prototype, fabric23.Observable);
-        fabric23.Object.NUM_FRACTION_DIGITS = 2;
-        fabric23.Object._fromObject = function(className, object, callback, extraParam) {
-          var klass = fabric23[className];
+        fabric24.util.createAccessors && fabric24.util.createAccessors(fabric24.Object);
+        extend24(fabric24.Object.prototype, fabric24.Observable);
+        fabric24.Object.NUM_FRACTION_DIGITS = 2;
+        fabric24.Object._fromObject = function(className, object, callback, extraParam) {
+          var klass = fabric24[className];
           object = clone(object, true);
-          fabric23.util.enlivenPatterns([object.fill, object.stroke], function(patterns) {
+          fabric24.util.enlivenPatterns([object.fill, object.stroke], function(patterns) {
             if (typeof patterns[0] !== "undefined") {
               object.fill = patterns[0];
             }
             if (typeof patterns[1] !== "undefined") {
               object.stroke = patterns[1];
             }
-            fabric23.util.enlivenObjects([object.clipPath], function(enlivedProps) {
+            fabric24.util.enlivenObjects([object.clipPath], function(enlivedProps) {
               object.clipPath = enlivedProps[0];
               var instance = extraParam ? new klass(object[extraParam], object) : new klass(object);
               callback && callback(instance);
             });
           });
         };
-        fabric23.Object.__uid = 0;
+        fabric24.Object.__uid = 0;
       })(typeof exports !== "undefined" ? exports : exports);
       (function() {
-        var degreesToRadians = fabric22.util.degreesToRadians, originXOffset = {
+        var degreesToRadians = fabric23.util.degreesToRadians, originXOffset = {
           left: -0.5,
           center: 0,
           right: 0.5
@@ -11759,8 +11759,8 @@ var bundled = (() => {
           center: 0,
           bottom: 0.5
         };
-        fabric22.util.object.extend(
-          fabric22.Object.prototype,
+        fabric23.util.object.extend(
+          fabric23.Object.prototype,
           /** @lends fabric.Object.prototype */
           {
             /**
@@ -11801,7 +11801,7 @@ var bundled = (() => {
                 x = point.x + offsetX * dim.x;
                 y = point.y + offsetY * dim.y;
               }
-              return new fabric22.Point(x, y);
+              return new fabric23.Point(x, y);
             },
             /**
              * Translates the coordinates from origin to center coordinates (based on the object's dimensions)
@@ -11813,7 +11813,7 @@ var bundled = (() => {
             translateToCenterPoint: function(point, originX, originY) {
               var p = this.translateToGivenOrigin(point, originX, originY, "center", "center");
               if (this.angle) {
-                return fabric22.util.rotatePoint(p, point, degreesToRadians(this.angle));
+                return fabric23.util.rotatePoint(p, point, degreesToRadians(this.angle));
               }
               return p;
             },
@@ -11827,7 +11827,7 @@ var bundled = (() => {
             translateToOriginPoint: function(center, originX, originY) {
               var p = this.translateToGivenOrigin(center, "center", "center", originX, originY);
               if (this.angle) {
-                return fabric22.util.rotatePoint(p, center, degreesToRadians(this.angle));
+                return fabric23.util.rotatePoint(p, center, degreesToRadians(this.angle));
               }
               return p;
             },
@@ -11836,7 +11836,7 @@ var bundled = (() => {
              * @return {fabric.Point}
              */
             getCenterPoint: function() {
-              var leftTop = new fabric22.Point(this.left, this.top);
+              var leftTop = new fabric23.Point(this.left, this.top);
               return this.translateToCenterPoint(leftTop, this.originX, this.originY);
             },
             /**
@@ -11869,11 +11869,11 @@ var bundled = (() => {
               if (typeof originX !== "undefined" && typeof originY !== "undefined") {
                 p = this.translateToGivenOrigin(center, "center", "center", originX, originY);
               } else {
-                p = new fabric22.Point(this.left, this.top);
+                p = new fabric23.Point(this.left, this.top);
               }
-              p2 = new fabric22.Point(point.x, point.y);
+              p2 = new fabric23.Point(point.x, point.y);
               if (this.angle) {
-                p2 = fabric22.util.rotatePoint(p2, center, -degreesToRadians(this.angle));
+                p2 = fabric23.util.rotatePoint(p2, center, -degreesToRadians(this.angle));
               }
               return p2.subtractEquals(p);
             },
@@ -11901,7 +11901,7 @@ var bundled = (() => {
              * @param {String} to One of 'left', 'center', 'right'
              */
             adjustPosition: function(to) {
-              var angle = degreesToRadians(this.angle), hypotFull = this.getScaledWidth(), xFull = fabric22.util.cos(angle) * hypotFull, yFull = fabric22.util.sin(angle) * hypotFull, offsetFrom, offsetTo;
+              var angle = degreesToRadians(this.angle), hypotFull = this.getScaledWidth(), xFull = fabric23.util.cos(angle) * hypotFull, yFull = fabric23.util.sin(angle) * hypotFull, offsetFrom, offsetTo;
               if (typeof this.originX === "string") {
                 offsetFrom = originXOffset[this.originX];
               } else {
@@ -11961,15 +11961,15 @@ var bundled = (() => {
       (function() {
         function arrayFromCoords(coords) {
           return [
-            new fabric22.Point(coords.tl.x, coords.tl.y),
-            new fabric22.Point(coords.tr.x, coords.tr.y),
-            new fabric22.Point(coords.br.x, coords.br.y),
-            new fabric22.Point(coords.bl.x, coords.bl.y)
+            new fabric23.Point(coords.tl.x, coords.tl.y),
+            new fabric23.Point(coords.tr.x, coords.tr.y),
+            new fabric23.Point(coords.br.x, coords.br.y),
+            new fabric23.Point(coords.bl.x, coords.bl.y)
           ];
         }
-        var util = fabric22.util, degreesToRadians = util.degreesToRadians, multiplyMatrices = util.multiplyTransformMatrices, transformPoint = util.transformPoint;
+        var util = fabric23.util, degreesToRadians = util.degreesToRadians, multiplyMatrices = util.multiplyTransformMatrices, transformPoint = util.transformPoint;
         util.object.extend(
-          fabric22.Object.prototype,
+          fabric23.Object.prototype,
           /** @lends fabric.Object.prototype */
           {
             /**
@@ -12049,7 +12049,7 @@ var bundled = (() => {
              * @return {Boolean} true if object intersects with an area formed by 2 points
              */
             intersectsWithRect: function(pointTL, pointBR, absolute, calculate) {
-              var coords = this.getCoords(absolute, calculate), intersection = fabric22.Intersection.intersectPolygonRectangle(
+              var coords = this.getCoords(absolute, calculate), intersection = fabric23.Intersection.intersectPolygonRectangle(
                 coords,
                 pointTL,
                 pointBR
@@ -12064,7 +12064,7 @@ var bundled = (() => {
              * @return {Boolean} true if object intersects with another object
              */
             intersectsWithObject: function(other, absolute, calculate) {
-              var intersection = fabric22.Intersection.intersectPolygonPolygon(
+              var intersection = fabric23.Intersection.intersectPolygonPolygon(
                 this.getCoords(absolute, calculate),
                 other.getCoords(absolute, calculate)
               );
@@ -12531,8 +12531,8 @@ var bundled = (() => {
           }
         );
       })();
-      fabric22.util.object.extend(
-        fabric22.Object.prototype,
+      fabric23.util.object.extend(
+        fabric23.Object.prototype,
         /** @lends fabric.Object.prototype */
         {
           /**
@@ -12542,7 +12542,7 @@ var bundled = (() => {
            */
           sendToBack: function() {
             if (this.group) {
-              fabric22.StaticCanvas.prototype.sendToBack.call(this.group, this);
+              fabric23.StaticCanvas.prototype.sendToBack.call(this.group, this);
             } else if (this.canvas) {
               this.canvas.sendToBack(this);
             }
@@ -12555,7 +12555,7 @@ var bundled = (() => {
            */
           bringToFront: function() {
             if (this.group) {
-              fabric22.StaticCanvas.prototype.bringToFront.call(this.group, this);
+              fabric23.StaticCanvas.prototype.bringToFront.call(this.group, this);
             } else if (this.canvas) {
               this.canvas.bringToFront(this);
             }
@@ -12569,7 +12569,7 @@ var bundled = (() => {
            */
           sendBackwards: function(intersecting) {
             if (this.group) {
-              fabric22.StaticCanvas.prototype.sendBackwards.call(this.group, this, intersecting);
+              fabric23.StaticCanvas.prototype.sendBackwards.call(this.group, this, intersecting);
             } else if (this.canvas) {
               this.canvas.sendBackwards(this, intersecting);
             }
@@ -12583,7 +12583,7 @@ var bundled = (() => {
            */
           bringForward: function(intersecting) {
             if (this.group) {
-              fabric22.StaticCanvas.prototype.bringForward.call(this.group, this, intersecting);
+              fabric23.StaticCanvas.prototype.bringForward.call(this.group, this, intersecting);
             } else if (this.canvas) {
               this.canvas.bringForward(this, intersecting);
             }
@@ -12597,7 +12597,7 @@ var bundled = (() => {
            */
           moveTo: function(index) {
             if (this.group && this.group.type !== "activeSelection") {
-              fabric22.StaticCanvas.prototype.moveTo.call(this.group, this, index);
+              fabric23.StaticCanvas.prototype.moveTo.call(this.group, this, index);
             } else if (this.canvas) {
               this.canvas.moveTo(this, index);
             }
@@ -12606,7 +12606,7 @@ var bundled = (() => {
         }
       );
       (function() {
-        var extend24 = fabric22.util.object.extend, originalSet = "stateProperties";
+        var extend24 = fabric23.util.object.extend, originalSet = "stateProperties";
         function saveProps(origin, destination, props) {
           var tmpObj = {}, deep = true;
           props.forEach(function(prop) {
@@ -12644,8 +12644,8 @@ var bundled = (() => {
             return true;
           }
         }
-        fabric22.util.object.extend(
-          fabric22.Object.prototype,
+        fabric23.util.object.extend(
+          fabric23.Object.prototype,
           /** @lends fabric.Object.prototype */
           {
             /**
@@ -12694,9 +12694,9 @@ var bundled = (() => {
         );
       })();
       (function() {
-        var degreesToRadians = fabric22.util.degreesToRadians;
-        fabric22.util.object.extend(
-          fabric22.Object.prototype,
+        var degreesToRadians = fabric23.util.degreesToRadians;
+        fabric23.util.object.extend(
+          fabric23.Object.prototype,
           /** @lends fabric.Object.prototype */
           {
             /**
@@ -12838,7 +12838,7 @@ var bundled = (() => {
              */
             drawBordersInGroup: function(ctx, options, styleOverride) {
               styleOverride = styleOverride || {};
-              var bbox = fabric22.util.sizeAfterTransform(this.width, this.height, options), strokeWidth = this.strokeWidth, strokeUniform = this.strokeUniform, borderScaleFactor = this.borderScaleFactor, width = bbox.x + strokeWidth * (strokeUniform ? this.canvas.getZoom() : options.scaleX) + borderScaleFactor, height = bbox.y + strokeWidth * (strokeUniform ? this.canvas.getZoom() : options.scaleY) + borderScaleFactor;
+              var bbox = fabric23.util.sizeAfterTransform(this.width, this.height, options), strokeWidth = this.strokeWidth, strokeUniform = this.strokeUniform, borderScaleFactor = this.borderScaleFactor, width = bbox.x + strokeWidth * (strokeUniform ? this.canvas.getZoom() : options.scaleX) + borderScaleFactor, height = bbox.y + strokeWidth * (strokeUniform ? this.canvas.getZoom() : options.scaleY) + borderScaleFactor;
               ctx.save();
               this._setLineDash(ctx, styleOverride.borderDashArray || this.borderDashArray);
               ctx.strokeStyle = styleOverride.borderColor || this.borderColor;
@@ -12878,7 +12878,7 @@ var bundled = (() => {
                 p = fabricObject.oCoords[key];
                 if (control.getVisibility(fabricObject, key)) {
                   if (matrix) {
-                    p = fabric22.util.transformPoint(p, matrix);
+                    p = fabric23.util.transformPoint(p, matrix);
                   }
                   control.render(ctx, p.x, p.y, styleOverride, fabricObject);
                 }
@@ -12949,8 +12949,8 @@ var bundled = (() => {
           }
         );
       })();
-      fabric22.util.object.extend(
-        fabric22.StaticCanvas.prototype,
+      fabric23.util.object.extend(
+        fabric23.StaticCanvas.prototype,
         /** @lends fabric.StaticCanvas.prototype */
         {
           /**
@@ -12972,7 +12972,7 @@ var bundled = (() => {
             callbacks = callbacks || {};
             var empty = function() {
             }, onComplete = callbacks.onComplete || empty, onChange = callbacks.onChange || empty, _this = this;
-            fabric22.util.animate({
+            fabric23.util.animate({
               startValue: object.left,
               endValue: this.getCenter().left,
               duration: this.FX_DURATION,
@@ -13001,7 +13001,7 @@ var bundled = (() => {
             callbacks = callbacks || {};
             var empty = function() {
             }, onComplete = callbacks.onComplete || empty, onChange = callbacks.onChange || empty, _this = this;
-            fabric22.util.animate({
+            fabric23.util.animate({
               startValue: object.top,
               endValue: this.getCenter().top,
               duration: this.FX_DURATION,
@@ -13030,7 +13030,7 @@ var bundled = (() => {
             callbacks = callbacks || {};
             var empty = function() {
             }, onComplete = callbacks.onComplete || empty, onChange = callbacks.onChange || empty, _this = this;
-            fabric22.util.animate({
+            fabric23.util.animate({
               startValue: object.opacity,
               endValue: 0,
               duration: this.FX_DURATION,
@@ -13048,8 +13048,8 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.util.object.extend(
-        fabric22.Object.prototype,
+      fabric23.util.object.extend(
+        fabric23.Object.prototype,
         /** @lends fabric.Object.prototype */
         {
           /**
@@ -13100,7 +13100,7 @@ var bundled = (() => {
             if (!options) {
               options = {};
             } else {
-              options = fabric22.util.object.clone(options);
+              options = fabric23.util.object.clone(options);
             }
             if (~property.indexOf(".")) {
               propPair = property.split(".");
@@ -13146,22 +13146,22 @@ var bundled = (() => {
               }
             };
             if (propIsColor) {
-              return fabric22.util.animateColor(_options.startValue, _options.endValue, _options.duration, _options);
+              return fabric23.util.animateColor(_options.startValue, _options.endValue, _options.duration, _options);
             } else {
-              return fabric22.util.animate(_options);
+              return fabric23.util.animate(_options);
             }
           }
         }
       );
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, clone = fabric23.util.object.clone, coordProps = { x1: 1, x2: 1, y1: 1, y2: 1 };
-        if (fabric23.Line) {
-          fabric23.warn("fabric.Line is already defined");
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, clone = fabric24.util.object.clone, coordProps = { x1: 1, x2: 1, y1: 1, y2: 1 };
+        if (fabric24.Line) {
+          fabric24.warn("fabric.Line is already defined");
           return;
         }
-        fabric23.Line = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Line = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Line.prototype */
           {
             /**
@@ -13194,7 +13194,7 @@ var bundled = (() => {
              * @default
              */
             y2: 0,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("x1", "x2", "y1", "y2"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("x1", "x2", "y1", "y2"),
             /**
              * Constructor
              * @param {Array} [points] Array of points
@@ -13340,18 +13340,18 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Line.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat("x1 y1 x2 y2".split(" "));
-        fabric23.Line.fromElement = function(element, callback, options) {
+        fabric24.Line.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat("x1 y1 x2 y2".split(" "));
+        fabric24.Line.fromElement = function(element, callback, options) {
           options = options || {};
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Line.ATTRIBUTE_NAMES), points = [
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Line.ATTRIBUTE_NAMES), points = [
             parsedAttributes.x1 || 0,
             parsedAttributes.y1 || 0,
             parsedAttributes.x2 || 0,
             parsedAttributes.y2 || 0
           ];
-          callback(new fabric23.Line(points, extend24(parsedAttributes, options)));
+          callback(new fabric24.Line(points, extend24(parsedAttributes, options)));
         };
-        fabric23.Line.fromObject = function(object, callback) {
+        fabric24.Line.fromObject = function(object, callback) {
           function _callback(instance) {
             delete instance.points;
             callback && callback(instance);
@@ -13359,7 +13359,7 @@ var bundled = (() => {
           ;
           var options = clone(object, true);
           options.points = [object.x1, object.y1, object.x2, object.y2];
-          fabric23.Object._fromObject("Line", options, _callback, "points");
+          fabric24.Object._fromObject("Line", options, _callback, "points");
         };
         function makeEdgeToOriginGetter(propertyNames, originValues) {
           var origin = propertyNames.origin, axis1 = propertyNames.axis1, axis2 = propertyNames.axis2, dimension = propertyNames.dimension, nearest = originValues.nearest, center = originValues.center, farthest = originValues.farthest;
@@ -13377,13 +13377,13 @@ var bundled = (() => {
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), pi = Math.PI;
-        if (fabric23.Circle) {
-          fabric23.warn("fabric.Circle is already defined.");
+        var fabric24 = global.fabric || (global.fabric = {}), pi = Math.PI;
+        if (fabric24.Circle) {
+          fabric24.warn("fabric.Circle is already defined.");
           return;
         }
-        fabric23.Circle = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Circle = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Circle.prototype */
           {
             /**
@@ -13414,7 +13414,7 @@ var bundled = (() => {
              * @default 2Pi
              */
             endAngle: pi * 2,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("radius", "startAngle", "endAngle"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("radius", "startAngle", "endAngle"),
             /**
              * @private
              * @param {String} key
@@ -13476,32 +13476,32 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Circle.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat("cx cy r".split(" "));
-        fabric23.Circle.fromElement = function(element, callback) {
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Circle.ATTRIBUTE_NAMES);
+        fabric24.Circle.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat("cx cy r".split(" "));
+        fabric24.Circle.fromElement = function(element, callback) {
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Circle.ATTRIBUTE_NAMES);
           if (!isValidRadius(parsedAttributes)) {
             throw new Error("value of `r` attribute is required and can not be negative");
           }
           parsedAttributes.left = (parsedAttributes.left || 0) - parsedAttributes.radius;
           parsedAttributes.top = (parsedAttributes.top || 0) - parsedAttributes.radius;
-          callback(new fabric23.Circle(parsedAttributes));
+          callback(new fabric24.Circle(parsedAttributes));
         };
         function isValidRadius(attributes) {
           return "radius" in attributes && attributes.radius >= 0;
         }
-        fabric23.Circle.fromObject = function(object, callback) {
-          fabric23.Object._fromObject("Circle", object, callback);
+        fabric24.Circle.fromObject = function(object, callback) {
+          fabric24.Object._fromObject("Circle", object, callback);
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.Triangle) {
-          fabric23.warn("fabric.Triangle is already defined");
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.Triangle) {
+          fabric24.warn("fabric.Triangle is already defined");
           return;
         }
-        fabric23.Triangle = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Triangle = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Triangle.prototype */
           {
             /**
@@ -13537,19 +13537,19 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Triangle.fromObject = function(object, callback) {
-          return fabric23.Object._fromObject("Triangle", object, callback);
+        fabric24.Triangle.fromObject = function(object, callback) {
+          return fabric24.Object._fromObject("Triangle", object, callback);
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), piBy2 = Math.PI * 2;
-        if (fabric23.Ellipse) {
-          fabric23.warn("fabric.Ellipse is already defined.");
+        var fabric24 = global.fabric || (global.fabric = {}), piBy2 = Math.PI * 2;
+        if (fabric24.Ellipse) {
+          fabric24.warn("fabric.Ellipse is already defined.");
           return;
         }
-        fabric23.Ellipse = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Ellipse = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Ellipse.prototype */
           {
             /**
@@ -13570,7 +13570,7 @@ var bundled = (() => {
              * @default
              */
             ry: 0,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("rx", "ry"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("rx", "ry"),
             /**
              * Constructor
              * @param {Object} [options] Options object
@@ -13644,26 +13644,26 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Ellipse.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat("cx cy rx ry".split(" "));
-        fabric23.Ellipse.fromElement = function(element, callback) {
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Ellipse.ATTRIBUTE_NAMES);
+        fabric24.Ellipse.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat("cx cy rx ry".split(" "));
+        fabric24.Ellipse.fromElement = function(element, callback) {
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Ellipse.ATTRIBUTE_NAMES);
           parsedAttributes.left = (parsedAttributes.left || 0) - parsedAttributes.rx;
           parsedAttributes.top = (parsedAttributes.top || 0) - parsedAttributes.ry;
-          callback(new fabric23.Ellipse(parsedAttributes));
+          callback(new fabric24.Ellipse(parsedAttributes));
         };
-        fabric23.Ellipse.fromObject = function(object, callback) {
-          fabric23.Object._fromObject("Ellipse", object, callback);
+        fabric24.Ellipse.fromObject = function(object, callback) {
+          fabric24.Object._fromObject("Ellipse", object, callback);
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend;
-        if (fabric23.Rect) {
-          fabric23.warn("fabric.Rect is already defined");
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend;
+        if (fabric24.Rect) {
+          fabric24.warn("fabric.Rect is already defined");
           return;
         }
-        fabric23.Rect = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Rect = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Rect.prototype */
           {
             /**
@@ -13671,7 +13671,7 @@ var bundled = (() => {
              * as well as for history (undo/redo) purposes
              * @type Array
              */
-            stateProperties: fabric23.Object.prototype.stateProperties.concat("rx", "ry"),
+            stateProperties: fabric24.Object.prototype.stateProperties.concat("rx", "ry"),
             /**
              * Type of an object
              * @type String
@@ -13690,7 +13690,7 @@ var bundled = (() => {
              * @default
              */
             ry: 0,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("rx", "ry"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("rx", "ry"),
             /**
              * Constructor
              * @param {Object} [options] Options object
@@ -13740,34 +13740,34 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Rect.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat("x y rx ry width height".split(" "));
-        fabric23.Rect.fromElement = function(element, callback, options) {
+        fabric24.Rect.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat("x y rx ry width height".split(" "));
+        fabric24.Rect.fromElement = function(element, callback, options) {
           if (!element) {
             return callback(null);
           }
           options = options || {};
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Rect.ATTRIBUTE_NAMES);
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Rect.ATTRIBUTE_NAMES);
           parsedAttributes.left = parsedAttributes.left || 0;
           parsedAttributes.top = parsedAttributes.top || 0;
           parsedAttributes.height = parsedAttributes.height || 0;
           parsedAttributes.width = parsedAttributes.width || 0;
-          var rect = new fabric23.Rect(extend24(options ? fabric23.util.object.clone(options) : {}, parsedAttributes));
+          var rect = new fabric24.Rect(extend24(options ? fabric24.util.object.clone(options) : {}, parsedAttributes));
           rect.visible = rect.visible && rect.width > 0 && rect.height > 0;
           callback(rect);
         };
-        fabric23.Rect.fromObject = function(object, callback) {
-          return fabric23.Object._fromObject("Rect", object, callback);
+        fabric24.Rect.fromObject = function(object, callback) {
+          return fabric24.Object._fromObject("Rect", object, callback);
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, min2 = fabric23.util.array.min, max2 = fabric23.util.array.max, toFixed = fabric23.util.toFixed;
-        if (fabric23.Polyline) {
-          fabric23.warn("fabric.Polyline is already defined");
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, min2 = fabric24.util.array.min, max2 = fabric24.util.array.max, toFixed = fabric24.util.toFixed;
+        if (fabric24.Polyline) {
+          fabric24.warn("fabric.Polyline is already defined");
           return;
         }
-        fabric23.Polyline = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Polyline = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Polyline.prototype */
           {
             /**
@@ -13782,7 +13782,7 @@ var bundled = (() => {
              * @default
              */
             points: null,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("points"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("points"),
             /**
              * Constructor
              * @param {Array} points Array of points (where each point is an object with x and y)
@@ -13897,32 +13897,32 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Polyline.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat();
-        fabric23.Polyline.fromElementGenerator = function(_class) {
+        fabric24.Polyline.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat();
+        fabric24.Polyline.fromElementGenerator = function(_class) {
           return function(element, callback, options) {
             if (!element) {
               return callback(null);
             }
             options || (options = {});
-            var points = fabric23.parsePointsAttribute(element.getAttribute("points")), parsedAttributes = fabric23.parseAttributes(element, fabric23[_class].ATTRIBUTE_NAMES);
+            var points = fabric24.parsePointsAttribute(element.getAttribute("points")), parsedAttributes = fabric24.parseAttributes(element, fabric24[_class].ATTRIBUTE_NAMES);
             parsedAttributes.fromSVG = true;
-            callback(new fabric23[_class](points, extend24(parsedAttributes, options)));
+            callback(new fabric24[_class](points, extend24(parsedAttributes, options)));
           };
         };
-        fabric23.Polyline.fromElement = fabric23.Polyline.fromElementGenerator("Polyline");
-        fabric23.Polyline.fromObject = function(object, callback) {
-          return fabric23.Object._fromObject("Polyline", object, callback, "points");
+        fabric24.Polyline.fromElement = fabric24.Polyline.fromElementGenerator("Polyline");
+        fabric24.Polyline.fromObject = function(object, callback) {
+          return fabric24.Object._fromObject("Polyline", object, callback, "points");
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.Polygon) {
-          fabric23.warn("fabric.Polygon is already defined");
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.Polygon) {
+          fabric24.warn("fabric.Polygon is already defined");
           return;
         }
-        fabric23.Polygon = fabric23.util.createClass(
-          fabric23.Polyline,
+        fabric24.Polygon = fabric24.util.createClass(
+          fabric24.Polyline,
           /** @lends fabric.Polygon.prototype */
           {
             /**
@@ -13944,21 +13944,21 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Polygon.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat();
-        fabric23.Polygon.fromElement = fabric23.Polyline.fromElementGenerator("Polygon");
-        fabric23.Polygon.fromObject = function(object, callback) {
-          fabric23.Object._fromObject("Polygon", object, callback, "points");
+        fabric24.Polygon.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat();
+        fabric24.Polygon.fromElement = fabric24.Polyline.fromElementGenerator("Polygon");
+        fabric24.Polygon.fromObject = function(object, callback) {
+          fabric24.Object._fromObject("Polygon", object, callback, "points");
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), min2 = fabric23.util.array.min, max2 = fabric23.util.array.max, extend24 = fabric23.util.object.extend, _toString = Object.prototype.toString, toFixed = fabric23.util.toFixed;
-        if (fabric23.Path) {
-          fabric23.warn("fabric.Path is already defined");
+        var fabric24 = global.fabric || (global.fabric = {}), min2 = fabric24.util.array.min, max2 = fabric24.util.array.max, extend24 = fabric24.util.object.extend, _toString = Object.prototype.toString, toFixed = fabric24.util.toFixed;
+        if (fabric24.Path) {
+          fabric24.warn("fabric.Path is already defined");
           return;
         }
-        fabric23.Path = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Path = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Path.prototype */
           {
             /**
@@ -13973,8 +13973,8 @@ var bundled = (() => {
              * @default
              */
             path: null,
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("path", "fillRule"),
-            stateProperties: fabric23.Object.prototype.stateProperties.concat("path"),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat("path", "fillRule"),
+            stateProperties: fabric24.Object.prototype.stateProperties.concat("path"),
             /**
              * Constructor
              * @param {Array|String} path Path data (sequence of coordinates and corresponding "command" tokens)
@@ -13988,13 +13988,13 @@ var bundled = (() => {
                 path = [];
               }
               var fromArray = _toString.call(path) === "[object Array]";
-              this.path = fabric23.util.makePathSimpler(
-                fromArray ? path : fabric23.util.parsePath(path)
+              this.path = fabric24.util.makePathSimpler(
+                fromArray ? path : fabric24.util.parsePath(path)
               );
               if (!this.path) {
                 return;
               }
-              fabric23.Polyline.prototype._setPositionDimensions.call(this, options);
+              fabric24.Polyline.prototype._setPositionDimensions.call(this, options);
             },
             /**
              * @private
@@ -14122,7 +14122,7 @@ var bundled = (() => {
                     bounds = [];
                     break;
                   case "C":
-                    bounds = fabric23.util.getBoundsOfCurve(
+                    bounds = fabric24.util.getBoundsOfCurve(
                       x,
                       y,
                       current[1],
@@ -14136,7 +14136,7 @@ var bundled = (() => {
                     y = current[6];
                     break;
                   case "Q":
-                    bounds = fabric23.util.getBoundsOfCurve(
+                    bounds = fabric24.util.getBoundsOfCurve(
                       x,
                       y,
                       current[1],
@@ -14172,34 +14172,34 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Path.fromObject = function(object, callback) {
+        fabric24.Path.fromObject = function(object, callback) {
           if (typeof object.sourcePath === "string") {
             var pathUrl = object.sourcePath;
-            fabric23.loadSVGFromURL(pathUrl, function(elements) {
+            fabric24.loadSVGFromURL(pathUrl, function(elements) {
               var path = elements[0];
               path.setOptions(object);
               callback && callback(path);
             });
           } else {
-            fabric23.Object._fromObject("Path", object, callback, "path");
+            fabric24.Object._fromObject("Path", object, callback, "path");
           }
         };
-        fabric23.Path.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat(["d"]);
-        fabric23.Path.fromElement = function(element, callback, options) {
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Path.ATTRIBUTE_NAMES);
+        fabric24.Path.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat(["d"]);
+        fabric24.Path.fromElement = function(element, callback, options) {
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Path.ATTRIBUTE_NAMES);
           parsedAttributes.fromSVG = true;
-          callback(new fabric23.Path(parsedAttributes.d, extend24(parsedAttributes, options)));
+          callback(new fabric24.Path(parsedAttributes.d, extend24(parsedAttributes, options)));
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), min2 = fabric23.util.array.min, max2 = fabric23.util.array.max;
-        if (fabric23.Group) {
+        var fabric24 = global.fabric || (global.fabric = {}), min2 = fabric24.util.array.min, max2 = fabric24.util.array.max;
+        if (fabric24.Group) {
           return;
         }
-        fabric23.Group = fabric23.util.createClass(
-          fabric23.Object,
-          fabric23.Collection,
+        fabric24.Group = fabric24.util.createClass(
+          fabric24.Object,
+          fabric24.Collection,
           /** @lends fabric.Group.prototype */
           {
             /**
@@ -14315,10 +14315,10 @@ var bundled = (() => {
             addWithUpdate: function(object) {
               var nested = !!this.group;
               this._restoreObjectsState();
-              fabric23.util.resetObjectTransform(this);
+              fabric24.util.resetObjectTransform(this);
               if (object) {
                 if (nested) {
-                  fabric23.util.removeTransformFromObject(object, this.group.calcTransformMatrix());
+                  fabric24.util.removeTransformFromObject(object, this.group.calcTransformMatrix());
                 }
                 this._objects.push(object);
                 object.group = this;
@@ -14342,7 +14342,7 @@ var bundled = (() => {
              */
             removeWithUpdate: function(object) {
               this._restoreObjectsState();
-              fabric23.util.resetObjectTransform(this);
+              fabric24.util.resetObjectTransform(this);
               this.remove(object);
               this._calcBounds();
               this._updateObjectsCoords();
@@ -14380,7 +14380,7 @@ var bundled = (() => {
                   this._objects[i]._set(key, value);
                 }
               }
-              fabric23.Object.prototype._set.call(this, key, value);
+              fabric24.Object.prototype._set.call(this, key, value);
             },
             /**
              * Returns object representation of an instance
@@ -14398,7 +14398,7 @@ var bundled = (() => {
                 obj2.includeDefaultValues = originalDefaults;
                 return _obj;
               });
-              var obj = fabric23.Object.prototype.toObject.call(this, propertiesToInclude);
+              var obj = fabric24.Object.prototype.toObject.call(this, propertiesToInclude);
               obj.objects = objsToObject;
               return obj;
             },
@@ -14421,7 +14421,7 @@ var bundled = (() => {
                   return _obj;
                 });
               }
-              var obj = fabric23.Object.prototype.toDatalessObject.call(this, propertiesToInclude);
+              var obj = fabric24.Object.prototype.toDatalessObject.call(this, propertiesToInclude);
               obj.objects = objsToObject;
               return obj;
             },
@@ -14442,7 +14442,7 @@ var bundled = (() => {
              * @return {Boolean}
              */
             shouldCache: function() {
-              var ownCache = fabric23.Object.prototype.shouldCache.call(this);
+              var ownCache = fabric24.Object.prototype.shouldCache.call(this);
               if (ownCache) {
                 for (var i = 0, len = this._objects.length; i < len; i++) {
                   if (this._objects[i].willDrawShadow()) {
@@ -14458,7 +14458,7 @@ var bundled = (() => {
              * @return {Boolean}
              */
             willDrawShadow: function() {
-              if (fabric23.Object.prototype.willDrawShadow.call(this)) {
+              if (fabric24.Object.prototype.willDrawShadow.call(this)) {
                 return true;
               }
               for (var i = 0, len = this._objects.length; i < len; i++) {
@@ -14518,7 +14518,7 @@ var bundled = (() => {
             _restoreObjectsState: function() {
               var groupMatrix = this.calcOwnMatrix();
               this._objects.forEach(function(object) {
-                fabric23.util.addTransformToObject(object, groupMatrix);
+                fabric24.util.addTransformToObject(object, groupMatrix);
                 delete object.group;
                 object.setCoords();
               });
@@ -14539,7 +14539,7 @@ var bundled = (() => {
              * @return {fabric.Object} transformedObject
              */
             realizeTransform: function(object, parentMatrix) {
-              fabric23.util.addTransformToObject(object, parentMatrix);
+              fabric24.util.addTransformToObject(object, parentMatrix);
               return object;
             },
             /**
@@ -14567,7 +14567,7 @@ var bundled = (() => {
               this._objects = [];
               var options = this.toObject();
               delete options.objects;
-              var activeSelection = new fabric23.ActiveSelection([]);
+              var activeSelection = new fabric24.ActiveSelection([]);
               activeSelection.set(options);
               activeSelection.type = "activeSelection";
               canvas.remove(this);
@@ -14623,7 +14623,7 @@ var bundled = (() => {
              * @private
              */
             _getBounds: function(aX, aY, onlyWidthHeight) {
-              var minXY = new fabric23.Point(min2(aX), min2(aY)), maxXY = new fabric23.Point(max2(aX), max2(aY)), top = minXY.y || 0, left = minXY.x || 0, width = maxXY.x - minXY.x || 0, height = maxXY.y - minXY.y || 0;
+              var minXY = new fabric24.Point(min2(aX), min2(aY)), maxXY = new fabric24.Point(max2(aX), max2(aY)), top = minXY.y || 0, left = minXY.x || 0, width = maxXY.x - minXY.x || 0, height = maxXY.y - minXY.y || 0;
               this.width = width;
               this.height = height;
               if (!onlyWidthHeight) {
@@ -14632,35 +14632,35 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Group.fromObject = function(object, callback) {
-          var objects = object.objects, options = fabric23.util.object.clone(object, true);
+        fabric24.Group.fromObject = function(object, callback) {
+          var objects = object.objects, options = fabric24.util.object.clone(object, true);
           delete options.objects;
           if (typeof objects === "string") {
-            fabric23.loadSVGFromURL(objects, function(elements) {
-              var group = fabric23.util.groupSVGElements(elements, object, objects);
+            fabric24.loadSVGFromURL(objects, function(elements) {
+              var group = fabric24.util.groupSVGElements(elements, object, objects);
               group.set(options);
               callback && callback(group);
             });
             return;
           }
-          fabric23.util.enlivenObjects(objects, function(enlivenedObjects) {
-            fabric23.util.enlivenObjects([object.clipPath], function(enlivedClipPath) {
-              var options2 = fabric23.util.object.clone(object, true);
+          fabric24.util.enlivenObjects(objects, function(enlivenedObjects) {
+            fabric24.util.enlivenObjects([object.clipPath], function(enlivedClipPath) {
+              var options2 = fabric24.util.object.clone(object, true);
               options2.clipPath = enlivedClipPath[0];
               delete options2.objects;
-              callback && callback(new fabric23.Group(enlivenedObjects, options2, true));
+              callback && callback(new fabric24.Group(enlivenedObjects, options2, true));
             });
           });
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        if (fabric23.ActiveSelection) {
+        var fabric24 = global.fabric || (global.fabric = {});
+        if (fabric24.ActiveSelection) {
           return;
         }
-        fabric23.ActiveSelection = fabric23.util.createClass(
-          fabric23.Group,
+        fabric24.ActiveSelection = fabric24.util.createClass(
+          fabric24.Group,
           /** @lends fabric.ActiveSelection.prototype */
           {
             /**
@@ -14689,7 +14689,7 @@ var bundled = (() => {
               }
               this._calcBounds();
               this._updateObjectsCoords();
-              fabric23.Object.prototype.initialize.call(this, options);
+              fabric24.Object.prototype.initialize.call(this, options);
               this.setCoords();
             },
             /**
@@ -14702,8 +14702,8 @@ var bundled = (() => {
             toGroup: function() {
               var objects = this._objects.concat();
               this._objects = [];
-              var options = fabric23.Object.prototype.toObject.call(this);
-              var newGroup = new fabric23.Group([]);
+              var options = fabric24.Object.prototype.toObject.call(this);
+              var newGroup = new fabric24.Group([]);
               delete options.type;
               newGroup.set(options);
               objects.forEach(function(object) {
@@ -14776,25 +14776,25 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.ActiveSelection.fromObject = function(object, callback) {
-          fabric23.util.enlivenObjects(object.objects, function(enlivenedObjects) {
+        fabric24.ActiveSelection.fromObject = function(object, callback) {
+          fabric24.util.enlivenObjects(object.objects, function(enlivenedObjects) {
             delete object.objects;
-            callback && callback(new fabric23.ActiveSelection(enlivenedObjects, object, true));
+            callback && callback(new fabric24.ActiveSelection(enlivenedObjects, object, true));
           });
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var extend24 = fabric22.util.object.extend;
+        var extend24 = fabric23.util.object.extend;
         if (!global.fabric) {
           global.fabric = {};
         }
         if (global.fabric.Image) {
-          fabric22.warn("fabric.Image is already defined.");
+          fabric23.warn("fabric.Image is already defined.");
           return;
         }
-        fabric22.Image = fabric22.util.createClass(
-          fabric22.Object,
+        fabric23.Image = fabric23.util.createClass(
+          fabric23.Object,
           /** @lends fabric.Image.prototype */
           {
             /**
@@ -14857,7 +14857,7 @@ var bundled = (() => {
              * as well as for history (undo/redo) purposes
              * @type Array
              */
-            stateProperties: fabric22.Object.prototype.stateProperties.concat("cropX", "cropY"),
+            stateProperties: fabric23.Object.prototype.stateProperties.concat("cropX", "cropY"),
             /**
              * List of properties to consider when checking if cache needs refresh
              * Those properties are checked by statefullCache ON ( or lazy mode if we want ) or from single
@@ -14865,7 +14865,7 @@ var bundled = (() => {
              * and refreshed at the next render
              * @type Array
              */
-            cacheProperties: fabric22.Object.prototype.cacheProperties.concat("cropX", "cropY"),
+            cacheProperties: fabric23.Object.prototype.cacheProperties.concat("cropX", "cropY"),
             /**
              * key used to retrieve the texture representing this image
              * @since 2.0.0
@@ -14909,7 +14909,7 @@ var bundled = (() => {
             initialize: function(element, options) {
               options || (options = {});
               this.filters = [];
-              this.cacheKey = "texture" + fabric22.Object.__uid++;
+              this.cacheKey = "texture" + fabric23.Object.__uid++;
               this.callSuper("initialize", options);
               this._initElement(element, options);
             },
@@ -14947,7 +14947,7 @@ var bundled = (() => {
              * Delete a single texture if in webgl mode
              */
             removeTexture: function(key) {
-              var backend = fabric22.filterBackend;
+              var backend = fabric23.filterBackend;
               if (backend && backend.evictCachesForKey) {
                 backend.evictCachesForKey(key);
               }
@@ -14960,7 +14960,7 @@ var bundled = (() => {
               this.removeTexture(this.cacheKey + "_filtered");
               this._cacheContext = void 0;
               ["_originalElement", "_element", "_filteredEl", "_cacheCanvas"].forEach((function(element) {
-                fabric22.util.cleanUpJsdomNode(this[element]);
+                fabric23.util.cleanUpJsdomNode(this[element]);
                 this[element] = void 0;
               }).bind(this));
             },
@@ -15064,7 +15064,7 @@ var bundled = (() => {
              * @chainable
              */
             setSrc: function(src, callback, options) {
-              fabric22.util.loadImage(src, function(img, isError) {
+              fabric23.util.loadImage(src, function(img, isError) {
                 this.setElement(img, options);
                 this._setWidthHeight();
                 callback && callback(this, isError);
@@ -15091,16 +15091,16 @@ var bundled = (() => {
                 this._lastScaleY = scaleY;
                 return;
               }
-              if (!fabric22.filterBackend) {
-                fabric22.filterBackend = fabric22.initFilterBackend();
+              if (!fabric23.filterBackend) {
+                fabric23.filterBackend = fabric23.initFilterBackend();
               }
-              var canvasEl = fabric22.util.createCanvasElement(), cacheKey = this._filteredEl ? this.cacheKey + "_filtered" : this.cacheKey, sourceWidth = elementToFilter.width, sourceHeight = elementToFilter.height;
+              var canvasEl = fabric23.util.createCanvasElement(), cacheKey = this._filteredEl ? this.cacheKey + "_filtered" : this.cacheKey, sourceWidth = elementToFilter.width, sourceHeight = elementToFilter.height;
               canvasEl.width = sourceWidth;
               canvasEl.height = sourceHeight;
               this._element = canvasEl;
               this._lastScaleX = filter.scaleX = scaleX;
               this._lastScaleY = filter.scaleY = scaleY;
-              fabric22.filterBackend.applyFilters(
+              fabric23.filterBackend.applyFilters(
                 [filter],
                 elementToFilter,
                 sourceWidth,
@@ -15135,7 +15135,7 @@ var bundled = (() => {
               }
               var imgElement = this._originalElement, sourceWidth = imgElement.naturalWidth || imgElement.width, sourceHeight = imgElement.naturalHeight || imgElement.height;
               if (this._element === this._originalElement) {
-                var canvasEl = fabric22.util.createCanvasElement();
+                var canvasEl = fabric23.util.createCanvasElement();
                 canvasEl.width = sourceWidth;
                 canvasEl.height = sourceHeight;
                 this._element = canvasEl;
@@ -15146,10 +15146,10 @@ var bundled = (() => {
                 this._lastScaleX = 1;
                 this._lastScaleY = 1;
               }
-              if (!fabric22.filterBackend) {
-                fabric22.filterBackend = fabric22.initFilterBackend();
+              if (!fabric23.filterBackend) {
+                fabric23.filterBackend = fabric23.initFilterBackend();
               }
-              fabric22.filterBackend.applyFilters(
+              fabric23.filterBackend.applyFilters(
                 filters2,
                 this._originalElement,
                 sourceWidth,
@@ -15168,7 +15168,7 @@ var bundled = (() => {
              * @param {CanvasRenderingContext2D} ctx Context to render on
              */
             _render: function(ctx) {
-              fabric22.util.setImageSmoothing(ctx, this.imageSmoothing);
+              fabric23.util.setImageSmoothing(ctx, this.imageSmoothing);
               if (this.isMoving !== true && this.resizeFilter && this._needsResize()) {
                 this.applyResizeFilters();
               }
@@ -15181,8 +15181,8 @@ var bundled = (() => {
              * @param {CanvasRenderingContext2D} ctx Context to render on
              */
             drawCacheOnCanvas: function(ctx) {
-              fabric22.util.setImageSmoothing(ctx, this.imageSmoothing);
-              fabric22.Object.prototype.drawCacheOnCanvas.call(this, ctx);
+              fabric23.util.setImageSmoothing(ctx, this.imageSmoothing);
+              fabric23.Object.prototype.drawCacheOnCanvas.call(this, ctx);
             },
             /**
              * Decide if the object should cache or not. Create its own cache level
@@ -15228,8 +15228,8 @@ var bundled = (() => {
              * @param {Object} [options] Options object
              */
             _initElement: function(element, options) {
-              this.setElement(fabric22.util.getById(element), options);
-              fabric22.util.addClass(this.getElement(), fabric22.Image.CSS_CANVAS);
+              this.setElement(fabric23.util.getById(element), options);
+              fabric23.util.addClass(this.getElement(), fabric23.Image.CSS_CANVAS);
             },
             /**
              * @private
@@ -15247,7 +15247,7 @@ var bundled = (() => {
              */
             _initFilters: function(filters2, callback) {
               if (filters2 && filters2.length) {
-                fabric22.util.enlivenObjects(filters2, function(enlivenedObjects) {
+                fabric23.util.enlivenObjects(filters2, function(enlivenedObjects) {
                   callback && callback(enlivenedObjects);
                 }, "fabric.Image.filters");
               } else {
@@ -15273,10 +15273,10 @@ var bundled = (() => {
              * @return {Object}
              */
             parsePreserveAspectRatioAttribute: function() {
-              var pAR = fabric22.util.parsePreserveAspectRatioAttribute(this.preserveAspectRatio || ""), rWidth = this._element.width, rHeight = this._element.height, scaleX = 1, scaleY = 1, offsetLeft = 0, offsetTop = 0, cropX = 0, cropY = 0, offset, pWidth = this.width, pHeight = this.height, parsedAttributes = { width: pWidth, height: pHeight };
+              var pAR = fabric23.util.parsePreserveAspectRatioAttribute(this.preserveAspectRatio || ""), rWidth = this._element.width, rHeight = this._element.height, scaleX = 1, scaleY = 1, offsetLeft = 0, offsetTop = 0, cropX = 0, cropY = 0, offset, pWidth = this.width, pHeight = this.height, parsedAttributes = { width: pWidth, height: pHeight };
               if (pAR && (pAR.alignX !== "none" || pAR.alignY !== "none")) {
                 if (pAR.meetOrSlice === "meet") {
-                  scaleX = scaleY = fabric22.util.findScaleToFit(this._element, parsedAttributes);
+                  scaleX = scaleY = fabric23.util.findScaleToFit(this._element, parsedAttributes);
                   offset = (pWidth - rWidth * scaleX) / 2;
                   if (pAR.alignX === "Min") {
                     offsetLeft = -offset;
@@ -15293,7 +15293,7 @@ var bundled = (() => {
                   }
                 }
                 if (pAR.meetOrSlice === "slice") {
-                  scaleX = scaleY = fabric22.util.findScaleToCover(this._element, parsedAttributes);
+                  scaleX = scaleY = fabric23.util.findScaleToCover(this._element, parsedAttributes);
                   offset = rWidth - pWidth / scaleX;
                   if (pAR.alignX === "Mid") {
                     cropX = offset / 2;
@@ -15328,47 +15328,47 @@ var bundled = (() => {
             }
           }
         );
-        fabric22.Image.CSS_CANVAS = "canvas-img";
-        fabric22.Image.prototype.getSvgSrc = fabric22.Image.prototype.getSrc;
-        fabric22.Image.fromObject = function(_object, callback) {
-          var object = fabric22.util.object.clone(_object);
-          fabric22.util.loadImage(object.src, function(img, isError) {
+        fabric23.Image.CSS_CANVAS = "canvas-img";
+        fabric23.Image.prototype.getSvgSrc = fabric23.Image.prototype.getSrc;
+        fabric23.Image.fromObject = function(_object, callback) {
+          var object = fabric23.util.object.clone(_object);
+          fabric23.util.loadImage(object.src, function(img, isError) {
             if (isError) {
               callback && callback(null, true);
               return;
             }
-            fabric22.Image.prototype._initFilters.call(object, object.filters, function(filters2) {
+            fabric23.Image.prototype._initFilters.call(object, object.filters, function(filters2) {
               object.filters = filters2 || [];
-              fabric22.Image.prototype._initFilters.call(object, [object.resizeFilter], function(resizeFilters) {
+              fabric23.Image.prototype._initFilters.call(object, [object.resizeFilter], function(resizeFilters) {
                 object.resizeFilter = resizeFilters[0];
-                fabric22.util.enlivenObjects([object.clipPath], function(enlivedProps) {
+                fabric23.util.enlivenObjects([object.clipPath], function(enlivedProps) {
                   object.clipPath = enlivedProps[0];
-                  var image = new fabric22.Image(img, object);
+                  var image = new fabric23.Image(img, object);
                   callback(image, false);
                 });
               });
             });
           }, null, object.crossOrigin);
         };
-        fabric22.Image.fromURL = function(url, callback, imgOptions) {
-          fabric22.util.loadImage(url, function(img, isError) {
-            callback && callback(new fabric22.Image(img, imgOptions), isError);
+        fabric23.Image.fromURL = function(url, callback, imgOptions) {
+          fabric23.util.loadImage(url, function(img, isError) {
+            callback && callback(new fabric23.Image(img, imgOptions), isError);
           }, null, imgOptions && imgOptions.crossOrigin);
         };
-        fabric22.Image.ATTRIBUTE_NAMES = fabric22.SHARED_ATTRIBUTES.concat(
+        fabric23.Image.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat(
           "x y width height preserveAspectRatio xlink:href crossOrigin image-rendering".split(" ")
         );
-        fabric22.Image.fromElement = function(element, callback, options) {
-          var parsedAttributes = fabric22.parseAttributes(element, fabric22.Image.ATTRIBUTE_NAMES);
-          fabric22.Image.fromURL(
+        fabric23.Image.fromElement = function(element, callback, options) {
+          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Image.ATTRIBUTE_NAMES);
+          fabric23.Image.fromURL(
             parsedAttributes["xlink:href"],
             callback,
-            extend24(options ? fabric22.util.object.clone(options) : {}, parsedAttributes)
+            extend24(options ? fabric23.util.object.clone(options) : {}, parsedAttributes)
           );
         };
       })(typeof exports !== "undefined" ? exports : exports);
-      fabric22.util.object.extend(
-        fabric22.Object.prototype,
+      fabric23.util.object.extend(
+        fabric23.Object.prototype,
         /** @lends fabric.Object.prototype */
         {
           /**
@@ -15403,7 +15403,7 @@ var bundled = (() => {
             callbacks = callbacks || {};
             var empty = function() {
             }, onComplete = callbacks.onComplete || empty, onChange = callbacks.onChange || empty, _this = this;
-            fabric22.util.animate({
+            fabric23.util.animate({
               startValue: this.get("angle"),
               endValue: this._getAngleValueForStraighten(),
               duration: this.FX_DURATION,
@@ -15420,8 +15420,8 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.util.object.extend(
-        fabric22.StaticCanvas.prototype,
+      fabric23.util.object.extend(
+        fabric23.StaticCanvas.prototype,
         /** @lends fabric.StaticCanvas.prototype */
         {
           /**
@@ -15461,21 +15461,21 @@ var bundled = (() => {
           }
           return true;
         }
-        fabric22.isWebglSupported = function(tileSize) {
-          if (fabric22.isLikelyNode) {
+        fabric23.isWebglSupported = function(tileSize) {
+          if (fabric23.isLikelyNode) {
             return false;
           }
-          tileSize = tileSize || fabric22.WebglFilterBackend.prototype.tileSize;
+          tileSize = tileSize || fabric23.WebglFilterBackend.prototype.tileSize;
           var canvas = document.createElement("canvas");
           var gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
           var isSupported = false;
           if (gl) {
-            fabric22.maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-            isSupported = fabric22.maxTextureSize >= tileSize;
+            fabric23.maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+            isSupported = fabric23.maxTextureSize >= tileSize;
             var precisions = ["highp", "mediump", "lowp"];
             for (var i = 0; i < 3; i++) {
               if (testPrecision(gl, precisions[i])) {
-                fabric22.webGlPrecision = precisions[i];
+                fabric23.webGlPrecision = precisions[i];
                 break;
               }
               ;
@@ -15484,7 +15484,7 @@ var bundled = (() => {
           this.isSupported = isSupported;
           return isSupported;
         };
-        fabric22.WebglFilterBackend = WebglFilterBackend;
+        fabric23.WebglFilterBackend = WebglFilterBackend;
         function WebglFilterBackend(options) {
           if (options && options.tileSize) {
             this.tileSize = options.tileSize;
@@ -15530,9 +15530,9 @@ var bundled = (() => {
             if (!(canMeasurePerf && canUseImageData && canUseArrayBuffer && canUseUint8Clamped)) {
               return;
             }
-            var targetCanvas = fabric22.util.createCanvasElement();
+            var targetCanvas = fabric23.util.createCanvasElement();
             var imageBuffer = new ArrayBuffer(width * height * 4);
-            if (fabric22.forceGLPutImageData) {
+            if (fabric23.forceGLPutImageData) {
               this.imageBuffer = imageBuffer;
               this.copyGLTo2D = copyGLTo2DPutImageData;
               return;
@@ -15564,7 +15564,7 @@ var bundled = (() => {
            * class properties to the GLFilterBackend class.
            */
           createWebGLCanvas: function(width, height) {
-            var canvas = fabric22.util.createCanvasElement();
+            var canvas = fabric23.util.createCanvasElement();
             canvas.width = width;
             canvas.height = height;
             var glOptions = {
@@ -15780,7 +15780,7 @@ var bundled = (() => {
         "use strict";
         var noop = function() {
         };
-        fabric22.Canvas2dFilterBackend = Canvas2dFilterBackend;
+        fabric23.Canvas2dFilterBackend = Canvas2dFilterBackend;
         function Canvas2dFilterBackend() {
         }
         ;
@@ -15834,9 +15834,9 @@ var bundled = (() => {
           }
         };
       })();
-      fabric22.Image = fabric22.Image || {};
-      fabric22.Image.filters = fabric22.Image.filters || {};
-      fabric22.Image.filters.BaseFilter = fabric22.util.createClass(
+      fabric23.Image = fabric23.Image || {};
+      fabric23.Image.filters = fabric23.Image.filters || {};
+      fabric23.Image.filters.BaseFilter = fabric23.util.createClass(
         /** @lends fabric.Image.filters.BaseFilter.prototype */
         {
           /**
@@ -15879,10 +15879,10 @@ var bundled = (() => {
           createProgram: function(gl, fragmentSource, vertexSource) {
             fragmentSource = fragmentSource || this.fragmentSource;
             vertexSource = vertexSource || this.vertexSource;
-            if (fabric22.webGlPrecision !== "highp") {
+            if (fabric23.webGlPrecision !== "highp") {
               fragmentSource = fragmentSource.replace(
                 /precision highp float/g,
-                "precision " + fabric22.webGlPrecision + " float"
+                "precision " + fabric23.webGlPrecision + " float"
               );
             }
             var vertexShader = gl.createShader(gl.VERTEX_SHADER);
@@ -15997,7 +15997,7 @@ var bundled = (() => {
            * @param {Object} options
            **/
           isNeutralState: function() {
-            var main = this.mainParameter, _class = fabric22.Image.filters[this.type].prototype;
+            var main = this.mainParameter, _class = fabric23.Image.filters[this.type].prototype;
             if (main) {
               if (Array.isArray(_class[main])) {
                 for (var i = _class[main].length; i--; ) {
@@ -16133,14 +16133,14 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.Image.filters.BaseFilter.fromObject = function(object, callback) {
-        var filter = new fabric22.Image.filters[object.type](object);
+      fabric23.Image.filters.BaseFilter.fromObject = function(object, callback) {
+        var filter = new fabric23.Image.filters[object.type](object);
         callback && callback(filter);
         return filter;
       };
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.ColorMatrix = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.ColorMatrix.prototype */
@@ -16263,11 +16263,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.ColorMatrix.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.ColorMatrix.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Brightness = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Brightness.prototype */
@@ -16335,11 +16335,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Brightness.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Brightness.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Convolute = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Convolute.prototype */
@@ -16472,11 +16472,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Convolute.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Convolute.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Grayscale = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Grayscale.prototype */
@@ -16565,11 +16565,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Grayscale.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Grayscale.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Invert = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Invert.prototype */
@@ -16633,11 +16633,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Invert.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Invert.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Noise = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Noise.prototype */
@@ -16715,11 +16715,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Noise.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Noise.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Pixelate = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Pixelate.prototype */
@@ -16795,11 +16795,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Pixelate.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Pixelate.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), extend24 = fabric23.util.object.extend, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), extend24 = fabric24.util.object.extend, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.RemoveColor = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.RemoveColor.prototype */
@@ -16842,7 +16842,7 @@ var bundled = (() => {
              * @param {Object} canvasEl Canvas element to apply filter to
              */
             applyTo2d: function(options) {
-              var imageData = options.imageData, data = imageData.data, i, distance = this.distance * 255, r, g, b, source = new fabric23.Color(this.color).getSource(), lowC = [
+              var imageData = options.imageData, data = imageData.data, i, distance = this.distance * 255, r, g, b, source = new fabric24.Color(this.color).getSource(), lowC = [
                 source[0] - distance,
                 source[1] - distance,
                 source[2] - distance
@@ -16879,7 +16879,7 @@ var bundled = (() => {
              * @param {Object} uniformLocations A map of string uniform names to WebGLUniformLocation objects
              */
             sendUniformData: function(gl, uniformLocations) {
-              var source = new fabric23.Color(this.color).getSource(), distance = parseFloat(this.distance), lowC = [
+              var source = new fabric24.Color(this.color).getSource(), distance = parseFloat(this.distance), lowC = [
                 0 + source[0] / 255 - distance,
                 0 + source[1] / 255 - distance,
                 0 + source[2] / 255 - distance,
@@ -16905,11 +16905,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.RemoveColor.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.RemoveColor.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         var matrices = {
           Brownie: [
             0.5997,
@@ -17095,12 +17095,12 @@ var bundled = (() => {
               colorsOnly: true
             }
           );
-          fabric23.Image.filters[key].fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+          fabric24.Image.filters[key].fromObject = fabric24.Image.filters.BaseFilter.fromObject;
         }
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.BlendColor = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Blend.prototype */
@@ -17167,7 +17167,7 @@ var bundled = (() => {
              */
             applyTo2d: function(options) {
               var imageData = options.imageData, data = imageData.data, iLen = data.length, tr, tg, tb, r, g, b, source, alpha1 = 1 - this.alpha;
-              source = new fabric23.Color(this.color).getSource();
+              source = new fabric24.Color(this.color).getSource();
               tr = source[0] * this.alpha;
               tg = source[1] * this.alpha;
               tb = source[2] * this.alpha;
@@ -17247,7 +17247,7 @@ var bundled = (() => {
              * @param {Object} uniformLocations A map of string uniform names to WebGLUniformLocation objects
              */
             sendUniformData: function(gl, uniformLocations) {
-              var source = new fabric23.Color(this.color).getSource();
+              var source = new fabric24.Color(this.color).getSource();
               source[0] = this.alpha * source[0] / 255;
               source[1] = this.alpha * source[1] / 255;
               source[2] = this.alpha * source[2] / 255;
@@ -17268,11 +17268,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.BlendColor.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.BlendColor.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.BlendImage = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.BlendImage.prototype */
@@ -17353,7 +17353,7 @@ var bundled = (() => {
             applyTo2d: function(options) {
               var imageData = options.imageData, resources = options.filterBackend.resources, data = imageData.data, iLen = data.length, width = imageData.width, height = imageData.height, tr, tg, tb, ta, r, g, b, a, canvas1, context, image = this.image, blendData;
               if (!resources.blendImage) {
-                resources.blendImage = fabric23.util.createCanvasElement();
+                resources.blendImage = fabric24.util.createCanvasElement();
               }
               canvas1 = resources.blendImage;
               context = canvas1.getContext("2d");
@@ -17425,17 +17425,17 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.BlendImage.fromObject = function(object, callback) {
-          fabric23.Image.fromObject(object.image, function(image) {
-            var options = fabric23.util.object.clone(object);
+        fabric24.Image.filters.BlendImage.fromObject = function(object, callback) {
+          fabric24.Image.fromObject(object.image, function(image) {
+            var options = fabric24.util.object.clone(object);
             options.image = image;
-            callback(new fabric23.Image.filters.BlendImage(options));
+            callback(new fabric24.Image.filters.BlendImage(options));
           });
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), pow = Math.pow, floor = Math.floor, sqrt = Math.sqrt, abs = Math.abs, round = Math.round, sin = Math.sin, ceil = Math.ceil, filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), pow = Math.pow, floor = Math.floor, sqrt = Math.sqrt, abs = Math.abs, round = Math.round, sin = Math.sin, ceil = Math.ceil, filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Resize = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Resize.prototype */
@@ -17631,7 +17631,7 @@ var bundled = (() => {
              * @returns {ImageData}
              */
             sliceByTwo: function(options, oW, oH, dW, dH) {
-              var imageData = options.imageData, mult = 0.5, doneW = false, doneH = false, stepW = oW * mult, stepH = oH * mult, resources = fabric23.filterBackend.resources, tmpCanvas, ctx, sX = 0, sY = 0, dX = oW, dY = 0;
+              var imageData = options.imageData, mult = 0.5, doneW = false, doneH = false, stepW = oW * mult, stepH = oH * mult, resources = fabric24.filterBackend.resources, tmpCanvas, ctx, sX = 0, sY = 0, dX = oW, dY = 0;
               if (!resources.sliceByTwo) {
                 resources.sliceByTwo = document.createElement("canvas");
               }
@@ -17820,11 +17820,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Resize.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Resize.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Contrast = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Contrast.prototype */
@@ -17888,11 +17888,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Contrast.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Contrast.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Saturation = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Saturation.prototype */
@@ -17960,11 +17960,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Saturation.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Saturation.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Vibrance = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Vibrance.prototype */
@@ -18034,11 +18034,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Vibrance.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Vibrance.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Blur = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Blur.prototype */
@@ -18094,8 +18094,8 @@ var bundled = (() => {
             simpleBlur: function(options) {
               var resources = options.filterBackend.resources, canvas1, canvas2, width = options.imageData.width, height = options.imageData.height;
               if (!resources.blurLayer1) {
-                resources.blurLayer1 = fabric23.util.createCanvasElement();
-                resources.blurLayer2 = fabric23.util.createCanvasElement();
+                resources.blurLayer1 = fabric24.util.createCanvasElement();
+                resources.blurLayer2 = fabric24.util.createCanvasElement();
               }
               canvas1 = resources.blurLayer1;
               canvas2 = resources.blurLayer2;
@@ -18178,11 +18178,11 @@ var bundled = (() => {
             }
           }
         );
-        filters2.Blur.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        filters2.Blur.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Gamma = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Gamma.prototype */
@@ -18260,11 +18260,11 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Gamma.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.Gamma.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.Composed = createClass(
           filters2.BaseFilter,
           /** @lends fabric.Image.filters.Composed.prototype */
@@ -18300,7 +18300,7 @@ var bundled = (() => {
              * @returns {Object} A JSON representation of this filter.
              */
             toObject: function() {
-              return fabric23.util.object.extend(this.callSuper("toObject"), {
+              return fabric24.util.object.extend(this.callSuper("toObject"), {
                 subFilters: this.subFilters.map(function(filter) {
                   return filter.toObject();
                 })
@@ -18313,17 +18313,17 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.Composed.fromObject = function(object, callback) {
+        fabric24.Image.filters.Composed.fromObject = function(object, callback) {
           var filters3 = object.subFilters || [], subFilters = filters3.map(function(filter) {
-            return new fabric23.Image.filters[filter.type](filter);
-          }), instance = new fabric23.Image.filters.Composed({ subFilters });
+            return new fabric24.Image.filters[filter.type](filter);
+          }), instance = new fabric24.Image.filters.Composed({ subFilters });
           callback && callback(instance);
           return instance;
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), filters2 = fabric23.Image.filters, createClass = fabric23.util.createClass;
+        var fabric24 = global.fabric || (global.fabric = {}), filters2 = fabric24.Image.filters, createClass = fabric24.util.createClass;
         filters2.HueRotation = createClass(
           filters2.ColorMatrix,
           /** @lends fabric.Image.filters.HueRotation.prototype */
@@ -18348,7 +18348,7 @@ var bundled = (() => {
              */
             mainParameter: "rotation",
             calculateMatrix: function() {
-              var rad = this.rotation * Math.PI, cos = fabric23.util.cos(rad), sin = fabric23.util.sin(rad), aThird = 1 / 3, aThirdSqtSin = Math.sqrt(aThird) * sin, OneMinusCos = 1 - cos;
+              var rad = this.rotation * Math.PI, cos = fabric24.util.cos(rad), sin = fabric24.util.sin(rad), aThird = 1 / 3, aThirdSqtSin = Math.sqrt(aThird) * sin, OneMinusCos = 1 - cos;
               this.matrix = [
                 1,
                 0,
@@ -18410,18 +18410,18 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Image.filters.HueRotation.fromObject = fabric23.Image.filters.BaseFilter.fromObject;
+        fabric24.Image.filters.HueRotation.fromObject = fabric24.Image.filters.BaseFilter.fromObject;
       })(typeof exports !== "undefined" ? exports : exports);
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {}), clone = fabric23.util.object.clone;
-        if (fabric23.Text) {
-          fabric23.warn("fabric.Text is already defined");
+        var fabric24 = global.fabric || (global.fabric = {}), clone = fabric24.util.object.clone;
+        if (fabric24.Text) {
+          fabric24.warn("fabric.Text is already defined");
           return;
         }
         var additionalProps = "fontFamily fontWeight fontSize text underline overline linethrough textAlign fontStyle lineHeight textBackgroundColor charSpacing styles direction path pathStartOffset pathSide".split(" ");
-        fabric23.Text = fabric23.util.createClass(
-          fabric23.Object,
+        fabric24.Text = fabric24.util.createClass(
+          fabric24.Object,
           /** @lends fabric.Text.prototype */
           {
             /**
@@ -18560,12 +18560,12 @@ var bundled = (() => {
              * as well as for history (undo/redo) purposes
              * @type Array
              */
-            stateProperties: fabric23.Object.prototype.stateProperties.concat(additionalProps),
+            stateProperties: fabric24.Object.prototype.stateProperties.concat(additionalProps),
             /**
              * List of properties to consider when checking if cache needs refresh
              * @type Array
              */
-            cacheProperties: fabric23.Object.prototype.cacheProperties.concat(additionalProps),
+            cacheProperties: fabric24.Object.prototype.cacheProperties.concat(additionalProps),
             /**
              * When defined, an object is rendered via stroke and this property specifies its color.
              * <b>Backwards incompatibility note:</b> This property was named "strokeStyle" until v1.1.6
@@ -18740,7 +18740,7 @@ var bundled = (() => {
             setPathInfo: function() {
               var path = this.path;
               if (path) {
-                path.segmentsInfo = fabric23.util.getPathSegmentsInfo(path.path);
+                path.segmentsInfo = fabric24.util.getPathSegmentsInfo(path.path);
               }
             },
             /**
@@ -18751,10 +18751,10 @@ var bundled = (() => {
              * @return {fabric.Text} thisArg
              */
             getMeasuringContext: function() {
-              if (!fabric23._measuringContext) {
-                fabric23._measuringContext = this.canvas && this.canvas.contextCache || fabric23.util.createCanvasElement().getContext("2d");
+              if (!fabric24._measuringContext) {
+                fabric24._measuringContext = this.canvas && this.canvas.contextCache || fabric24.util.createCanvasElement().getContext("2d");
               }
-              return fabric23._measuringContext;
+              return fabric24._measuringContext;
             },
             /**
              * @private
@@ -19014,10 +19014,10 @@ var bundled = (() => {
              */
             getFontCache: function(decl) {
               var fontFamily = decl.fontFamily.toLowerCase();
-              if (!fabric23.charWidthsCache[fontFamily]) {
-                fabric23.charWidthsCache[fontFamily] = {};
+              if (!fabric24.charWidthsCache[fontFamily]) {
+                fabric24.charWidthsCache[fontFamily] = {};
               }
-              var cache = fabric23.charWidthsCache[fontFamily], cacheProp = decl.fontStyle.toLowerCase() + "_" + (decl.fontWeight + "").toLowerCase();
+              var cache = fabric24.charWidthsCache[fontFamily], cacheProp = decl.fontStyle.toLowerCase() + "_" + (decl.fontWeight + "").toLowerCase();
               if (!cache[cacheProp]) {
                 cache[cacheProp] = {};
               }
@@ -19112,7 +19112,7 @@ var bundled = (() => {
               };
               if (path) {
                 totalPathLength = path.segmentsInfo[path.segmentsInfo.length - 1].length;
-                startingPoint = fabric23.util.getPointOnPath(path.path, 0, path.segmentsInfo);
+                startingPoint = fabric24.util.getPointOnPath(path.path, 0, path.segmentsInfo);
                 startingPoint.x += path.pathOffset.x;
                 startingPoint.y += path.pathOffset.y;
                 switch (this.textAlign) {
@@ -19150,7 +19150,7 @@ var bundled = (() => {
              */
             _setGraphemeOnPath: function(positionInPath, graphemeInfo, startingPoint) {
               var centerPosition = positionInPath + graphemeInfo.kernedWidth / 2, path = this.path;
-              var info = fabric23.util.getPointOnPath(path.path, centerPosition, path.segmentsInfo);
+              var info = fabric24.util.getPointOnPath(path.path, centerPosition, path.segmentsInfo);
               graphemeInfo.renderLeft = info.x - startingPoint.x;
               graphemeInfo.renderTop = info.y - startingPoint.y;
               graphemeInfo.angle = info.angle + (this.pathSide === "right" ? Math.PI : 0);
@@ -19349,7 +19349,7 @@ var bundled = (() => {
              * @return {CanvasPattern} a pattern to use as fill/stroke style
              */
             _applyPatternGradientTransformText: function(filler) {
-              var pCanvas = fabric23.util.createCanvasElement(), pCtx, width = this.width + this.strokeWidth, height = this.height + this.strokeWidth;
+              var pCanvas = fabric24.util.createCanvasElement(), pCtx, width = this.width + this.strokeWidth, height = this.height + this.strokeWidth;
               pCanvas.width = width;
               pCanvas.height = height;
               pCtx = pCanvas.getContext("2d");
@@ -19650,13 +19650,13 @@ var bundled = (() => {
              * @returns {String} font declaration formatted for canvas context.
              */
             _getFontDeclaration: function(styleObject, forMeasuring) {
-              var style = styleObject || this, family = this.fontFamily, fontIsGeneric = fabric23.Text.genericFonts.indexOf(family.toLowerCase()) > -1;
+              var style = styleObject || this, family = this.fontFamily, fontIsGeneric = fabric24.Text.genericFonts.indexOf(family.toLowerCase()) > -1;
               var fontFamily = family === void 0 || family.indexOf("'") > -1 || family.indexOf(",") > -1 || family.indexOf('"') > -1 || fontIsGeneric ? style.fontFamily : '"' + style.fontFamily + '"';
               return [
                 // node-canvas needs "weight style", while browsers need "style weight"
                 // verify if this can be fixed in JSDOM
-                fabric23.isLikelyNode ? style.fontWeight : style.fontStyle,
-                fabric23.isLikelyNode ? style.fontStyle : style.fontWeight,
+                fabric24.isLikelyNode ? style.fontWeight : style.fontStyle,
+                fabric24.isLikelyNode ? style.fontStyle : style.fontWeight,
                 forMeasuring ? this.CACHE_FONT_SIZE + "px" : style.fontSize + "px",
                 fontFamily
               ].join(" ");
@@ -19685,7 +19685,7 @@ var bundled = (() => {
             _splitTextIntoLines: function(text) {
               var lines = text.split(this._reNewline), newLines = new Array(lines.length), newLine = ["\n"], newText = [];
               for (var i = 0; i < lines.length; i++) {
-                newLines[i] = fabric23.util.string.graphemeSplit(lines[i]);
+                newLines[i] = fabric24.util.string.graphemeSplit(lines[i]);
                 newText = newText.concat(newLines[i], newLine);
               }
               newText.pop();
@@ -19746,16 +19746,16 @@ var bundled = (() => {
             }
           }
         );
-        fabric23.Text.ATTRIBUTE_NAMES = fabric23.SHARED_ATTRIBUTES.concat(
+        fabric24.Text.ATTRIBUTE_NAMES = fabric24.SHARED_ATTRIBUTES.concat(
           "x y dx dy font-family font-style font-weight font-size letter-spacing text-decoration text-anchor".split(" ")
         );
-        fabric23.Text.DEFAULT_SVG_FONT_SIZE = 16;
-        fabric23.Text.fromElement = function(element, callback, options) {
+        fabric24.Text.DEFAULT_SVG_FONT_SIZE = 16;
+        fabric24.Text.fromElement = function(element, callback, options) {
           if (!element) {
             return callback(null);
           }
-          var parsedAttributes = fabric23.parseAttributes(element, fabric23.Text.ATTRIBUTE_NAMES), parsedAnchor = parsedAttributes.textAnchor || "left";
-          options = fabric23.util.object.extend(options ? clone(options) : {}, parsedAttributes);
+          var parsedAttributes = fabric24.parseAttributes(element, fabric24.Text.ATTRIBUTE_NAMES), parsedAnchor = parsedAttributes.textAnchor || "left";
+          options = fabric24.util.object.extend(options ? clone(options) : {}, parsedAttributes);
           options.top = options.top || 0;
           options.left = options.left || 0;
           if (parsedAttributes.textDecoration) {
@@ -19778,7 +19778,7 @@ var bundled = (() => {
             options.top += parsedAttributes.dy;
           }
           if (!("fontSize" in options)) {
-            options.fontSize = fabric23.Text.DEFAULT_SVG_FONT_SIZE;
+            options.fontSize = fabric24.Text.DEFAULT_SVG_FONT_SIZE;
           }
           var textContent = "";
           if (!("textContent" in element)) {
@@ -19793,7 +19793,7 @@ var bundled = (() => {
           textContent = textContent.replace(/^\s+|\s+$|\n+/g, "").replace(/\s+/g, " ");
           var originalStrokeWidth = options.strokeWidth;
           options.strokeWidth = 0;
-          var text = new fabric23.Text(textContent, options), textHeightScaleFactor = text.getScaledHeight() / text.height, lineHeightDiff = (text.height + text.strokeWidth) * text.lineHeight - text.height, scaledDiff = lineHeightDiff * textHeightScaleFactor, textHeight = text.getScaledHeight() + scaledDiff, offX = 0;
+          var text = new fabric24.Text(textContent, options), textHeightScaleFactor = text.getScaledHeight() / text.height, lineHeightDiff = (text.height + text.strokeWidth) * text.lineHeight - text.height, scaledDiff = lineHeightDiff * textHeightScaleFactor, textHeight = text.getScaledHeight() + scaledDiff, offX = 0;
           if (parsedAnchor === "center") {
             offX = text.getScaledWidth() / 2;
           }
@@ -19807,12 +19807,12 @@ var bundled = (() => {
           });
           callback(text);
         };
-        fabric23.Text.fromObject = function(object, callback) {
+        fabric24.Text.fromObject = function(object, callback) {
           var objectCopy = clone(object), path = object.path;
           delete objectCopy.path;
-          return fabric23.Object._fromObject("Text", objectCopy, function(textInstance) {
+          return fabric24.Object._fromObject("Text", objectCopy, function(textInstance) {
             if (path) {
-              fabric23.Object._fromObject("Path", path, function(pathInstance) {
+              fabric24.Object._fromObject("Path", path, function(pathInstance) {
                 textInstance.set("path", pathInstance);
                 callback(textInstance);
               }, "path");
@@ -19821,12 +19821,12 @@ var bundled = (() => {
             }
           }, "text");
         };
-        fabric23.Text.genericFonts = ["sans-serif", "serif", "cursive", "fantasy", "monospace"];
-        fabric23.util.createAccessors && fabric23.util.createAccessors(fabric23.Text);
+        fabric24.Text.genericFonts = ["sans-serif", "serif", "cursive", "fantasy", "monospace"];
+        fabric24.util.createAccessors && fabric24.util.createAccessors(fabric24.Text);
       })(typeof exports !== "undefined" ? exports : exports);
       (function() {
-        fabric22.util.object.extend(
-          fabric22.Text.prototype,
+        fabric23.util.object.extend(
+          fabric23.Text.prototype,
           /** @lends fabric.Text.prototype */
           {
             /**
@@ -19961,7 +19961,7 @@ var bundled = (() => {
               if (!this._getStyleDeclaration(loc.lineIndex, loc.charIndex)) {
                 this._setStyleDeclaration(loc.lineIndex, loc.charIndex, {});
               }
-              fabric22.util.object.extend(this._getStyleDeclaration(loc.lineIndex, loc.charIndex), styles);
+              fabric23.util.object.extend(this._getStyleDeclaration(loc.lineIndex, loc.charIndex), styles);
             },
             /**
              * Returns 2d representation (lineIndex and charIndex) of cursor (or selection start)
@@ -20121,9 +20121,9 @@ var bundled = (() => {
             delete object.textDecoration;
           }
         }
-        fabric22.IText = fabric22.util.createClass(
-          fabric22.Text,
-          fabric22.Observable,
+        fabric23.IText = fabric23.util.createClass(
+          fabric23.Text,
+          fabric23.Observable,
           /** @lends fabric.IText.prototype */
           {
             /**
@@ -20491,7 +20491,7 @@ var bundled = (() => {
             }
           }
         );
-        fabric22.IText.fromObject = function(object, callback) {
+        fabric23.IText.fromObject = function(object, callback) {
           parseDecoration(object);
           if (object.styles) {
             for (var i in object.styles) {
@@ -20500,13 +20500,13 @@ var bundled = (() => {
               }
             }
           }
-          fabric22.Object._fromObject("IText", object, callback, "text");
+          fabric23.Object._fromObject("IText", object, callback, "text");
         };
       })();
       (function() {
-        var clone = fabric22.util.object.clone;
-        fabric22.util.object.extend(
-          fabric22.IText.prototype,
+        var clone = fabric23.util.object.clone;
+        fabric23.util.object.extend(
+          fabric23.IText.prototype,
           /** @lends fabric.IText.prototype */
           {
             /**
@@ -20546,7 +20546,7 @@ var bundled = (() => {
                 var canvas = _this.canvas;
                 if (canvas) {
                   canvas._iTextInstances = canvas._iTextInstances || [];
-                  fabric22.util.removeFromArray(canvas._iTextInstances, _this);
+                  fabric23.util.removeFromArray(canvas._iTextInstances, _this);
                   if (canvas._iTextInstances.length === 0) {
                     canvas._hasITextHandlers = false;
                     _this._removeCanvasHandlers(canvas);
@@ -20737,7 +20737,7 @@ var bundled = (() => {
              * @return {Number} Index of the beginning or end of a word
              */
             searchWordBoundary: function(selectionStart, direction) {
-              var text = this._text, index = this._reSpace.test(text[selectionStart]) ? selectionStart - 1 : selectionStart, _char = text[index], reNonWord = fabric22.reNonWord;
+              var text = this._text, index = this._reSpace.test(text[selectionStart]) ? selectionStart - 1 : selectionStart, _char = text[index], reNonWord = fabric23.reNonWord;
               while (!reNonWord.test(_char) && index > 0 && index < text.length) {
                 index += direction;
                 _char = text[index];
@@ -20864,11 +20864,11 @@ var bundled = (() => {
              * convert from textarea to grapheme indexes
              */
             fromStringToGraphemeSelection: function(start, end, text) {
-              var smallerTextStart = text.slice(0, start), graphemeStart = fabric22.util.string.graphemeSplit(smallerTextStart).length;
+              var smallerTextStart = text.slice(0, start), graphemeStart = fabric23.util.string.graphemeSplit(smallerTextStart).length;
               if (start === end) {
                 return { selectionStart: graphemeStart, selectionEnd: graphemeStart };
               }
-              var smallerTextEnd = text.slice(start, end), graphemeEnd = fabric22.util.string.graphemeSplit(smallerTextEnd).length;
+              var smallerTextEnd = text.slice(start, end), graphemeEnd = fabric23.util.string.graphemeSplit(smallerTextEnd).length;
               return { selectionStart: graphemeStart, selectionEnd: graphemeStart + graphemeEnd };
             },
             /**
@@ -20943,8 +20943,8 @@ var bundled = (() => {
                 x: boundaries.left + leftOffset,
                 y: boundaries.top + boundaries.topOffset + charHeight
               }, retinaScaling = this.canvas.getRetinaScaling(), upperCanvas = this.canvas.upperCanvasEl, upperCanvasWidth = upperCanvas.width / retinaScaling, upperCanvasHeight = upperCanvas.height / retinaScaling, maxWidth = upperCanvasWidth - charHeight, maxHeight = upperCanvasHeight - charHeight, scaleX = upperCanvas.clientWidth / upperCanvasWidth, scaleY = upperCanvas.clientHeight / upperCanvasHeight;
-              p = fabric22.util.transformPoint(p, m);
-              p = fabric22.util.transformPoint(p, this.canvas.viewportTransform);
+              p = fabric23.util.transformPoint(p, m);
+              p = fabric23.util.transformPoint(p, this.canvas.viewportTransform);
               p.x *= scaleX;
               p.y *= scaleY;
               if (p.x < 0) {
@@ -21275,8 +21275,8 @@ var bundled = (() => {
           }
         );
       })();
-      fabric22.util.object.extend(
-        fabric22.IText.prototype,
+      fabric23.util.object.extend(
+        fabric23.IText.prototype,
         /** @lends fabric.IText.prototype */
         {
           /**
@@ -21495,15 +21495,15 @@ var bundled = (() => {
           }
         }
       );
-      fabric22.util.object.extend(
-        fabric22.IText.prototype,
+      fabric23.util.object.extend(
+        fabric23.IText.prototype,
         /** @lends fabric.IText.prototype */
         {
           /**
            * Initializes hidden textarea (needed to bring up keyboard in iOS)
            */
           initHiddenTextarea: function() {
-            this.hiddenTextarea = fabric22.document.createElement("textarea");
+            this.hiddenTextarea = fabric23.document.createElement("textarea");
             this.hiddenTextarea.setAttribute("autocapitalize", "off");
             this.hiddenTextarea.setAttribute("autocorrect", "off");
             this.hiddenTextarea.setAttribute("autocomplete", "off");
@@ -21515,19 +21515,19 @@ var bundled = (() => {
             if (this.hiddenTextareaContainer) {
               this.hiddenTextareaContainer.appendChild(this.hiddenTextarea);
             } else {
-              fabric22.document.body.appendChild(this.hiddenTextarea);
+              fabric23.document.body.appendChild(this.hiddenTextarea);
             }
-            fabric22.util.addListener(this.hiddenTextarea, "keydown", this.onKeyDown.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "keyup", this.onKeyUp.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "input", this.onInput.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "copy", this.copy.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "cut", this.copy.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "paste", this.paste.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "compositionstart", this.onCompositionStart.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "compositionupdate", this.onCompositionUpdate.bind(this));
-            fabric22.util.addListener(this.hiddenTextarea, "compositionend", this.onCompositionEnd.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "keydown", this.onKeyDown.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "keyup", this.onKeyUp.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "input", this.onInput.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "copy", this.copy.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "cut", this.copy.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "paste", this.paste.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "compositionstart", this.onCompositionStart.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "compositionupdate", this.onCompositionUpdate.bind(this));
+            fabric23.util.addListener(this.hiddenTextarea, "compositionend", this.onCompositionEnd.bind(this));
             if (!this._clickHandlerInitialized && this.canvas) {
-              fabric22.util.addListener(this.canvas.upperCanvasEl, "click", this.onClick.bind(this));
+              fabric23.util.addListener(this.canvas.upperCanvasEl, "click", this.onClick.bind(this));
               this._clickHandlerInitialized = true;
             }
           },
@@ -21688,8 +21688,8 @@ var bundled = (() => {
               this.removeStyleFromTo(removeFrom, removeTo);
             }
             if (insertedText.length) {
-              if (fromPaste && insertedText.join("") === fabric22.copiedText && !fabric22.disableStyleCopyPaste) {
-                copiedStyle = fabric22.copiedTextStyle;
+              if (fromPaste && insertedText.join("") === fabric23.copiedText && !fabric23.disableStyleCopyPaste) {
+                copiedStyle = fabric23.copiedTextStyle;
               }
               this.insertNewStyleBlock(insertedText, selectionStart, copiedStyle);
             }
@@ -21728,11 +21728,11 @@ var bundled = (() => {
             if (this.selectionStart === this.selectionEnd) {
               return;
             }
-            fabric22.copiedText = this.getSelectedText();
-            if (!fabric22.disableStyleCopyPaste) {
-              fabric22.copiedTextStyle = this.getSelectionStyles(this.selectionStart, this.selectionEnd, true);
+            fabric23.copiedText = this.getSelectedText();
+            if (!fabric23.disableStyleCopyPaste) {
+              fabric23.copiedTextStyle = this.getSelectionStyles(this.selectionStart, this.selectionEnd, true);
             } else {
-              fabric22.copiedTextStyle = null;
+              fabric23.copiedTextStyle = null;
             }
             this._copyDone = true;
           },
@@ -21749,7 +21749,7 @@ var bundled = (() => {
            * @return {Object} Clipboard data object
            */
           _getClipboardData: function(e) {
-            return e && e.clipboardData || fabric22.window.clipboardData;
+            return e && e.clipboardData || fabric23.window.clipboardData;
           },
           /**
            * Finds the width in pixels before the cursor on the same line
@@ -22055,7 +22055,7 @@ var bundled = (() => {
             if (end > start) {
               this.removeStyleFromTo(start, end);
             }
-            var graphemes = fabric22.util.string.graphemeSplit(text);
+            var graphemes = fabric23.util.string.graphemeSplit(text);
             this.insertNewStyleBlock(graphemes, start, style);
             this._text = [].concat(this._text.slice(0, start), graphemes, this._text.slice(end));
             this.text = this._text.join("");
@@ -22070,8 +22070,8 @@ var bundled = (() => {
       );
       (function(global) {
         "use strict";
-        var fabric23 = global.fabric || (global.fabric = {});
-        fabric23.Textbox = fabric23.util.createClass(fabric23.IText, fabric23.Observable, {
+        var fabric24 = global.fabric || (global.fabric = {});
+        fabric24.Textbox = fabric24.util.createClass(fabric24.IText, fabric24.Observable, {
           /**
            * Type of an object
            * @type String
@@ -22111,7 +22111,7 @@ var bundled = (() => {
            * @type Object
            * @private
            */
-          _dimensionAffectingProps: fabric23.Text.prototype._dimensionAffectingProps.concat("width"),
+          _dimensionAffectingProps: fabric24.Text.prototype._dimensionAffectingProps.concat("width"),
           /**
            * Use this regular expression to split strings in breakable lines
            * @private
@@ -22184,7 +22184,7 @@ var bundled = (() => {
                 lineIndex = map2.line;
               }
             }
-            return fabric23.Text.prototype.styleHas.call(this, property, lineIndex);
+            return fabric24.Text.prototype.styleHas.call(this, property, lineIndex);
           },
           /**
            * Returns true if object has no styling or no styling in a line
@@ -22326,13 +22326,13 @@ var bundled = (() => {
            * to.
            */
           _wrapLine: function(_line, lineIndex, desiredWidth, reservedSpace) {
-            var lineWidth = 0, splitByGrapheme = this.splitByGrapheme, graphemeLines = [], line = [], words = splitByGrapheme ? fabric23.util.string.graphemeSplit(_line) : _line.split(this._wordJoiners), word = "", offset = 0, infix = splitByGrapheme ? "" : " ", wordWidth = 0, infixWidth = 0, largestWordWidth = 0, lineJustStarted = true, additionalSpace = this._getWidthOfCharSpacing(), reservedSpace = reservedSpace || 0;
+            var lineWidth = 0, splitByGrapheme = this.splitByGrapheme, graphemeLines = [], line = [], words = splitByGrapheme ? fabric24.util.string.graphemeSplit(_line) : _line.split(this._wordJoiners), word = "", offset = 0, infix = splitByGrapheme ? "" : " ", wordWidth = 0, infixWidth = 0, largestWordWidth = 0, lineJustStarted = true, additionalSpace = this._getWidthOfCharSpacing(), reservedSpace = reservedSpace || 0;
             if (words.length === 0) {
               words.push([]);
             }
             desiredWidth -= reservedSpace;
             for (var i = 0; i < words.length; i++) {
-              word = splitByGrapheme ? words[i] : fabric23.util.string.graphemeSplit(words[i]);
+              word = splitByGrapheme ? words[i] : fabric24.util.string.graphemeSplit(words[i]);
               wordWidth = this._measureWord(word, lineIndex, offset);
               offset += word.length;
               lineWidth += infixWidth + wordWidth - additionalSpace;
@@ -22395,7 +22395,7 @@ var bundled = (() => {
           * @override
           */
           _splitTextIntoLines: function(text) {
-            var newText = fabric23.Text.prototype._splitTextIntoLines.call(this, text), graphemeLines = this._wrapText(newText.lines, this.width), lines = new Array(graphemeLines.length);
+            var newText = fabric24.Text.prototype._splitTextIntoLines.call(this, text), graphemeLines = this._wrapText(newText.lines, this.width), lines = new Array(graphemeLines.length);
             for (var i = 0; i < graphemeLines.length; i++) {
               lines[i] = graphemeLines[i].join("");
             }
@@ -22429,65 +22429,65 @@ var bundled = (() => {
             return this.callSuper("toObject", ["minWidth", "splitByGrapheme"].concat(propertiesToInclude));
           }
         });
-        fabric23.Textbox.fromObject = function(object, callback) {
-          return fabric23.Object._fromObject("Textbox", object, callback, "text");
+        fabric24.Textbox.fromObject = function(object, callback) {
+          return fabric24.Object._fromObject("Textbox", object, callback, "text");
         };
       })(typeof exports !== "undefined" ? exports : exports);
       (function() {
-        var controlsUtils = fabric22.controlsUtils, scaleSkewStyleHandler = controlsUtils.scaleSkewCursorStyleHandler, scaleStyleHandler = controlsUtils.scaleCursorStyleHandler, scalingEqually = controlsUtils.scalingEqually, scalingYOrSkewingX = controlsUtils.scalingYOrSkewingX, scalingXOrSkewingY = controlsUtils.scalingXOrSkewingY, scaleOrSkewActionName = controlsUtils.scaleOrSkewActionName, objectControls = fabric22.Object.prototype.controls;
-        objectControls.ml = new fabric22.Control({
+        var controlsUtils = fabric23.controlsUtils, scaleSkewStyleHandler = controlsUtils.scaleSkewCursorStyleHandler, scaleStyleHandler = controlsUtils.scaleCursorStyleHandler, scalingEqually = controlsUtils.scalingEqually, scalingYOrSkewingX = controlsUtils.scalingYOrSkewingX, scalingXOrSkewingY = controlsUtils.scalingXOrSkewingY, scaleOrSkewActionName = controlsUtils.scaleOrSkewActionName, objectControls = fabric23.Object.prototype.controls;
+        objectControls.ml = new fabric23.Control({
           x: -0.5,
           y: 0,
           cursorStyleHandler: scaleSkewStyleHandler,
           actionHandler: scalingXOrSkewingY,
           getActionName: scaleOrSkewActionName
         });
-        objectControls.mr = new fabric22.Control({
+        objectControls.mr = new fabric23.Control({
           x: 0.5,
           y: 0,
           cursorStyleHandler: scaleSkewStyleHandler,
           actionHandler: scalingXOrSkewingY,
           getActionName: scaleOrSkewActionName
         });
-        objectControls.mb = new fabric22.Control({
+        objectControls.mb = new fabric23.Control({
           x: 0,
           y: 0.5,
           cursorStyleHandler: scaleSkewStyleHandler,
           actionHandler: scalingYOrSkewingX,
           getActionName: scaleOrSkewActionName
         });
-        objectControls.mt = new fabric22.Control({
+        objectControls.mt = new fabric23.Control({
           x: 0,
           y: -0.5,
           cursorStyleHandler: scaleSkewStyleHandler,
           actionHandler: scalingYOrSkewingX,
           getActionName: scaleOrSkewActionName
         });
-        objectControls.tl = new fabric22.Control({
+        objectControls.tl = new fabric23.Control({
           x: -0.5,
           y: -0.5,
           cursorStyleHandler: scaleStyleHandler,
           actionHandler: scalingEqually
         });
-        objectControls.tr = new fabric22.Control({
+        objectControls.tr = new fabric23.Control({
           x: 0.5,
           y: -0.5,
           cursorStyleHandler: scaleStyleHandler,
           actionHandler: scalingEqually
         });
-        objectControls.bl = new fabric22.Control({
+        objectControls.bl = new fabric23.Control({
           x: -0.5,
           y: 0.5,
           cursorStyleHandler: scaleStyleHandler,
           actionHandler: scalingEqually
         });
-        objectControls.br = new fabric22.Control({
+        objectControls.br = new fabric23.Control({
           x: 0.5,
           y: 0.5,
           cursorStyleHandler: scaleStyleHandler,
           actionHandler: scalingEqually
         });
-        objectControls.mtr = new fabric22.Control({
+        objectControls.mtr = new fabric23.Control({
           x: 0,
           y: -0.5,
           actionHandler: controlsUtils.rotationWithSnapping,
@@ -22496,8 +22496,8 @@ var bundled = (() => {
           withConnection: true,
           actionName: "rotate"
         });
-        if (fabric22.Textbox) {
-          var textBoxControls = fabric22.Textbox.prototype.controls = {};
+        if (fabric23.Textbox) {
+          var textBoxControls = fabric23.Textbox.prototype.controls = {};
           textBoxControls.mtr = objectControls.mtr;
           textBoxControls.tr = objectControls.tr;
           textBoxControls.br = objectControls.br;
@@ -22505,14 +22505,14 @@ var bundled = (() => {
           textBoxControls.bl = objectControls.bl;
           textBoxControls.mt = objectControls.mt;
           textBoxControls.mb = objectControls.mb;
-          textBoxControls.mr = new fabric22.Control({
+          textBoxControls.mr = new fabric23.Control({
             x: 0.5,
             y: 0,
             actionHandler: controlsUtils.changeWidth,
             cursorStyleHandler: scaleSkewStyleHandler,
             actionName: "resizing"
           });
-          textBoxControls.ml = new fabric22.Control({
+          textBoxControls.ml = new fabric23.Control({
             x: -0.5,
             y: 0,
             actionHandler: controlsUtils.changeWidth,
@@ -22524,9 +22524,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/object/extend.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/object/extend.js
   var require_extend = __commonJS({
-    "node_modules/tui-code-snippet/object/extend.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/object/extend.js"(exports, module) {
       "use strict";
       function extend24(target, objects) {
         var hasOwnProp = Object.prototype.hasOwnProperty;
@@ -22545,9 +22545,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isUndefined.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isUndefined.js
   var require_isUndefined = __commonJS({
-    "node_modules/tui-code-snippet/type/isUndefined.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isUndefined.js"(exports, module) {
       "use strict";
       function isUndefined4(obj) {
         return obj === void 0;
@@ -22556,9 +22556,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isArray.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isArray.js
   var require_isArray = __commonJS({
-    "node_modules/tui-code-snippet/type/isArray.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isArray.js"(exports, module) {
       "use strict";
       function isArray2(obj) {
         return obj instanceof Array;
@@ -22567,9 +22567,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/collection/forEachArray.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/collection/forEachArray.js
   var require_forEachArray = __commonJS({
-    "node_modules/tui-code-snippet/collection/forEachArray.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/collection/forEachArray.js"(exports, module) {
       "use strict";
       function forEachArray4(arr, iteratee, context) {
         var index = 0;
@@ -22585,9 +22585,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/collection/forEachOwnProperties.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/collection/forEachOwnProperties.js
   var require_forEachOwnProperties = __commonJS({
-    "node_modules/tui-code-snippet/collection/forEachOwnProperties.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/collection/forEachOwnProperties.js"(exports, module) {
       "use strict";
       function forEachOwnProperties5(obj, iteratee, context) {
         var key;
@@ -22604,9 +22604,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/collection/forEach.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/collection/forEach.js
   var require_forEach = __commonJS({
-    "node_modules/tui-code-snippet/collection/forEach.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/collection/forEach.js"(exports, module) {
       "use strict";
       var isArray2 = require_isArray();
       var forEachArray4 = require_forEachArray();
@@ -22622,9 +22622,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isNull.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isNull.js
   var require_isNull = __commonJS({
-    "node_modules/tui-code-snippet/type/isNull.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isNull.js"(exports, module) {
       "use strict";
       function isNull(obj) {
         return obj === null;
@@ -22633,9 +22633,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isExisty.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isExisty.js
   var require_isExisty = __commonJS({
-    "node_modules/tui-code-snippet/type/isExisty.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isExisty.js"(exports, module) {
       "use strict";
       var isUndefined4 = require_isUndefined();
       var isNull = require_isNull();
@@ -22646,9 +22646,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isString.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isString.js
   var require_isString = __commonJS({
-    "node_modules/tui-code-snippet/type/isString.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isString.js"(exports, module) {
       "use strict";
       function isString4(obj) {
         return typeof obj === "string" || obj instanceof String;
@@ -22657,9 +22657,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isObject.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isObject.js
   var require_isObject = __commonJS({
-    "node_modules/tui-code-snippet/type/isObject.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isObject.js"(exports, module) {
       "use strict";
       function isObject(obj) {
         return obj === Object(obj);
@@ -22668,9 +22668,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/type/isFunction.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/type/isFunction.js
   var require_isFunction = __commonJS({
-    "node_modules/tui-code-snippet/type/isFunction.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/type/isFunction.js"(exports, module) {
       "use strict";
       function isFunction2(obj) {
         return obj instanceof Function;
@@ -22679,9 +22679,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/customEvents/customEvents.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/customEvents/customEvents.js
   var require_customEvents = __commonJS({
-    "node_modules/tui-code-snippet/customEvents/customEvents.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/customEvents/customEvents.js"(exports, module) {
       "use strict";
       var extend24 = require_extend();
       var isExisty3 = require_isExisty();
@@ -22935,9 +22935,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/object/pick.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/object/pick.js
   var require_pick = __commonJS({
-    "node_modules/tui-code-snippet/object/pick.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/object/pick.js"(exports, module) {
       "use strict";
       var isUndefined4 = require_isUndefined();
       var isNull = require_isNull();
@@ -22958,9 +22958,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-code-snippet/array/inArray.js
+  // ../../../tuibuild/node_modules/tui-code-snippet/array/inArray.js
   var require_inArray = __commonJS({
-    "node_modules/tui-code-snippet/array/inArray.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-code-snippet/array/inArray.js"(exports, module) {
       "use strict";
       var isArray2 = require_isArray();
       function inArray2(searchElement, array, startIndex) {
@@ -22985,9 +22985,9 @@ var bundled = (() => {
     }
   });
 
-  // node_modules/tui-color-picker/dist/tui-color-picker.js
+  // ../../../tuibuild/node_modules/tui-color-picker/dist/tui-color-picker.js
   var require_tui_color_picker = __commonJS({
-    "node_modules/tui-color-picker/dist/tui-color-picker.js"(exports, module) {
+    "../../../tuibuild/node_modules/tui-color-picker/dist/tui-color-picker.js"(exports, module) {
       (function webpackUniversalModuleDefinition(root, factory) {
         if (typeof exports === "object" && typeof module === "object")
           module.exports = factory();
@@ -23930,9 +23930,9 @@ var bundled = (() => {
               "use strict";
               var createObject = __webpack_require__(50);
               function inherit(subType, superType) {
-                var prototype = createObject(superType.prototype);
-                prototype.constructor = subType;
-                subType.prototype = prototype;
+                var prototype2 = createObject(superType.prototype);
+                prototype2.constructor = subType;
+                subType.prototype = prototype2;
               }
               module2.exports = inherit;
             }),
@@ -26074,7 +26074,7 @@ var bundled = (() => {
   })();
 
   // src/index.js
-  var import_fabric21 = __toESM(require_fabric());
+  var import_fabric22 = __toESM(require_fabric());
 
   // src/js/imageEditor.js
   var import_fabric20 = __toESM(require_fabric());
@@ -26674,6 +26674,44 @@ var bundled = (() => {
     const { left, top, width, height } = cropRect;
     const { LEFT, TOP, WIDTH, HEIGHT } = emptyCropRectValues;
     return left === LEFT && top === TOP && width === WIDTH && height === HEIGHT;
+  }
+  function atFullSize(canvas, work) {
+    const view = canvas.viewportTransform;
+    const parts = canvas.getObjects().filter((part) => part.excludeFromExport && part.visible);
+    parts.forEach((part) => part.set({ visible: false }));
+    canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
+    try {
+      return work();
+    } finally {
+      parts.forEach((part) => part.set({ visible: true }));
+      canvas.viewportTransform = view;
+      canvas.calcViewportBoundaries();
+    }
+  }
+  function screenScale(canvas) {
+    const shown = canvas && canvas.upperCanvasEl ? canvas.upperCanvasEl.clientWidth : 0;
+    return shown ? Math.max(1, canvas.width / shown) : 1;
+  }
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+  }
+  function readSize(value) {
+    const own = value && typeof value === "object" ? value : {};
+    const given = own.ratio || own.size || (own.width || own.height ? own : value);
+    let width = null;
+    let height = null;
+    if (typeof given === "number") {
+      [width, height] = [given, 1];
+    } else if (typeof given === "string") {
+      const [, first, second] = given.match(/^\s*([\d.]*)\s*[:x×/]\s*([\d.]*)\s*$/i) || [];
+      [width, height] = [Number(first) || null, Number(second) || null];
+    } else if (given) {
+      [width, height] = [Number(given.width) || null, Number(given.height) || null];
+    }
+    if (!(width > 0 || height > 0)) {
+      return null;
+    }
+    return { label: String(own.label || (typeof given === "object" ? `${width || ""}x${height || ""}` : given)), width, height };
   }
 
   // src/js/factory/errorMessage.js
@@ -28069,7 +28107,7 @@ var bundled = (() => {
      * @param {*} templateHtml - template for SubMenuElement
      * @param {boolean} [usageStatistics=false] - template for SubMenuElement
      */
-    constructor(subMenuElement, { locale, name, makeSvgIcon, menuBarPosition, templateHtml, usageStatistics }) {
+    constructor(subMenuElement, { locale, name, makeSvgIcon, menuBarPosition, templateHtml, usageStatistics, ...forTemplate }) {
       this.subMenuElement = subMenuElement;
       this.menuBarPosition = menuBarPosition;
       this.toggleDirection = menuBarPosition === "top" ? "down" : "up";
@@ -28080,7 +28118,8 @@ var bundled = (() => {
         locale,
         name,
         makeSvgIcon,
-        templateHtml
+        templateHtml,
+        ...forTemplate
       });
     }
     /**
@@ -28139,15 +28178,17 @@ var bundled = (() => {
      * @param {string} name - submenu name
      * @param {Object} iconStyle -  icon style
      * @param {*} templateHtml - template for SubMenuElement
+     * @param {Object} forTemplate - what only this menu's template asks for
      * @private
      */
-    _makeSubMenuElement({ locale, name, iconStyle, makeSvgIcon, templateHtml }) {
+    _makeSubMenuElement({ locale, name, iconStyle, makeSvgIcon, templateHtml, ...forTemplate }) {
       const iconSubMenu = document.createElement("div");
       iconSubMenu.className = `tui-image-editor-menu-${name}`;
       iconSubMenu.innerHTML = templateHtml({
         locale,
         iconStyle,
-        makeSvgIcon
+        makeSvgIcon,
+        ...forTemplate
       });
       this.subMenuElement.appendChild(iconSubMenu);
     }
@@ -28435,51 +28476,17 @@ var bundled = (() => {
   var import_forEach5 = __toESM(require_forEach());
 
   // src/js/ui/template/submenu/crop.js
-  var crop_default = ({ locale, makeSvgIcon }) => `
+  var crop_default = ({ locale, makeSvgIcon, ratios }) => `
     <ul class="tui-image-editor-submenu-item">
-        <li class="tie-crop-preset-button">
-            <div class="tui-image-editor-button preset preset-none active">
+        <li class="tie-crop-preset-button">${ratios.map(
+    ({ name, label, ratio }, index) => `
+            <div class="tui-image-editor-button preset preset-${name}${index ? "" : " active"}" data-index="${index}">
                 <div>
-                    ${makeSvgIcon(["normal", "active"], "shape-rectangle", true)}
+                    ${makeSvgIcon(["normal", "active"], ratio ? "crop" : "shape-rectangle", true)}
                 </div>
-                <label> ${locale.localize("Custom")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-square">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("Square")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-3-2">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("3:2")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-4-3">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("4:3")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-5-4">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("5:4")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-7-5">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("7:5")} </label>
-            </div>
-            <div class="tui-image-editor-button preset preset-16-9">
-                <div>
-                    ${makeSvgIcon(["normal", "active"], "crop", true)}
-                </div>
-                <label> ${locale.localize("16:9")} </label>
-            </div>
+                <label> ${escapeHtml(locale.localize(label))} </label>
+            </div>`
+  ).join("")}
         </li>
         <li class="tui-image-editor-partition tui-image-editor-newline">
         </li>
@@ -28504,23 +28511,42 @@ var bundled = (() => {
 `;
 
   // src/js/ui/crop.js
+  var SHAPES = ["free", "1:1", "3:2", "4:3", "5:4", "7:5", "16:9"];
+  var KNOWN = {
+    free: { name: "none", label: "Custom", ratio: null },
+    "1:1": { name: "square", label: "Square", ratio: 1 }
+  };
+  var readShapes = (given) => {
+    const shapes = (given || SHAPES).map((value) => {
+      const size = readSize(value);
+      return KNOWN[value] || size && size.width && size.height && {
+        name: size.label.replace(/[^\w-]+/g, "-"),
+        label: size.label,
+        ratio: size.width / size.height
+      };
+    }).filter(Boolean);
+    return shapes.length ? shapes : readShapes();
+  };
   var Crop = class extends submenuBase_default {
-    constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics }) {
+    constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics, ratios }) {
+      const shapes = readShapes(ratios);
       super(subMenuElement, {
         locale,
         name: "crop",
         makeSvgIcon,
         menuBarPosition,
         templateHtml: crop_default,
-        usageStatistics
+        usageStatistics,
+        ratios: shapes
       });
       this.status = "active";
+      this._shapes = shapes;
       this._els = {
         apply: this.selector(".tie-crop-button .apply"),
         cancel: this.selector(".tie-crop-button .cancel"),
         preset: this.selector(".tie-crop-preset-button")
       };
-      this.defaultPresetButton = this._els.preset.querySelector(".preset-none");
+      this.defaultPresetButton = this._els.preset.querySelector(".preset");
     }
     /**
      * Destroys the instance.
@@ -28570,9 +28596,8 @@ var bundled = (() => {
     _cropzonePresetEventHandler(event) {
       const button = event.target.closest(".tui-image-editor-button.preset");
       if (button) {
-        const [presetType] = button.className.match(/preset-[^\s]+/);
         this._setPresetButtonActive(button);
-        this.actions.preset(presetType);
+        this.actions.preset(this._shapes[button.dataset.index].ratio);
       }
     }
     /**
@@ -28580,6 +28605,9 @@ var bundled = (() => {
      */
     changeStartMode() {
       this.actions.modeChange("crop");
+      if (this._shapes[0].ratio) {
+        this.actions.preset(this._shapes[0].ratio);
+      }
     }
     /**
      * Returns the menu to its default state.
@@ -28616,8 +28644,19 @@ var bundled = (() => {
   var crop_default2 = Crop;
 
   // src/js/ui/template/submenu/resize.js
-  var resize_default = ({ locale, makeSvgIcon }) => `
-    <ul class="tui-image-editor-submenu-item">
+  var resize_default = ({ locale, makeSvgIcon, sizes }) => `
+    <ul class="tui-image-editor-submenu-item">${sizes.length ? `
+        <li class="tie-resize-preset-button">${sizes.map(
+    ({ label }, index) => `
+            <div class="tui-image-editor-button preset" data-index="${index}">
+                <label> ${escapeHtml(locale.localize(label))} </label>
+            </div>`
+  ).join("")}
+        </li>
+        <li class="tui-image-editor-partition tui-image-editor-newline"></li>
+        <li class="tui-image-editor-partition only-left-right">
+            <div></div>
+        </li>` : ""}
         <li class="tui-image-editor-submenu-align">
             <div class="tui-image-editor-range-wrap tui-image-editor-newline">
                 <label class="range">${locale.localize("Width")}&nbsp;</label>
@@ -28667,17 +28706,20 @@ var bundled = (() => {
 
   // src/js/ui/resize.js
   var Resize = class extends submenuBase_default {
-    constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics }) {
+    constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics, sizes }) {
+      const choices = (sizes || []).map(readSize).filter(Boolean);
       super(subMenuElement, {
         locale,
         name: "resize",
         makeSvgIcon,
         menuBarPosition,
         templateHtml: resize_default,
-        usageStatistics
+        usageStatistics,
+        sizes: choices
       });
       this.status = "active";
       this._lockState = false;
+      this._sizes = choices;
       this._originalDimensions = null;
       this._els = {
         widthRange: new range_default(
@@ -28696,7 +28738,8 @@ var bundled = (() => {
         ),
         lockAspectRatio: this.selector(".tie-lock-aspect-ratio"),
         apply: this.selector(".tie-resize-button .apply"),
-        cancel: this.selector(".tie-resize-button .cancel")
+        cancel: this.selector(".tie-resize-button .cancel"),
+        sizes: this.selector(".tie-resize-preset-button")
       };
     }
     /**
@@ -28713,6 +28756,7 @@ var bundled = (() => {
      * Returns the menu to its default state.
      */
     changeStandbyMode() {
+      this._markSize();
       this.actions.stopDrawingMode();
       this.actions.reset(true);
     }
@@ -28794,13 +28838,35 @@ var bundled = (() => {
       this._els.lockAspectRatio.addEventListener("change", this._changeLockAspectRatio.bind(this));
       const apply = this._applyEventHandler.bind(this);
       const cancel = this._cancelEventHandler.bind(this);
+      const size = this._sizeEventHandler.bind(this);
       this.eventHandler = {
         apply,
-        cancel
+        cancel,
+        size
       };
       this.actions = actions;
       this._els.apply.addEventListener("click", apply);
       this._els.cancel.addEventListener("click", cancel);
+      if (this._els.sizes) {
+        this._els.sizes.addEventListener("click", size);
+      }
+    }
+    _sizeEventHandler(event) {
+      const button = event.target.closest(".preset");
+      if (button) {
+        this._markSize(button);
+        this.actions.size(this._sizes[button.dataset.index]);
+      }
+    }
+    /**
+     * Show which size is chosen; none without a button
+     * @param {HTMLElement} [chosen] - the button
+     * @private
+     */
+    _markSize(chosen) {
+      if (this._els.sizes) {
+        this._els.sizes.querySelectorAll(".preset").forEach((button) => button.classList.toggle("active", button === chosen));
+      }
     }
     /**
      * Change width
@@ -28808,6 +28874,7 @@ var bundled = (() => {
      * @private
      */
     _changeWidthRangeHandler(value) {
+      this._markSize();
       this.actions.preview("width", toInteger(value), this._lockState);
     }
     /**
@@ -28816,6 +28883,7 @@ var bundled = (() => {
      * @private
      */
     _changeHeightRangeHandler(value) {
+      this._markSize();
       this.actions.preview("height", toInteger(value), this._lockState);
     }
     /**
@@ -28838,6 +28906,9 @@ var bundled = (() => {
     _removeEvent() {
       this._els.apply.removeEventListener("click", this.eventHandler.apply);
       this._els.cancel.removeEventListener("click", this.eventHandler.cancel);
+      if (this._els.sizes) {
+        this._els.sizes.removeEventListener("click", this.eventHandler.size);
+      }
     }
     _applyEventHandler() {
       this.actions.resize();
@@ -30827,14 +30898,14 @@ var bundled = (() => {
      * Select previous history of current selected history
      */
     prev() {
-      this._historyIndex -= 1;
+      this._historyIndex = Math.max(0, this._historyIndex - 1);
       this._selectItem(this._historyIndex);
     }
     /**
      * Select next history of current selected history
      */
     next() {
-      this._historyIndex += 1;
+      this._historyIndex = Math.min(this.getListLength() - 1, this._historyIndex + 1);
       this._selectItem(this._historyIndex);
     }
     /**
@@ -30921,7 +30992,7 @@ var bundled = (() => {
   };
   var history_default2 = History;
 
-  // src/js/shared/language.ts
+  // ../src/language.ts
   function pickLanguage(wanted, speaks) {
     const tag = (wanted || "").replace("_", "-").toLowerCase();
     if (/^zh/.test(tag)) return /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
@@ -31361,7 +31432,9 @@ var bundled = (() => {
           makeSvgIcon: this.theme.makeMenSvgIconSet.bind(this.theme),
           menuBarPosition: this.options.menuBarPosition,
           usageStatistics: this.options.usageStatistics,
-          defaults: this.options.defaults[menuName]
+          defaults: this.options.defaults[menuName],
+          ratios: this.options.cropRatios,
+          sizes: this.options.resizeSizes
         });
       });
     }
@@ -31856,20 +31929,21 @@ var bundled = (() => {
     _setEditorPosition(menuBarPosition) {
       const { width, height } = this._getCanvasMaxDimension();
       const editorElementStyle = this._editorElement.style;
+      const tall = Math.max(150, this._subMenuElement.offsetHeight);
       let top = 0;
       let left = 0;
       if (this.submenu) {
         if (menuBarPosition === "bottom") {
-          if (height > this._editorElementWrap.scrollHeight - 150) {
+          if (height > this._editorElementWrap.scrollHeight - tall) {
             top = (height - this._editorElementWrap.scrollHeight) / 2;
           } else {
-            top = 150 / 2 * -1;
+            top = tall / 2 * -1;
           }
         } else if (menuBarPosition === "top") {
-          if (height > this._editorElementWrap.offsetHeight - 150) {
-            top = 150 / 2 - (height - (this._editorElementWrap.offsetHeight - 150)) / 2;
+          if (height > this._editorElementWrap.offsetHeight - tall) {
+            top = tall / 2 - (height - (this._editorElementWrap.offsetHeight - tall)) / 2;
           } else {
-            top = 150 / 2;
+            top = tall / 2;
           }
         } else if (menuBarPosition === "left") {
           if (width > this._editorElementWrap.offsetWidth - 248) {
@@ -33178,6 +33252,7 @@ var bundled = (() => {
             }
             this.ui.initializeImgUrl = URL.createObjectURL(file);
             this.loadImageFromFile(file).then((sizeValue) => {
+              this.resetZoom();
               exitCropOnAction();
               initFilterState();
               this.clearUndoStack();
@@ -33414,7 +33489,6 @@ var bundled = (() => {
                 this.stopDrawingMode();
                 this.ui.resizeEditor();
                 this.ui.changeMenu("crop");
-                this._invoker.fire(eventNames.EXECUTE_COMMAND, historyNames.CROP);
               })["catch"]((message) => Promise.reject(message));
             }
           },
@@ -33422,31 +33496,14 @@ var bundled = (() => {
             this.stopDrawingMode();
             this.ui.changeMenu("crop");
           },
-          /* eslint-disable */
-          preset: (presetType) => {
-            switch (presetType) {
-              case "preset-square":
-                this.setCropzoneRect(1 / 1);
-                break;
-              case "preset-3-2":
-                this.setCropzoneRect(3 / 2);
-                break;
-              case "preset-4-3":
-                this.setCropzoneRect(4 / 3);
-                break;
-              case "preset-5-4":
-                this.setCropzoneRect(5 / 4);
-                break;
-              case "preset-7-5":
-                this.setCropzoneRect(7 / 5);
-                break;
-              case "preset-16-9":
-                this.setCropzoneRect(16 / 9);
-                break;
-              default:
-                this.setCropzoneRect();
-                this.ui.crop.changeApplyButtonStatus(false);
-                break;
+          preset: (ratio) => {
+            if (this.getDrawingMode() !== drawingModes.CROPPER) {
+              this.stopDrawingMode();
+              this.startDrawingMode(drawingModes.CROPPER);
+            }
+            this.setCropzoneRect(ratio || void 0);
+            if (!ratio) {
+              this.ui.crop.changeApplyButtonStatus(false);
             }
           }
         },
@@ -33525,6 +33582,18 @@ var bundled = (() => {
                 maxHeight: max2
               });
             }
+          },
+          size: ({ width, height }) => {
+            const now = this._graphics.getCurrentDimensions();
+            const dimensions = {
+              width: Math.round(width || height * now.width / now.height),
+              height: Math.round(height || width * now.height / now.width)
+            };
+            this.ui.resize.setWidthValue(dimensions.width);
+            this.ui.resize.setHeightValue(dimensions.height);
+            this._graphics.resize(dimensions).then(() => {
+              this.ui.resizeEditor();
+            });
           },
           resize: (dimensions = null) => {
             if (!dimensions) {
@@ -33998,12 +34067,18 @@ var bundled = (() => {
           moving: this._onMoving.bind(this),
           scaling: this._onScaling.bind(this)
         });
-        import_fabric.fabric.util.addListener(document, "keydown", this._onKeyDown.bind(this));
-        import_fabric.fabric.util.addListener(document, "keyup", this._onKeyUp.bind(this));
+        this._keys = { keydown: this._onKeyDown.bind(this), keyup: this._onKeyUp.bind(this) };
+        import_fabric.fabric.util.addListener(document, "keydown", this._keys.keydown);
+        import_fabric.fabric.util.addListener(document, "keyup", this._keys.keyup);
+      },
+      dispose() {
+        import_fabric.fabric.util.removeListener(document, "keydown", this._keys.keydown);
+        import_fabric.fabric.util.removeListener(document, "keyup", this._keys.keyup);
       },
       _renderCropzone(ctx) {
-        const cropzoneDashLineWidth = 7;
-        const cropzoneDashLineOffset = 7;
+        const scale = screenScale(this.canvas);
+        const cropzoneDashLineWidth = 7 * scale;
+        const cropzoneDashLineOffset = 7 * scale;
         const originalFlipX = this.flipX ? -1 : 1;
         const originalFlipY = this.flipY ? -1 : 1;
         const originalScaleX = originalFlipX / this.scaleX;
@@ -34013,15 +34088,17 @@ var bundled = (() => {
         if (this.options.lineWidth) {
           this._fillInnerRect(ctx);
           this._strokeBorder(ctx, "rgb(255, 255, 255)", {
-            lineWidth: this.options.lineWidth
+            lineWidth: this.options.lineWidth * scale
           });
         } else {
           this._strokeBorder(ctx, "rgb(0, 0, 0)", {
-            lineDashWidth: cropzoneDashLineWidth
+            lineDashWidth: cropzoneDashLineWidth,
+            lineWidth: scale
           });
           this._strokeBorder(ctx, "rgb(255, 255, 255)", {
             lineDashWidth: cropzoneDashLineWidth,
-            lineDashOffset: cropzoneDashLineOffset
+            lineDashOffset: cropzoneDashLineOffset,
+            lineWidth: scale
           });
         }
         ctx.scale(1 / originalScaleX, 1 / originalScaleY);
@@ -34090,7 +34167,7 @@ var bundled = (() => {
         const y = this._caculateInnerPosition(outerY, (outerY[2] - outerY[1]) / 3);
         ctx.save();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
-        ctx.lineWidth = this.options.lineWidth;
+        ctx.lineWidth = this.options.lineWidth * screenScale(this.canvas);
         ctx.beginPath();
         ctx.moveTo(x[0], y[1]);
         ctx.lineTo(x[3], y[1]);
@@ -34276,7 +34353,7 @@ var bundled = (() => {
           left: rectLeft,
           width: rectWidth,
           height: rectHeight
-        } = this.getBoundingRect(false, true);
+        } = this.getBoundingRect(true, true);
         return {
           rectTop,
           rectLeft,
@@ -34460,7 +34537,8 @@ var bundled = (() => {
             // {@link https://github.com/kangax/fabric.js/issues/2860}
             cornerSize: 10,
             cornerColor: "black",
-            fill: "transparent"
+            fill: "transparent",
+            excludeFromExport: true
           },
           CROPZONE_DEFAULT_OPTIONS,
           this.graphics.cropSelectionStyle
@@ -34484,6 +34562,7 @@ var bundled = (() => {
         return;
       }
       canvas.remove(cropzone);
+      cropzone.dispose();
       canvas.selection = true;
       canvas.defaultCursor = "default";
       canvas.off("mouse:down", this._listeners.mousedown);
@@ -34493,15 +34572,6 @@ var bundled = (() => {
       this._cropzone = null;
       import_fabric2.fabric.util.removeListener(document, "keydown", this._listeners.keydown);
       import_fabric2.fabric.util.removeListener(document, "keyup", this._listeners.keyup);
-    }
-    /**
-     * Change cropzone visible
-     * @param {boolean} visible - cropzone visible state
-     */
-    changeVisibility(visible) {
-      if (this._cropzone) {
-        this._cropzone.set({ visible });
-      }
     }
     /**
      * onMousedown handler in fabric canvas
@@ -34629,7 +34699,7 @@ var bundled = (() => {
       }
       const imageData = {
         imageName: this.getImageName(),
-        url: canvas.toDataURL(cropRect)
+        url: atFullSize(canvas, () => canvas.toDataURL(cropRect))
       };
       if (containsCropzone && this._cropzone) {
         canvas.add(this._cropzone);
@@ -37056,7 +37126,8 @@ var bundled = (() => {
     opacity: 0.4,
     evented: false,
     selectable: false,
-    hoverCursor: "auto"
+    hoverCursor: "auto",
+    excludeFromExport: true
   };
   var DEFAULT_VERTICAL_SCROLL_RATIO = {
     SIZE: 45e-4,
@@ -37179,7 +37250,8 @@ var bundled = (() => {
         stroke: "black",
         strokeWidth: 1,
         fill: "transparent",
-        hoverCursor: "zoom-in"
+        hoverCursor: "zoom-in",
+        excludeFromExport: true
       });
       canvas.discardActiveObject();
       canvas.add(this.zoomArea);
@@ -37919,7 +37991,7 @@ var bundled = (() => {
   var import_fabric18 = __toESM(require_fabric());
   var import_extend20 = __toESM(require_extend());
 
-  // src/js/shared/redact.ts
+  // ../src/redact.ts
   var mixes = /* @__PURE__ */ new Map();
   function mixesOf(id, count) {
     let kept = mixes.get(id);
@@ -38052,10 +38124,7 @@ var bundled = (() => {
         return solid;
       }
       const canvas = this.getCanvas();
-      const viewport = canvas.viewportTransform;
-      canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
-      const image = canvas.toCanvasElement(1, area);
-      canvas.viewportTransform = viewport;
+      const image = atFullSize(canvas, () => canvas.toCanvasElement(1, area));
       const unit = Math.max(1, Math.max(canvas.width, canvas.height) / 1200);
       const cell = Math.max(6 * unit, Math.min(26 * unit, Math.min(area.width, area.height) / 3));
       drawn += 1;
@@ -38538,11 +38607,7 @@ var bundled = (() => {
      * @returns {string} A DOMString containing the requested data URI.
      */
     toDataURL(options) {
-      const cropper = this.getComponent(componentNames.CROPPER);
-      cropper.changeVisibility(false);
-      const dataUrl = this._canvas && this._canvas.toDataURL(options);
-      cropper.changeVisibility(true);
-      return dataUrl;
+      return this._canvas && atFullSize(this._canvas, () => this._canvas.toDataURL(options));
     }
     /**
      * Save image(background) of canvas
@@ -38574,7 +38639,7 @@ var bundled = (() => {
       if (!canvasImage) {
         canvasImage = this.canvasImage;
       }
-      const { width, height } = canvasImage.getBoundingRect();
+      const { width, height } = canvasImage.getBoundingRect(true, true);
       const maxDimension = this._calcMaxDimension(width, height);
       this.setCanvasCssDimension({
         width: "100%",
@@ -39056,7 +39121,7 @@ var bundled = (() => {
      */
     _onObjectAdded(fEvent) {
       const obj = fEvent.target;
-      if (obj.isType("cropzone")) {
+      if (obj.excludeFromExport) {
         return;
       }
       this._addFabricObject(obj);
@@ -39068,7 +39133,7 @@ var bundled = (() => {
      */
     _onObjectRemoved(fEvent) {
       const obj = fEvent.target;
-      if (this._objects[stamp(obj)] && obj.type !== "cropzone") {
+      if (this._objects[stamp(obj)] && !obj.excludeFromExport) {
         this.fire(eventNames.OBJECT_REMOVED, this.createObjectProperties(obj));
       }
       this._removeFabricObject(stamp(obj));
@@ -39411,7 +39476,7 @@ var bundled = (() => {
   import_customEvents6.default.mixin(Graphics);
   var graphics_default = Graphics;
 
-  // src/js/shared/license.ts
+  // ../src/license.ts
   var PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEpZW5l-yq6JExZmf-BgooBdJbXNAjQkCsgTjbNC4VTZOTi1dWhvu9iOd50dtyGa9xHgZhrQ_EuoxJjx5yfBz_YQ";
   var bytes = (text) => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
   function readLicense(key) {
@@ -39962,7 +40027,11 @@ var bundled = (() => {
       if (!data) {
         return Promise.reject(rejectMessages.invalidParameters);
       }
-      return this.loadImageFromURL(data.url, data.imageName);
+      return this.loadImageFromURL(data.url, data.imageName).then((sizes) => {
+        this._graphics.resetZoom();
+        this._invoker.fire(eventNames.EXECUTE_COMMAND, historyNames.CROP);
+        return sizes;
+      });
     }
     /**
      * Get the cropping rect
@@ -40282,7 +40351,7 @@ var bundled = (() => {
      * @returns {Array.<ObjectProps>}
      */
     getObjects() {
-      return this._graphics.getObjects().filter(({ type }) => type !== OBJ_TYPE.CROPZONE).map((object) => this._graphics.createObjectProperties(object));
+      return this._graphics.getObjects().filter(({ excludeFromExport }) => !excludeFromExport).map((object) => this._graphics.createObjectProperties(object));
     }
     /**
      * Add text on image
@@ -40827,6 +40896,45 @@ var bundled = (() => {
   import_customEvents7.default.mixin(ImageEditor);
   var imageEditor_default = ImageEditor;
 
+  // src/js/extension/handles.js
+  var import_fabric21 = __toESM(require_fabric());
+  var LARGEST_RAISED = 16;
+  var TURN_HANDLE = -40;
+  var { prototype } = import_fabric21.fabric.Object;
+  var raised = (size, scale) => Math.max(size, Math.min(size, LARGEST_RAISED) * scale);
+  var onScreen = (work) => function(...args) {
+    const { cornerSize, touchCornerSize, borderScaleFactor } = this;
+    const scale = screenScale(this.canvas);
+    this.cornerSize = raised(cornerSize, scale);
+    this.touchCornerSize = touchCornerSize * scale;
+    this.borderScaleFactor = Math.max(borderScaleFactor, scale);
+    try {
+      return work.apply(this, args);
+    } finally {
+      this.cornerSize = cornerSize;
+      this.touchCornerSize = touchCornerSize;
+      this.borderScaleFactor = borderScaleFactor;
+    }
+  };
+  var { _renderControls, _setCornerCoords, _findTargetCorner } = prototype;
+  prototype._renderControls = onScreen(_renderControls);
+  prototype._setCornerCoords = onScreen(function() {
+    this._handleScale = screenScale(this.canvas);
+    _setCornerCoords.call(this);
+  });
+  prototype._findTargetCorner = function(...args) {
+    if (this.oCoords && this._handleScale !== screenScale(this.canvas)) {
+      this.setCoords();
+    }
+    return _findTargetCorner.apply(this, args);
+  };
+  var { mtr } = prototype.controls;
+  var { positionHandler } = mtr;
+  mtr.positionHandler = function(dim, finalMatrix, object, control) {
+    this.offsetY = TURN_HANDLE * screenScale(object.canvas);
+    return positionHandler.call(this, dim, finalMatrix, object, control);
+  };
+
   // src/js/command/addIcon.js
   var { ICON } = componentNames;
   var command = {
@@ -41329,7 +41437,7 @@ var bundled = (() => {
       const prevImage = loader.getCanvasImage();
       const prevImageWidth = prevImage ? prevImage.width : 0;
       const prevImageHeight = prevImage ? prevImage.height : 0;
-      const objects = graphics.removeAll(true).filter((objectItem) => objectItem.type !== "cropzone");
+      const objects = graphics.removeAll(true).filter((objectItem) => !objectItem.excludeFromExport);
       objects.forEach((objectItem) => {
         objectItem.evented = true;
       });
@@ -41624,7 +41732,7 @@ var bundled = (() => {
   command_default2.register(command21);
 
   // src/index.js
-  imageEditor_default.fabric = import_fabric21.fabric;
+  imageEditor_default.fabric = import_fabric22.fabric;
   var index_default = imageEditor_default;
   return __toCommonJS(index_exports);
 })();

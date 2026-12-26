@@ -112,6 +112,21 @@ await editor.crop(editor.getCropzoneRect());
 editor.stopDrawingMode();
 ```
 
+## Offer your own crop shapes and sizes
+
+The crop menu shows the shapes you name, in your order. `"1200x630"` keeps the shape of that size. Leave `"free"` out and people can only crop to a shape you gave: the first one stands ready as soon as the menu opens.
+
+The resize menu gets a button for each size. With both numbers the picture is stretched to them, so crop to the same shape first. With one number the other follows.
+
+```js options
+includeUI: {
+  loadImage: { path: "/photo.jpg", name: "photo" },
+  initMenu: "crop",
+  cropRatios: ["1200x630", "1:1", { label: "Banner", ratio: "4:1" }],
+  resizeSizes: ["1200x630", { label: "Newsletter", width: 800 }],
+}
+```
+
 ## Crop, turn and flip from code
 
 The numbers are pixels of the picture, counted from its top left corner.

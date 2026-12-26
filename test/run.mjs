@@ -179,6 +179,70 @@ await Promise.all(names.map(async (name) => {
     is("cropped", await page.evaluate(async () => { const i = new Image(); i.src = window.editor.toDataURL(); await i.decode(); return [i.width, i.height]; }), [800, 450]);
   });
 
+  await test("zoomed in, the whole picture is saved, cropped, turned and covered", "/", async (page) => {
+    await start(page);
+    is("result", await page.evaluate(async () => {
+      const e = window.editor, out = [], whole = e.toDataURL(), size = async () => { const i = new Image(); i.src = e.toDataURL(); await i.decode(); return `${i.width}x${i.height}`; };
+      const zoom = () => e.zoom({ x: 500, y: 300, zoomLevel: 3 });
+      const pixels = async () => { const i = new Image(); i.src = e.toDataURL(); await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height).data.join(); };
+      const gone = []; e.on("objectRemoved", (o) => gone.push(o.type)); zoom(); out.push(e.toDataURL() === whole, e.getObjects().length); e.resetZoom(); out.push(gone.length);
+      await e.crop({ left: 100, top: 100, width: 300, height: 200 }); const plain = await pixels(); await e.undo();
+      zoom(); await e.crop({ left: 100, top: 100, width: 300, height: 200 }); out.push(await size(), (await pixels()) === plain, e._graphics.getCanvas().getZoom()); await e.undo(); out.push(e._graphics.getCanvas().getObjects().length);
+      zoom(); await e.rotate(90); out.push(await size()); await e.rotate(-90);
+      e.redact({ left: 200, top: 100, width: 200, height: 60 }, "solid"); e.resetZoom();
+      const { left, top, width, height, scaleX, scaleY } = e._graphics.getCanvas().getObjects()[0]; out.push([left, top, width * scaleX, height * scaleY].map(Math.round).join());
+      return out;
+    }), [true, 0, 0, "300x200", true, 1, 0, "500x800", "300,130,200,60"]);
+    is("history", await page.evaluate(() => [...document.querySelectorAll(".history-item:not(.disabled-item)")].map((i) => i.textContent.replace(/\s+/g, " ").trim()).join()), "Load,rotate (90),rotate (-90),Redaction");
+  });
+
+  const drag = async (page, from, to) => { await page.mouse.move(...from); await page.mouse.down(); await page.mouse.move(...to, { steps: 6 }); await page.mouse.up(); };
+  const frame = (page) => page.evaluate(() => { const r = window.editor.getCropzoneRect(); return r && [r.left, r.top, r.width, r.height].map(Math.round); });
+
+  await test("a crop frame is pulled by its corner while zoomed, and chosen again after zooming", "/", async (page) => {
+    await start(page, { initMenu: "crop" });
+    const box = await place(page), at = (x, y) => [box.x + x * box.width / 800, box.y + y * box.height / 500];
+    // Zooming with its button ends the cropping while the menu stays open: a shape chosen there works again.
+    await page.click(".tie-btn-zoomIn"); await page.mouse.click(...at(400, 250)); await page.waitForTimeout(100);
+    await page.click(".preset-square"); is("square", await frame(page), [150, 0, 500, 500]);
+    await page.evaluate(() => { window.editor.resetZoom(); window.editor.zoom({ x: 0, y: 0, zoomLevel: 1.5 }); });
+    // Its lower right corner, 650 and 500 in the picture, stands outside this view; the upper left one is pulled instead.
+    await drag(page, at(225, 1), at(300, 76));
+    const [left, top, width, height] = await frame(page);
+    if (Math.abs(left - 200) > 4 || Math.abs(top - 50) > 4 || width !== height || Math.abs(left + width - 650) > 2) throw new Error(`the frame went to ${[left, top, width, height]}`);
+  });
+
+  await test("handles can be caught on a photo of 12 megapixels", "/", async (page) => {
+    await page.evaluate(async () => {
+      const c = document.createElement("canvas"); c.width = 4000; c.height = 3000; c.getContext("2d").fillRect(0, 0, 4000, 3000);
+      window.editor = new window.tui.ImageEditor("#e", { includeUI: { loadImage: { path: c.toDataURL("image/jpeg"), name: "photo" }, initMenu: "crop" }, cssMaxWidth: 700, cssMaxHeight: 450 });
+      await new Promise((ok) => { const wait = () => (window.editor.ui._initMenuEvent ? ok() : setTimeout(wait, 20)); wait(); });
+    });
+    const box = await place(page), at = (x, y) => [box.x + x * box.width / 4000, box.y + y * box.height / 3000];
+    await page.click(".preset-square"); is("square", await frame(page), [500, 0, 3000, 3000]);
+    const [x, y] = at(500, 0);
+    await drag(page, [x + 5, y + 5], [x + 65, y + 65]); // 5 pixels beside the corner, as a hand does.
+    const [left, , width] = await frame(page);
+    if (left < 700 || width > 2800) throw new Error(`the corner was not caught: ${left}, ${width}`);
+  });
+
+  await test("shapes and sizes of the page's own", "/", async (page) => {
+    await start(page, { initMenu: "crop", cropRatios: ["1200x630", "1:1", { label: "Banner <b>", ratio: "4:1" }, 1.6, "free", "nonsense"], resizeSizes: ["400x250", "200x", { label: "Tall", height: 1000 }] });
+    await place(page);
+    is("buttons", await page.evaluate(() => [...document.querySelectorAll(".tie-crop-preset-button label")].map((l) => l.textContent.trim())), ["1200x630", "Square", "Banner <b>", "1.6", "Custom"]);
+    is("the first one stands ready", (await frame(page)).slice(2), [800, 420]);
+    await page.click(".tie-crop-preset-button .preset:nth-child(3)"); is("banner", (await frame(page)).slice(2), [800, 200]);
+    await page.click(".tie-crop-button .apply"); await page.waitForTimeout(300);
+    const size = () => page.evaluate(async () => { const i = new Image(); i.src = window.editor.toDataURL(); await i.decode(); return [i.width, i.height]; });
+    is("cropped", await size(), [800, 200]);
+    await page.click(".tie-btn-resize");
+    await page.click(".tie-resize-preset-button .preset:nth-child(2)"); await page.waitForTimeout(100);
+    is("the height follows", await page.evaluate(() => [".tie-width-range-value", ".tie-height-range-value"].map((s) => document.querySelector(s).value)), ["200", "50"]);
+    await page.click(".tie-resize-preset-button .preset:nth-child(1)"); await page.click(".tie-resize-button .apply"); await page.waitForTimeout(300);
+    is("resized", await size(), [400, 250]);
+    await page.click(".tie-btn-undo"); await page.waitForTimeout(200); is("undone", await size(), [800, 200]);
+  });
+
   await test("sliders, defaults, hidden buttons and downloads", "/", async (page) => {
     await start(page, { menu: ["draw", "text", "redact"], initMenu: "draw", defaults: { draw: { color: "#e11d48", width: 20 }, text: { fontFamily: "Arial", color: "#00ff00" } }, hide: ["load", "zoomIn", "zoomOut", "hand"], locale: { "Double Click": "Dubbelklik" } });
     is("defaults", await page.evaluate(() => [window.editor.ui.draw.color, window.editor.ui.draw.width]), ["#e11d48", 20]);
@@ -228,9 +292,9 @@ await Promise.all(names.map(async (name) => {
     await start(page, { initMenu: "redact" });
   });
 
-  for (const [width, menu] of [[330, "crop"], [330, "shape"], [600, "text"], [900, "redact"], [1200, "filter"]]) await test(`everything can be reached at ${width} pixels, ${menu}`, "/", async (page) => {
+  for (const [width, menu] of [[330, "crop"], [330, "resize"], [330, "shape"], [600, "text"], [900, "redact"], [1200, "filter"], [1200, "resize"]]) await test(`everything can be reached at ${width} pixels, ${menu}`, "/", async (page) => {
     await page.evaluate((w) => { document.getElementById("place").style.width = `${w}px`; }, width);
-    await start(page, { initMenu: menu });
+    await start(page, { initMenu: menu, ...(menu === "resize" && { resizeSizes: ["1200x630", "1080x1080", "1920x1080", "800x"] }) });
     await place(page);
     is("covered or outside", await page.evaluate(() => {
       const all = [...document.querySelectorAll(".tui-image-editor-help-menu > .tui-image-editor-item, .tui-image-editor-menu > .tui-image-editor-item, .tui-image-editor-header-buttons > div, .tui-image-editor-header-buttons > button, .tui-image-editor-submenu .tui-image-editor-button")];

@@ -1,5 +1,21 @@
 # Changes
 
+## 4.2.0 (26 December 2026)
+
+**Repaired, and wrong in version 3 as well**
+
+- Saving while zoomed in saves the whole picture. It saved only the part in view, with the scroll bars printed on it.
+- Cropping, turning, redacting and opening another picture while zoomed in give the right size and place. Pulling the crop frame by a corner works while zoomed too (#619, #718, #724, #895).
+- Choosing a crop shape works again after zooming with the crop menu open.
+- Handles and frames keep their size on the screen on large pictures. On a photo of 6000 pixels they were dots of two pixels (#878).
+- Cropping from code stands in the history. Undoing it and doing something else ended in an error.
+- `getObjects()` and `objectRemoved` leave the zoom's scroll bars out.
+
+**New**
+
+- `includeUI.cropRatios`: your own crop shapes, in your order (#125, #567, #761, #923). Leave `"free"` out and people can only crop to a shape you gave (#248).
+- `includeUI.resizeSizes`: sizes to choose from in the resize menu (#690).
+
 ## 4.1.1 (26 December 2026)
 
 - `includeUI.defaults.shape` works: the color, the fill and the width you give are what the shape tool starts with. In 4.0.0 and 4.1.0 they were ignored.

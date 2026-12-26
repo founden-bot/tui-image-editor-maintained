@@ -217,6 +217,10 @@ declare namespace tuiImageEditor {
     locale?: { [words: string]: string };
     /** What a tool starts with. */
     defaults?: IToolDefaults;
+    /** The crop shapes to offer: 'free', '16:9', '1200x630', width divided by height, or one with a label. Without 'free' no other shape is possible. */
+    cropRatios?: ('free' | (string & {}) | number | { label: string; ratio: string | number })[];
+    /** Sizes to choose from in the resize menu: '1200x630', '800x' (the height follows), or one with a label. */
+    resizeSizes?: (string | { label?: string; width?: number; height?: number })[];
     /** Buttons to leave out. */
     hide?: HideableButton[];
     /** Takes the picture when Download is pressed, in place of saving a file. */

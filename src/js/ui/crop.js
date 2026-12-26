@@ -1,7 +1,39 @@
 import forEach from 'tui-code-snippet/collection/forEach';
 import Submenu from '@/ui/submenuBase';
 import templateHtml from '@/ui/template/submenu/crop';
-import { assignmentForDestroy } from '@/util';
+import { assignmentForDestroy, readSize } from '@/util';
+
+const SHAPES = ['free', '1:1', '3:2', '4:3', '5:4', '7:5', '16:9'];
+const KNOWN = {
+  free: { name: 'none', label: 'Custom', ratio: null },
+  '1:1': { name: 'square', label: 'Square', ratio: 1 },
+};
+
+/**
+ * The shapes the page asks for, in its order; the usual ones when it asks for none
+ * @param {Array} [given] - "free", "16:9", "1200x630", a number or an object with a label
+ * @returns {Array.<{name: string, label: string, ratio: ?number}>}
+ */
+const readShapes = (given) => {
+  const shapes = (given || SHAPES)
+    .map((value) => {
+      const size = readSize(value);
+
+      return (
+        KNOWN[value] ||
+        (size &&
+          size.width &&
+          size.height && {
+            name: size.label.replace(/[^\w-]+/g, '-'),
+            label: size.label,
+            ratio: size.width / size.height,
+          })
+      );
+    })
+    .filter(Boolean);
+
+  return shapes.length ? shapes : readShapes();
+};
 
 /**
  * Crop ui class
@@ -9,7 +41,9 @@ import { assignmentForDestroy } from '@/util';
  * @ignore
  */
 class Crop extends Submenu {
-  constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics }) {
+  constructor(subMenuElement, { locale, makeSvgIcon, menuBarPosition, usageStatistics, ratios }) {
+    const shapes = readShapes(ratios);
+
     super(subMenuElement, {
       locale,
       name: 'crop',
@@ -17,9 +51,11 @@ class Crop extends Submenu {
       menuBarPosition,
       templateHtml,
       usageStatistics,
+      ratios: shapes,
     });
 
     this.status = 'active';
+    this._shapes = shapes;
 
     this._els = {
       apply: this.selector('.tie-crop-button .apply'),
@@ -27,7 +63,7 @@ class Crop extends Submenu {
       preset: this.selector('.tie-crop-preset-button'),
     };
 
-    this.defaultPresetButton = this._els.preset.querySelector('.preset-none');
+    this.defaultPresetButton = this._els.preset.querySelector('.preset');
   }
 
   /**
@@ -86,10 +122,8 @@ class Crop extends Submenu {
   _cropzonePresetEventHandler(event) {
     const button = event.target.closest('.tui-image-editor-button.preset');
     if (button) {
-      const [presetType] = button.className.match(/preset-[^\s]+/);
-
       this._setPresetButtonActive(button);
-      this.actions.preset(presetType);
+      this.actions.preset(this._shapes[button.dataset.index].ratio);
     }
   }
 
@@ -98,6 +132,10 @@ class Crop extends Submenu {
    */
   changeStartMode() {
     this.actions.modeChange('crop');
+    // A page that leaves the free shape out wants a picture of a given shape: its frame stands ready.
+    if (this._shapes[0].ratio) {
+      this.actions.preset(this._shapes[0].ratio);
+    }
   }
 
   /**

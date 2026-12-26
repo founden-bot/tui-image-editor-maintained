@@ -28,7 +28,7 @@ import {
   makeSelectionUndoDatum,
   setCachedUndoDataForDimension,
 } from '@/helper/selectionModifyHelper';
-import { getProperties, includes, isShape, stamp } from '@/util';
+import { atFullSize, getProperties, includes, isShape, stamp } from '@/util';
 import {
   componentNames as components,
   eventNames as events,
@@ -546,13 +546,7 @@ class Graphics {
    * @returns {string} A DOMString containing the requested data URI.
    */
   toDataURL(options) {
-    const cropper = this.getComponent(components.CROPPER);
-    cropper.changeVisibility(false);
-
-    const dataUrl = this._canvas && this._canvas.toDataURL(options);
-    cropper.changeVisibility(true);
-
-    return dataUrl;
+    return this._canvas && atFullSize(this._canvas, () => this._canvas.toDataURL(options));
   }
 
   /**
@@ -589,7 +583,8 @@ class Graphics {
       canvasImage = this.canvasImage;
     }
 
-    const { width, height } = canvasImage.getBoundingRect();
+    // Measured in the picture itself: a zoomed view must not change its size.
+    const { width, height } = canvasImage.getBoundingRect(true, true);
     const maxDimension = this._calcMaxDimension(width, height);
 
     this.setCanvasCssDimension({
@@ -1137,7 +1132,7 @@ class Graphics {
    */
   _onObjectAdded(fEvent) {
     const obj = fEvent.target;
-    if (obj.isType('cropzone')) {
+    if (obj.excludeFromExport) {
       return;
     }
 
@@ -1152,7 +1147,7 @@ class Graphics {
   _onObjectRemoved(fEvent) {
     const obj = fEvent.target;
 
-    if (this._objects[stamp(obj)] && obj.type !== 'cropzone') {
+    if (this._objects[stamp(obj)] && !obj.excludeFromExport) {
       this.fire(events.OBJECT_REMOVED, this.createObjectProperties(obj));
     }
     this._removeFabricObject(stamp(obj));

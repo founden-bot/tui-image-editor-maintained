@@ -568,3 +568,76 @@ export function isEmptyCropzone(cropRect) {
 
   return left === LEFT && top === TOP && width === WIDTH && height === HEIGHT;
 }
+
+/**
+ * Do something with the whole picture and nothing but the picture, whatever part of it the user has zoomed to: what
+ * belongs to the view (scroll bars, the crop frame) is marked excludeFromExport and stays out
+ * @param {fabric.Canvas} canvas - canvas
+ * @param {Function} work - what to do
+ * @returns {*} what the work returned
+ * @ignore
+ */
+export function atFullSize(canvas, work) {
+  const view = canvas.viewportTransform;
+  const parts = canvas.getObjects().filter((part) => part.excludeFromExport && part.visible);
+
+  parts.forEach((part) => part.set({ visible: false }));
+  canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
+  try {
+    return work();
+  } finally {
+    parts.forEach((part) => part.set({ visible: true }));
+    canvas.viewportTransform = view;
+    canvas.calcViewportBoundaries();
+  }
+}
+
+/**
+ * How many pixels of the picture stand on one pixel of the page, never less than 1
+ * @param {?fabric.Canvas} canvas - canvas
+ * @returns {number}
+ * @ignore
+ */
+export function screenScale(canvas) {
+  const shown = canvas && canvas.upperCanvasEl ? canvas.upperCanvasEl.clientWidth : 0;
+
+  return shown ? Math.max(1, canvas.width / shown) : 1;
+}
+
+/**
+ * Text for a template
+ * @param {string} text - text
+ * @returns {string}
+ * @ignore
+ */
+export function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+}
+
+/**
+ * A shape or a size as the page wrote it: "16:9", "1200x630", "1200x" (the height follows), a number (width divided by
+ * height), or an object with a label of its own
+ * @param {(string|number|Object)} value - what the page gave
+ * @returns {?{label: string, width: ?number, height: ?number}} null for something that is neither
+ * @ignore
+ */
+export function readSize(value) {
+  const own = value && typeof value === 'object' ? value : {};
+  const given = own.ratio || own.size || (own.width || own.height ? own : value);
+  let width = null;
+  let height = null;
+
+  if (typeof given === 'number') {
+    [width, height] = [given, 1];
+  } else if (typeof given === 'string') {
+    const [, first, second] = given.match(/^\s*([\d.]*)\s*[:x×/]\s*([\d.]*)\s*$/i) || [];
+    [width, height] = [Number(first) || null, Number(second) || null];
+  } else if (given) {
+    [width, height] = [Number(given.width) || null, Number(given.height) || null];
+  }
+  if (!(width > 0 || height > 0)) {
+    return null;
+  }
+
+  return { label: String(own.label || (typeof given === 'object' ? `${width || ''}x${height || ''}` : given)), width, height };
+}

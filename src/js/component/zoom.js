@@ -19,6 +19,7 @@ const DEFAULT_SCROLL_OPTION = {
   evented: false,
   selectable: false,
   hoverCursor: 'auto',
+  excludeFromExport: true,
 };
 const DEFAULT_VERTICAL_SCROLL_RATIO = {
   SIZE: 0.0045,
@@ -213,6 +214,7 @@ class Zoom extends Component {
       strokeWidth: 1,
       fill: 'transparent',
       hoverCursor: 'zoom-in',
+      excludeFromExport: true,
     });
 
     canvas.discardActiveObject();

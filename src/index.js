@@ -2,6 +2,7 @@ import '@/polyfill';
 import { fabric } from 'fabric';
 import ImageEditor from '@/imageEditor';
 import '@css/index.styl';
+import '@/extension/handles';
 
 // commands
 import '@/command/addIcon';

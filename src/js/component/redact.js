@@ -2,6 +2,7 @@ import { fabric } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
 import Component from '@/interface/component';
 import { cover } from '@/shared/redact';
+import { atFullSize } from '@/util';
 import { componentNames, eventNames as events, fObjectOptions } from '@/consts';
 
 const SMALLEST = 4;
@@ -96,10 +97,7 @@ class Redact extends Component {
       return solid;
     }
     const canvas = this.getCanvas();
-    const viewport = canvas.viewportTransform;
-    canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
-    const image = canvas.toCanvasElement(1, area);
-    canvas.viewportTransform = viewport;
+    const image = atFullSize(canvas, () => canvas.toCanvasElement(1, area));
 
     const unit = Math.max(1, Math.max(canvas.width, canvas.height) / 1200);
     const cell = Math.max(6 * unit, Math.min(26 * unit, Math.min(area.width, area.height) / 3));

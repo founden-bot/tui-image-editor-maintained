@@ -15,6 +15,7 @@ import {
   componentNames,
   eventNames as events,
   commandNames as commands,
+  historyNames,
   keyCodes,
   rejectMessages,
   OBJ_TYPE,
@@ -835,7 +836,12 @@ class ImageEditor {
       return Promise.reject(rejectMessages.invalidParameters);
     }
 
-    return this.loadImageFromURL(data.url, data.imageName);
+    return this.loadImageFromURL(data.url, data.imageName).then((sizes) => {
+      this._graphics.resetZoom();
+      this._invoker.fire(events.EXECUTE_COMMAND, historyNames.CROP);
+
+      return sizes;
+    });
   }
 
   /**
@@ -1180,7 +1186,7 @@ class ImageEditor {
   getObjects() {
     return this._graphics
       .getObjects()
-      .filter(({ type }) => type !== OBJ_TYPE.CROPZONE)
+      .filter(({ excludeFromExport }) => !excludeFromExport)
       .map((object) => this._graphics.createObjectProperties(object));
   }
 

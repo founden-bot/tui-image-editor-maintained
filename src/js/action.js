@@ -148,6 +148,7 @@ export default {
           this.ui.initializeImgUrl = URL.createObjectURL(file);
           this.loadImageFromFile(file)
             .then((sizeValue) => {
+              this.resetZoom();
               exitCropOnAction();
               initFilterState();
               this.clearUndoStack();
@@ -396,7 +397,6 @@ export default {
                 this.stopDrawingMode();
                 this.ui.resizeEditor();
                 this.ui.changeMenu('crop');
-                this._invoker.fire(eventNames.EXECUTE_COMMAND, historyNames.CROP);
               })
               ['catch']((message) => Promise.reject(message));
           }
@@ -405,31 +405,15 @@ export default {
           this.stopDrawingMode();
           this.ui.changeMenu('crop');
         },
-        /* eslint-disable */
-        preset: (presetType) => {
-          switch (presetType) {
-            case 'preset-square':
-              this.setCropzoneRect(1 / 1);
-              break;
-            case 'preset-3-2':
-              this.setCropzoneRect(3 / 2);
-              break;
-            case 'preset-4-3':
-              this.setCropzoneRect(4 / 3);
-              break;
-            case 'preset-5-4':
-              this.setCropzoneRect(5 / 4);
-              break;
-            case 'preset-7-5':
-              this.setCropzoneRect(7 / 5);
-              break;
-            case 'preset-16-9':
-              this.setCropzoneRect(16 / 9);
-              break;
-            default:
-              this.setCropzoneRect();
-              this.ui.crop.changeApplyButtonStatus(false);
-              break;
+        preset: (ratio) => {
+          // Zooming ends the cropping, and the menu still stands open: a shape chosen there starts it again.
+          if (this.getDrawingMode() !== drawingModes.CROPPER) {
+            this.stopDrawingMode();
+            this.startDrawingMode(drawingModes.CROPPER);
+          }
+          this.setCropzoneRect(ratio || undefined);
+          if (!ratio) {
+            this.ui.crop.changeApplyButtonStatus(false);
           }
         },
       },
@@ -512,6 +496,19 @@ export default {
               maxHeight: max,
             });
           }
+        },
+        size: ({ width, height }) => {
+          const now = this._graphics.getCurrentDimensions();
+          const dimensions = {
+            width: Math.round(width || (height * now.width) / now.height),
+            height: Math.round(height || (width * now.height) / now.width),
+          };
+
+          this.ui.resize.setWidthValue(dimensions.width);
+          this.ui.resize.setHeightValue(dimensions.height);
+          this._graphics.resize(dimensions).then(() => {
+            this.ui.resizeEditor();
+          });
         },
         resize: (dimensions = null) => {
           if (!dimensions) {

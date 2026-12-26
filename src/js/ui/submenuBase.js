@@ -18,7 +18,7 @@ class Submenu {
    */
   constructor(
     subMenuElement,
-    { locale, name, makeSvgIcon, menuBarPosition, templateHtml, usageStatistics }
+    { locale, name, makeSvgIcon, menuBarPosition, templateHtml, usageStatistics, ...forTemplate }
   ) {
     this.subMenuElement = subMenuElement;
     this.menuBarPosition = menuBarPosition;
@@ -31,6 +31,7 @@ class Submenu {
       name,
       makeSvgIcon,
       templateHtml,
+      ...forTemplate,
     });
   }
 
@@ -94,15 +95,17 @@ class Submenu {
    * @param {string} name - submenu name
    * @param {Object} iconStyle -  icon style
    * @param {*} templateHtml - template for SubMenuElement
+   * @param {Object} forTemplate - what only this menu's template asks for
    * @private
    */
-  _makeSubMenuElement({ locale, name, iconStyle, makeSvgIcon, templateHtml }) {
+  _makeSubMenuElement({ locale, name, iconStyle, makeSvgIcon, templateHtml, ...forTemplate }) {
     const iconSubMenu = document.createElement('div');
     iconSubMenu.className = `tui-image-editor-menu-${name}`;
     iconSubMenu.innerHTML = templateHtml({
       locale,
       iconStyle,
       makeSvgIcon,
+      ...forTemplate,
     });
 
     this.subMenuElement.appendChild(iconSubMenu);

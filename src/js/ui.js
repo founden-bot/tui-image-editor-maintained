@@ -345,6 +345,8 @@ class Ui {
         menuBarPosition: this.options.menuBarPosition,
         usageStatistics: this.options.usageStatistics,
         defaults: this.options.defaults[menuName],
+        ratios: this.options.cropRatios,
+        sizes: this.options.resizeSizes,
       });
     });
   }
@@ -906,21 +908,22 @@ class Ui {
   _setEditorPosition(menuBarPosition) {
     const { width, height } = this._getCanvasMaxDimension();
     const editorElementStyle = this._editorElement.style;
+    const tall = Math.max(150, this._subMenuElement.offsetHeight);
     let top = 0;
     let left = 0;
 
     if (this.submenu) {
       if (menuBarPosition === 'bottom') {
-        if (height > this._editorElementWrap.scrollHeight - 150) {
+        if (height > this._editorElementWrap.scrollHeight - tall) {
           top = (height - this._editorElementWrap.scrollHeight) / 2;
         } else {
-          top = (150 / 2) * -1;
+          top = (tall / 2) * -1;
         }
       } else if (menuBarPosition === 'top') {
-        if (height > this._editorElementWrap.offsetHeight - 150) {
-          top = 150 / 2 - (height - (this._editorElementWrap.offsetHeight - 150)) / 2;
+        if (height > this._editorElementWrap.offsetHeight - tall) {
+          top = tall / 2 - (height - (this._editorElementWrap.offsetHeight - tall)) / 2;
         } else {
-          top = 150 / 2;
+          top = tall / 2;
         }
       } else if (menuBarPosition === 'left') {
         if (width > this._editorElementWrap.offsetWidth - 248) {
