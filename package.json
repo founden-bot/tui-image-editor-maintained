@@ -1,6 +1,6 @@
 {
   "name": "tui-image-editor-maintained",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Maintained successor of TOAST UI Image Editor (tui-image-editor): same API, React 18 and 19, Vue 3, server rendering, no dependencies, no tracking, plus a redact tool that cannot be worked back.",
   "keywords": ["tui-image-editor", "toast ui image editor", "tui", "image editor", "photo editor", "react image editor", "react 19", "vue 3", "maintained fork", "drop-in replacement", "crop", "filter", "annotate", "redact", "blur", "canvas", "fabric", "grapesjs"],
   "homepage": "https://snapapp.im/annotate/tui-image-editor",
@@ -22,7 +22,7 @@
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE.md", "README.md", "CHANGELOG.md"],
-  "scripts": { "make": "node build.mjs", "test": "node test/run.mjs" },
+  "scripts": { "make": "node build.mjs", "test": "node test/run.mjs", "recipes": "node test/recipes.mjs" },
   "peerDependencies": { "react": ">=17", "vue": ">=3" },
   "peerDependenciesMeta": { "react": { "optional": true }, "vue": { "optional": true } },
   "devDependencies": { "esbuild": "^0.28.2", "fabric": "4.6.0", "playwright": "^1.66.1", "react": "^19.3.1", "react-dom": "^19.3.1", "stylus": "^0.64.0", "tui-code-snippet": "2.3.3", "tui-color-picker": "2.2.8", "typescript": "^7.1.2", "vue": "^3.5.48" }

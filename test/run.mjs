@@ -163,6 +163,22 @@ await Promise.all(names.map(async (name) => {
     is("the editor's own delete", await page.evaluate(() => window.editor.getObjects().length), 0);
   });
 
+  await test("every tool starts with the defaults it is given", "/", async (page) => {
+    await start(page, { defaults: { shape: { stroke: "#0075de", strokeWidth: 8 }, icon: { color: "#0a7d33" }, redact: { style: "solid" } } });
+    is("given", await page.evaluate(() => { const { shape, icon, redact } = window.editor.ui; return [shape.options, icon._els.iconColorpicker.color, redact.lastType]; }), [{ stroke: "#0075de", fill: "", strokeWidth: 8 }, "#0a7d33", "solid"]);
+    await page.click(".tie-btn-shape");
+    await page.click(".tie-shape-button .rect");
+    const box = await place(page);
+    await page.mouse.move(box.x + 80, box.y + 80); await page.mouse.down(); await page.mouse.move(box.x + 200, box.y + 160, { steps: 5 }); await page.mouse.up();
+    is("drawn", await page.evaluate(() => { const o = window.editor.getObjects()[0]; return [o.type, o.stroke, o.strokeWidth]; }), ["rect", "#0075de", 8]);
+  });
+
+  await test("a crop frame set and applied by code, whatever menu is open", "/", async (page) => {
+    await start(page);
+    is("size", await page.evaluate(async () => { window.editor.startDrawingMode("CROPPER"); window.editor.setCropzoneRect(16 / 9); await window.editor.crop(window.editor.getCropzoneRect()); return window.editor.getDrawingMode(); }), "NORMAL");
+    is("cropped", await page.evaluate(async () => { const i = new Image(); i.src = window.editor.toDataURL(); await i.decode(); return [i.width, i.height]; }), [800, 450]);
+  });
+
   await test("sliders, defaults, hidden buttons and downloads", "/", async (page) => {
     await start(page, { menu: ["draw", "text", "redact"], initMenu: "draw", defaults: { draw: { color: "#e11d48", width: 20 }, text: { fontFamily: "Arial", color: "#00ff00" } }, hide: ["load", "zoomIn", "zoomOut", "hand"], locale: { "Double Click": "Dubbelklik" } });
     is("defaults", await page.evaluate(() => [window.editor.ui.draw.color, window.editor.ui.draw.width]), ["#e11d48", 20]);

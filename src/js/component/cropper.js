@@ -301,7 +301,8 @@ class Cropper extends Component {
       url: canvas.toDataURL(cropRect),
     };
 
-    if (containsCropzone) {
+    // Taking the frame off clears the selection, and with another menu open the interface ends cropping on that.
+    if (containsCropzone && this._cropzone) {
       canvas.add(this._cropzone);
     }
 

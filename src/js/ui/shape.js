@@ -1,6 +1,5 @@
 import forEachArray from 'tui-code-snippet/collection/forEachArray';
 import extend from 'tui-code-snippet/object/extend';
-import pick from 'tui-code-snippet/object/pick';
 import Colorpicker from '@/ui/tools/colorpicker';
 import Range from '@/ui/tools/range';
 import Submenu from '@/ui/submenuBase';
@@ -30,7 +29,8 @@ class Shape extends Submenu {
       usageStatistics,
     });
     this.type = null;
-    this.options = extend({}, SHAPE_DEFAULT_OPTION, pick(defaults, 'stroke', 'fill', 'strokeWidth'));
+    const { stroke, fill, strokeWidth } = { ...SHAPE_DEFAULT_OPTION, ...defaults };
+    this.options = { stroke, fill, strokeWidth };
 
     this._els = {
       shapeSelectButton: this.selector('.tie-shape-button'),

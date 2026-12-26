@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.1.0 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.1.1 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -22940,7 +22940,7 @@ var bundled = (() => {
       "use strict";
       var isUndefined4 = require_isUndefined();
       var isNull = require_isNull();
-      function pick3(obj, paths) {
+      function pick2(obj, paths) {
         var args = arguments;
         var target = args[0];
         var i = 1;
@@ -22953,7 +22953,7 @@ var bundled = (() => {
         }
         return target;
       }
-      module.exports = pick3;
+      module.exports = pick2;
     }
   });
 
@@ -27519,7 +27519,6 @@ var bundled = (() => {
   // src/js/ui/shape.js
   var import_forEachArray = __toESM(require_forEachArray());
   var import_extend5 = __toESM(require_extend());
-  var import_pick2 = __toESM(require_pick());
 
   // src/js/ui/tools/colorpicker.js
   var import_forEach3 = __toESM(require_forEach());
@@ -28219,7 +28218,8 @@ var bundled = (() => {
         usageStatistics
       });
       this.type = null;
-      this.options = (0, import_extend5.default)({}, SHAPE_DEFAULT_OPTION, (0, import_pick2.default)(defaults, "stroke", "fill", "strokeWidth"));
+      const { stroke, fill, strokeWidth } = { ...SHAPE_DEFAULT_OPTION, ...defaults };
+      this.options = { stroke, fill, strokeWidth };
       this._els = {
         shapeSelectButton: this.selector(".tie-shape-button"),
         shapeColorButton: this.selector(".tie-shape-color-button"),
@@ -34630,7 +34630,7 @@ var bundled = (() => {
         imageName: this.getImageName(),
         url: canvas.toDataURL(cropRect)
       };
-      if (containsCropzone) {
+      if (containsCropzone && this._cropzone) {
         canvas.add(this._cropzone);
       }
       return imageData;

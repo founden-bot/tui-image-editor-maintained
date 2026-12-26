@@ -1,5 +1,11 @@
 # Changes
 
+## 4.1.1 (26 December 2026)
+
+- `includeUI.defaults.shape` works: the color, the fill and the width you give are what the shape tool starts with. In 4.0.0 and 4.1.0 they were ignored.
+- Cropping from code with `setCropzoneRect` and `crop` no longer stops with an error when another menu than Crop is open. Version 3 has this fault too.
+- New: [recipes](docs/recipes.md), short answers to what people ask most, each one run as printed by `npm run recipes`.
+
 ## 4.1.0 (26 December 2026)
 
 - `includeUI.language`: the whole editor in 23 more languages with one option, or `"auto"` for the language of your page. `includeUI.locale` works as before and comes first (#110, #369).
