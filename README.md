@@ -14,7 +14,7 @@ In `package.json`, keep the name your code imports and point it here:
 
 ```json
 "dependencies": {
-  "tui-image-editor": "github:founden-bot/tui-image-editor-maintained#v4.1.1"
+  "tui-image-editor": "npm:tui-image-editor-maintained@^4"
 }
 ```
 
@@ -28,7 +28,7 @@ If you use `@toast-ui/react-image-editor` or `@toast-ui/vue-image-editor`, take 
 ## Start new
 
 ```sh
-npm install github:founden-bot/tui-image-editor-maintained#v4.1.1
+npm install tui-image-editor-maintained
 ```
 
 ```js
@@ -48,8 +48,8 @@ const editor = new ImageEditor("#editor", {
 The element around `#editor` needs a height. Without a build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.1/dist/tui-image-editor.min.css">
-<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.1/dist/tui-image-editor.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tui-image-editor-maintained@4/dist/tui-image-editor.min.css">
+<script src="https://cdn.jsdelivr.net/npm/tui-image-editor-maintained@4/dist/tui-image-editor.min.js"></script>
 <div style="height: 700px"><div id="editor"></div></div>
 <script>
   const editor = new tui.ImageEditor("#editor", { includeUI: { loadImage: { path: "/photo.jpg", name: "photo" } } });
@@ -105,7 +105,7 @@ const options = { includeUI: { loadImage: { path: "/photo.jpg", name: "photo" } 
 ```js
 import tuiPlugin from "grapesjs-tui-image-editor";
 
-const files = "https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.1/dist";
+const files = "https://cdn.jsdelivr.net/npm/tui-image-editor-maintained@4/dist";
 grapesjs.init({
   container: "#gjs",
   plugins: [(editor) => tuiPlugin(editor, {
@@ -122,8 +122,8 @@ A license key goes in its `config`: `config: { licenseKey: "..." }`.
 Froala's Advanced Edit button (its plugin `imageTUI`) opens this editor when you load these two files before Froala, in place of Fabric.js, tui-code-snippet, tui-color-picker and tui-image-editor 3.2.2:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.1/dist/tui-image-editor.min.css">
-<script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.1/dist/tui-image-editor.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tui-image-editor-maintained@4/dist/tui-image-editor.min.css">
+<script src="https://cdn.jsdelivr.net/npm/tui-image-editor-maintained@4/dist/tui-image-editor.min.js"></script>
 ```
 
 With imports, as in React, Angular and Vue, give it in Froala's option `tui`. Your `imageTUIOptions` stay as they are, `licenseKey` goes there, and so does [the language](#languages):
