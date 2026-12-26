@@ -180,7 +180,7 @@ Everything else is as in version 3, and [its API reference](https://nhn.github.i
 ## Security and privacy
 
 - **No dependencies.** Installing `tui-image-editor@3.15.3` brings 163 packages, in which `npm audit` finds 12 known vulnerabilities, 3 of them critical (26 December 2026). Ten of the 12 are in optional packages that only a server uses. This package brings itself only.
-- **Fabric.js 4.6.0 is inside**, because the editor is written for it, and `npm audit` cannot see that. The two published advisories on it, [GHSA-hfvx-25r5-qc3w](https://github.com/advisories/GHSA-hfvx-25r5-qc3w) and [GHSA-w22m-hvvm-xmwx](https://github.com/advisories/GHSA-w22m-hvvm-xmwx), are about its SVG writer. The editor never used that part and it is taken out of the bundle.
+- **Fabric.js 4.6.0 is inside**, because the editor is written for it, and `npm audit` cannot see that. The two published advisories on it, [GHSA-hfvx-25r5-qc3w](https://github.com/advisories/GHSA-hfvx-25r5-qc3w) and [GHSA-w22m-hvvm-xmwx](https://github.com/advisories/GHSA-w22m-hvvm-xmwx), are about its SVG writer. The editor never used that part and it is taken out of the bundle. In `tui-image-editor@3.15.3` it is still there, also when you force a newer `fabric` with `overrides`: the old one is built into its file. [How to check, and the test](https://github.com/founden-bot/tui-image-editor-maintained/tree/main/research/fabric-advisories).
 - **No tracking.** Version 3 and its color picker told Google Analytics the name of your site unless you turned it off. That code is gone.
 - **Nothing from other servers.** Version 3 loaded its logo from one. The license key is checked in the browser, against a public key.
 
