@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TOAST UI Image Editor, maintained (tui-image-editor)",
+  "description": "A maintained version of TOAST UI Image Editor with the same API, for apps whose tui-image-editor package is archived. Crop, rotate, draw, shapes, icons, text, masks and filters on HTML5 Canvas, plus a redact tool. Works in React 17 to 19, Vue 3, server rendering, GrapesJS and Froala, with the interface in 24 languages.",
+  "excludeFolders": ["test", "src", "dist"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE.md"],
+  "rules": [
+    "Import it by its old name, tui-image-editor: the package.json line in the README points that name at this package.",
+    "In React import from tui-image-editor/react and in Vue 3 from tui-image-editor/vue; no separate wrapper package is needed.",
+    "Load the stylesheet tui-image-editor/dist/tui-image-editor.css, or the toolbar has no layout.",
+    "Set the interface language with the option language, for example \"de\", or \"auto\" to follow the page's lang attribute."
+  ]
+}
