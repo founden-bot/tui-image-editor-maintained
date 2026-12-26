@@ -6,7 +6,7 @@
 
 It is free, also in commercial products, with a small SnapApp mark in the editor's window. A [license key](https://snapapp.im/annotate#license), paid once, takes the mark away. Made by [SnapApp](https://snapapp.im), not connected with NHN Cloud.
 
-[Try it in your browser](https://snapapp.im/annotate/tui-image-editor) · [What changed](CHANGELOG.md) · [License](#license)
+[Try it in your browser](https://snapapp.im/annotate/tui-image-editor) · [React, Vue and Froala examples](examples) · [What changed](CHANGELOG.md) · [License](#license)
 
 ## Replace version 3
 
@@ -20,7 +20,7 @@ In `package.json`, keep the name your code imports and point it here:
 
 Then run your install. Every `import ImageEditor from "tui-image-editor"` and `import "tui-image-editor/dist/tui-image-editor.css"` keeps working. Two lines can go:
 
-- `import "tui-color-picker/dist/tui-color-picker.css"`: the color picker's styles are in the editor's own file now.
+- `import "tui-color-picker/dist/tui-color-picker.css"`: the color picker's styles are in the editor's own file now. That old file stops a build in Vite 8 and Next.js 16 ("Unexpected token Semicolon"), and this one does not.
 - `fabric` and `tui-color-picker` in your dependencies, if only the editor needed them.
 
 If you use `@toast-ui/react-image-editor` or `@toast-ui/vue-image-editor`, take it out too. Its components are in this package ([React](#react-17-18-and-19), [Vue](#vue-3)), and it brings a copy of the old editor along.

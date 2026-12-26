@@ -1,5 +1,10 @@
 # Changes
 
+## 4.2.1 (26 December 2026)
+
+- Building an app with Vite 8 or Next.js 16 works. The color picker's styles have lines for Internet Explorer 7 (`*display: inline`), and both stopped at them with "Unexpected token Semicolon". Version 3 has this fault too, in `tui-color-picker.css`.
+- New: [examples](examples) in React 19, Vue 3 and Froala that open in your browser.
+
 ## 4.2.0 (26 December 2026)
 
 **Repaired, and wrong in version 3 as well**

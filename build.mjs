@@ -93,7 +93,8 @@ for (const name of ["react", "vue"]) for (const [format, ext, main] of [["esm", 
 
 const picker = readFileSync(path.join(path.dirname(import.meta.resolve("tui-color-picker").replace("file://", "")), "tui-color-picker.css"), "utf8");
 const own = stylus(readFileSync(path.join(src, "css/index.styl"), "utf8")).set("filename", path.join(src, "css/index.styl")).set("paths", [path.join(src, "css")]).render();
-const css = `${picker.replace(/^\/\*[\s\S]*?\*\/\s*/, "")}\n${own}`;
+// The color picker's file has lines for Internet Explorer 7 (`*display: inline`) that stop a build in Vite 8 and Next.js 16.
+const css = `${picker.replace(/^\/\*[\s\S]*?\*\/\s*/, "").replace(/^\s*\*[a-z-]+:.*\n\s*zoom: 1;\n/gm, "")}\n${own}`;
 out("tui-image-editor.css", `${banner}\n${css}`);
 out("tui-image-editor.min.css", (await transform(css, { loader: "css", minify: true })).code);
 for (const file of readdirSync(path.join(root, "types"))) {

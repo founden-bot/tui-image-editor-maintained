@@ -1,5 +1,5 @@
 /*!
- * tui-image-editor-maintained 4.2.0 | https://snapapp.im/annotate/tui-image-editor
+ * tui-image-editor-maintained 4.2.1 | https://snapapp.im/annotate/tui-image-editor
  * Free with its mark, a license key removes it: LICENSE.md
  * Based on TOAST UI Image Editor 3.15.3, (c) 2019 NHN Cloud Corp., MIT. Contains Fabric.js 4.6.0, (c) Printio, MIT.
  */
@@ -55,15 +55,11 @@
 .tui-colorpicker-palette-hex {
   font-family: monospace;
   display: inline-block;
-  *display: inline;
-  zoom: 1;
   width: 60px;
   vertical-align: middle;
 }
 .tui-colorpicker-palette-preview {
   display: inline-block;
-  *display: inline;
-  zoom: 1;
   width: 12px;
   height: 12px;
   border: 1px solid #ccc;
@@ -73,8 +69,6 @@
 }
 .tui-colorpicker-palette-toggle-slider {
   display: inline-block;
-  *display: inline;
-  zoom: 1;
   vertical-align: middle;
   float: right;
 }

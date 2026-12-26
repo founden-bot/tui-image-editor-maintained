@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
+import { transform } from "lightningcss";
 import * as playwright from "playwright";
 
 const root = path.join(import.meta.dirname, ".."), dist = path.join(root, "dist");
@@ -28,6 +29,11 @@ await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
 const home = `http://127.0.0.1:${server.address().port}`;
 
 let failed = 0, passed = 0;
+// Vite 8 and Next.js 16 read every style sheet with Lightning CSS, which stops at anything that is not CSS.
+for (const file of ["tui-image-editor.css", "tui-image-editor.min.css"]) {
+  try { transform({ filename: file, code: readFileSync(path.join(dist, file)), minify: true }); passed++; }
+  catch (error) { failed++; console.log(`FAILED ${file} in Lightning CSS: ${error.message}`); }
+}
 const env = { ...process.env, MOZ_DISABLE_CONTENT_SANDBOX: "1", MOZ_DISABLE_GMP_SANDBOX: "1", MOZ_DISABLE_RDD_SANDBOX: "1", MOZ_DISABLE_SOCKET_PROCESS_SANDBOX: "1", MOZ_DISABLE_UTILITY_SANDBOX: "1" };
 
 await Promise.all(names.map(async (name) => {
