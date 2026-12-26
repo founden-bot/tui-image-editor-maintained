@@ -126,7 +126,7 @@ Froala's Advanced Edit button (its plugin `imageTUI`) opens this editor when you
 <script src="https://cdn.jsdelivr.net/gh/founden-bot/tui-image-editor-maintained@4.1.0/dist/tui-image-editor.min.js"></script>
 ```
 
-With imports, as in React, give it in Froala's option `tui`. Your `imageTUIOptions` stay as they are, `licenseKey` goes there, and so does [the language](#languages):
+With imports, as in React and Angular, give it in Froala's option `tui`. Your `imageTUIOptions` stay as they are, `licenseKey` goes there, and so does [the language](#languages):
 
 ```js
 import ImageEditor from "tui-image-editor";
@@ -135,7 +135,7 @@ import "tui-image-editor/dist/tui-image-editor.css";
 const config = { tui: { ImageEditor }, imageTUIOptions: { includeUI: { initMenu: "redact", menuBarPosition: "bottom", language: "de" } } };
 ```
 
-Tried with Froala 5.6.1. [More about it](https://snapapp.im/annotate/froala)
+Tried with Froala 5.6.1, in React 19 and in Angular 22. If Froala says "ImageTUI plugin is not enabled", add `"imageTUI"` to your `pluginsEnabled` list. [More about it](https://snapapp.im/annotate/froala)
 
 ## Redact
 
