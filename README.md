@@ -203,3 +203,7 @@ The same key also works in [SnapApp Annotate](https://github.com/founden-bot/sna
 Without `includeUI` the editor has no window of its own, and no mark. If you want the original as it was, `tui-image-editor@3.15.3` is still on npm under the MIT license.
 
 A question or a bug: [open an issue](https://github.com/founden-bot/tui-image-editor-maintained/issues) or write to hello@snapapp.im.
+
+## Partner & Agency Program (30% Commission)
+
+Migrating client apps off archived TOAST UI Image Editor? Earn **30%** on every referred SnapApp Annotate license (**$59.70** One Product / **$149.70** Studio / **$447** Tools for Developers; 60-day cookie, instant self-serve link) at [snapapp.im/creators](https://snapapp.im/creators?utm_source=github&utm_medium=readme&utm_campaign=tui-partner).
